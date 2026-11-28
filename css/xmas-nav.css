@@ -18,12 +18,12 @@ nav.main .navitem>span[data-i18n="nav_home"], .mnav-link span[data-i18n="nav_hom
 
 /* ---- Cây thông Noel bé xíu cắm ở cuối chữ, đung đưa nhẹ ---- */
 nav.main .navitem>span[data-i18n="nav_home"]::before{right:-11px; top:-10px; width:11px; height:13px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
-.mnav-link span[data-i18n="nav_home"]::before{right:-16px; top:-11px; width:15px; height:18px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
+.mnav-link span[data-i18n="nav_home"]::before{right:-13px; top:-9px; width:12px; height:15px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
 
 /* ---- Mũ Noel nghiêng đội lên chữ cuối ---- */
 .navitem-sale::before{right:-9px; top:1px; width:14px; height:12px; background-image:var(--xm-hat);
   transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
-.mnav-link-sale span[data-i18n="nav_sale"]::before{right:-12px; top:-7px; width:19px; height:16px; background-image:var(--xm-hat);
+.mnav-link-sale span[data-i18n="nav_sale"]::before{right:-10px; top:-6px; width:15px; height:13px; background-image:var(--xm-hat);
   transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
 
 /* ---- Nút menu (hamburger) mobile đội mũ Noel lệch trên vạch đầu ---- */
@@ -57,7 +57,7 @@ html.dark{--xm-flake:rgba(255,255,255,.75);}
 @keyframes mnavSnow{to{background-position:130px 280px, 115px 300px;}}
 .mnav-head, .mnav-body, .mnav-foot{position:relative; z-index:1;}
 
-.mnav-xmas{position:relative; height:42px; margin:-28px -28px 4px; overflow:hidden;}
+.mnav-xmas{position:relative; height:42px; margin:-28px -28px 20px; overflow:hidden;}
 .mnav-xmas-greet{position:absolute; left:0; right:0; bottom:1px; display:flex; align-items:center; justify-content:center; gap:10px;
   font:italic 400 14px/1 'Playfair Display',Georgia,serif; letter-spacing:.06em; color:#A9864F;}
 .mnav-xmas-star{font-style:normal; font-size:9px; animation:xmasTwinkle 2.2s ease-in-out infinite;}
