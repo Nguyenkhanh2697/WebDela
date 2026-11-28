@@ -101,7 +101,7 @@ const I18N = {
     toast_size_measure:'Vui lòng nhập đủ chiều cao và cân nặng', toast_order_fill:'Vui lòng điền đầy đủ Họ tên, SĐT và Địa chỉ',
     bottom_home:'Trang chủ', bottom_search:'Tìm kiếm', bottom_wish:'Yêu thích', bottom_cart:'Đã chọn', bottom_price_label:'Giá SP',
     admin_link:'Quản trị',
-    tt_theme:'Chế độ sáng/tối', tt_search:'Tìm kiếm', tt_orderlog:'Xem đơn hàng đã ghi nhận (phiên này)', tt_messenger:'Nhắn Zalo',
+    tt_theme:'Chế độ sáng/tối', xmas_greet:'Giáng Sinh An Lành', tt_search:'Tìm kiếm', tt_orderlog:'Xem đơn hàng đã ghi nhận (phiên này)', tt_messenger:'Nhắn Zalo',
   },
   en: {
     nav_home:'Home', nav_women:'Women', nav_new:'New In', nav_best:'Best Sellers', nav_sale:'Sale',
@@ -195,7 +195,7 @@ const I18N = {
     toast_size_measure:'Please enter both height and weight', toast_order_fill:'Please fill in Name, Phone and Address',
     bottom_home:'Home', bottom_search:'Search', bottom_wish:'Wishlist', bottom_cart:'Selected', bottom_price_label:'Item Price',
     admin_link:'Admin',
-    tt_theme:'Light/Dark mode', tt_search:'Search', tt_orderlog:'View orders recorded (this session)', tt_messenger:'Message on Zalo',
+    tt_theme:'Light/Dark mode', xmas_greet:'Merry Christmas', tt_search:'Search', tt_orderlog:'View orders recorded (this session)', tt_messenger:'Message on Zalo',
   }
 };
 
