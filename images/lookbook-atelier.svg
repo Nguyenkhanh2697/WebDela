@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="wall" cx="38%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#FBF6EE"/><stop offset=".6" stop-color="#EDE3D3"/><stop offset="1" stop-color="#D9CBB5"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B98F66"/><stop offset="1" stop-color="#8A6444"/>
+    </linearGradient>
+    <linearGradient id="form" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3A3330"/><stop offset=".45" stop-color="#5B514B"/><stop offset="1" stop-color="#2A2523"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9DCC6"/><stop offset=".4" stop-color="#FFF9EF"/><stop offset=".75" stop-color="#EFE3CF"/><stop offset="1" stop-color="#D6C4A8"/>
+    </linearGradient>
+    <linearGradient id="bolt1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E2F2A"/><stop offset=".5" stop-color="#9A463E"/><stop offset="1" stop-color="#5C2622"/>
+    </linearGradient>
+    <linearGradient id="bolt2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F3B4C"/><stop offset=".5" stop-color="#4A5A70"/><stop offset="1" stop-color="#26303E"/>
+    </linearGradient>
+    <linearGradient id="bolt3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9C8A5E"/><stop offset=".5" stop-color="#C4B27F"/><stop offset="1" stop-color="#857449"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h4M0 2h4" stroke="#8C7A60" stroke-width=".3" opacity=".25"/><path d="M0 0v4M2 0v4" stroke="#8C7A60" stroke-width=".3" opacity=".18"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <!-- Tường + vân vải lanh -->
+  <rect width="720" height="300" fill="url(#wall)"/>
+  <rect width="720" height="300" fill="url(#weave)"/>
+  <!-- Vệt nắng từ cửa sổ -->
+  <polygon points="430,0 560,0 380,300 220,300" fill="url(#light)" opacity=".7"/>
+
+  <!-- Giá treo đồ phía sau -->
+  <g opacity=".55">
+    <line x1="470" y1="46" x2="700" y2="46" stroke="#7A6248" stroke-width="3" stroke-linecap="round"/>
+    <g fill="none" stroke="#7A6248" stroke-width="1.4">
+      <path d="M505 46q0-8 6-8"/><path d="M560 46q0-8 6-8"/><path d="M615 46q0-8 6-8"/><path d="M665 46q0-8 6-8"/>
+    </g>
+    <path d="M490 54l15-8 15 8 6 120h-42z" fill="#C9B08E"/>
+    <path d="M545 54l15-8 15 8 10 150h-60z" fill="#8F9C8A"/>
+    <path d="M600 54l15-8 15 8 4 110h-38z" fill="#E4D6C0"/>
+    <path d="M650 54l15-8 15 8 12 140h-54z" fill="#5E4B44"/>
+  </g>
+
+  <!-- Bàn gỗ -->
+  <ellipse cx="360" cy="300" rx="420" ry="20" fill="#000" opacity=".12" filter="url(#soft)"/>
+  <rect x="0" y="232" width="720" height="68" fill="url(#table)"/>
+  <rect x="0" y="232" width="720" height="4" fill="#D2AE87" opacity=".7"/>
+  <g stroke="#6F4F35" stroke-width=".8" opacity=".35" fill="none">
+    <path d="M0 252q180 6 360 0t360 2"/><path d="M0 272q200-5 380 2t340-3"/><path d="M0 290q150 4 300-1t420 3"/>
+  </g>
+
+  <!-- Manơcanh + đầm đang may -->
+  <g>
+    <ellipse cx="200" cy="236" rx="48" ry="6" fill="#000" opacity=".2" filter="url(#soft)"/>
+    <rect x="196" y="176" width="8" height="58" fill="#3B302A"/>
+    <path d="M176 236h48l-6-6h-36z" fill="#3B302A"/>
+    <rect x="193" y="30" width="14" height="14" rx="3" fill="#3B302A"/>
+    <!-- thân -->
+    <path d="M160 58q40-20 80 0q8 30-4 60q-6 22 6 50q-42 14-84 0q12-28 6-50q-12-30-4-60z" fill="url(#form)"/>
+    <!-- đầm -->
+    <path d="M166 74q34-12 68 0l-4 38q-2 10 4 18l28 92q-62 16-124 0l28-92q6-8 4-18z" fill="url(#dress)"/>
+    <path d="M200 70v52" stroke="#CDB894" stroke-width=".8" stroke-dasharray="2 2"/>
+    <path d="M172 118q28 8 56 0" stroke="#BFA77F" stroke-width="1.2" fill="none"/>
+    <g stroke="#D8C4A2" stroke-width="1" fill="none" opacity=".9">
+      <path d="M182 130q-12 50-30 88"/><path d="M200 132q-4 50-6 92"/><path d="M218 130q10 50 30 88"/>
+    </g>
+    <!-- ghim -->
+    <g fill="#A3362E"><circle cx="171" cy="96" r="2"/><circle cx="229" cy="96" r="2"/><circle cx="186" cy="121" r="2"/><circle cx="214" cy="121" r="2"/></g>
+    <!-- thước dây vắt cổ -->
+    <path d="M168 60q32 18 64 0" stroke="#E2B640" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M170 61q-6 40-2 96" stroke="#E2B640" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M230 61q8 30 4 70" stroke="#E2B640" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g stroke="#7A5A10" stroke-width=".8">
+      <path d="M168 72h4M168 82h4M167 92h4M167 102h4M167 112h4M167 122h4M167 132h4M168 142h4M168 152h4"/>
+      <path d="M230 72h4M231 82h4M232 92h4M232 102h4M232 112h4M232 122h4"/>
+    </g>
+  </g>
+
+  <!-- Cây vải dựng đứng bên phải -->
+  <g>
+    <ellipse cx="600" cy="236" rx="80" ry="6" fill="#000" opacity=".18" filter="url(#soft)"/>
+    <rect x="548" y="96" width="30" height="140" rx="4" fill="url(#bolt1)" transform="rotate(-6 563 236)"/>
+    <rect x="580" y="112" width="30" height="124" rx="4" fill="url(#bolt3)" transform="rotate(-2 595 236)"/>
+    <rect x="612" y="84" width="30" height="152" rx="4" fill="url(#bolt2)" transform="rotate(4 627 236)"/>
+    <g fill="#fff" opacity=".18">
+      <rect x="556" y="100" width="4" height="132" transform="rotate(-6 563 236)"/>
+      <rect x="588" y="116" width="4" height="116" transform="rotate(-2 595 236)"/>
+      <rect x="620" y="88" width="4" height="144" transform="rotate(4 627 236)"/>
+    </g>
+  </g>
+
+  <!-- Trên bàn: vải gấp, kéo, cuộn chỉ, gối ghim, phấn may -->
+  <g>
+    <!-- chồng vải gấp -->
+    <rect x="300" y="214" width="96" height="9" rx="2" fill="#D9C6A8"/>
+    <rect x="304" y="205" width="90" height="9" rx="2" fill="#8C9A86"/>
+    <rect x="298" y="196" width="94" height="9" rx="2" fill="#F3EADB"/>
+    <rect x="296" y="223" width="100" height="9" rx="2" fill="#6E3A33"/>
+
+    <!-- kéo -->
+    <g transform="translate(430 240) rotate(-14)">
+      <path d="M0 -4L74 -1L74 1L0 4z" fill="#B9BDC2"/>
+      <path d="M0 0L70 -10L72 -8L2 4z" fill="#D5D8DC"/>
+      <circle cx="-10" cy="-8" r="9" fill="none" stroke="#1E1B19" stroke-width="4"/>
+      <circle cx="-12" cy="8" r="8" fill="none" stroke="#1E1B19" stroke-width="4"/>
+      <circle cx="2" cy="0" r="2" fill="#555"/>
+    </g>
+
+    <!-- cuộn chỉ -->
+    <g>
+      <rect x="520" y="212" width="16" height="4" fill="#C7A67A"/><rect x="522" y="216" width="12" height="16" fill="#A3362E"/><rect x="520" y="230" width="16" height="4" fill="#C7A67A"/>
+      <rect x="542" y="216" width="14" height="3" fill="#C7A67A"/><rect x="544" y="219" width="10" height="13" fill="#2F3B4C"/><rect x="542" y="230" width="14" height="3" fill="#C7A67A"/>
+      <path d="M534 224q30 6 60 2" stroke="#A3362E" stroke-width=".8" fill="none"/>
+    </g>
+
+    <!-- gối ghim -->
+    <ellipse cx="270" cy="230" rx="18" ry="7" fill="#8B2E28"/>
+    <ellipse cx="270" cy="226" rx="16" ry="8" fill="#B5453C"/>
+    <g stroke="#9AA0A6" stroke-width="1"><path d="M264 222l-3-9M272 220l1-10M278 223l5-8"/></g>
+    <g fill="#E2B640"><circle cx="261" cy="213" r="1.8"/><circle cx="273" cy="210" r="1.8"/><circle cx="283" cy="215" r="1.8"/></g>
+
+    <!-- phấn may -->
+    <path d="M90 236l26-8 4 6-26 8z" fill="#EDE6F2"/>
+  </g>
+
+  <!-- Thẻ thương hiệu nhỏ -->
+  <g transform="translate(36 34)">
+    <rect width="96" height="30" fill="#FBF7EF" stroke="#CBB896" stroke-width="1"/>
+    <text x="48" y="20" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="15" letter-spacing="3" fill="#3A2E24">DÉLA</text>
+  </g>
+  <text x="684" y="22" text-anchor="end" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-size="13" fill="#6E5A40" opacity=".8">Atelier — Thu Đông</text>
+</svg>
