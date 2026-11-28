@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202611281341">
-<link rel="stylesheet" href="css/admin.css?v=202611281341">
-<link rel="stylesheet" href="css/admin-theme.css?v=202611281341">
-<link rel="stylesheet" href="css/toast.css?v=202611281341">
-<link rel="stylesheet" href="css/admin-orders.css?v=202611281341">
+<link rel="stylesheet" href="css/loader.css?v=202611281423">
+<link rel="stylesheet" href="css/admin.css?v=202611281423">
+<link rel="stylesheet" href="css/admin-theme.css?v=202611281423">
+<link rel="stylesheet" href="css/toast.css?v=202611281423">
+<link rel="stylesheet" href="css/admin-orders.css?v=202611281423">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202611281341"></script>
-<script src="js/api.js?v=202611281341"></script>
+<script src="js/toast.js?v=202611281423"></script>
+<script src="js/api.js?v=202611281423"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202611281341"></script>
+<script src="js/loader.js?v=202611281423"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -568,7 +568,7 @@
       <!-- BƯỚC 1 -->
       <section class="pf-sec" id="pfSec1" data-step="1">
         <div class="pf-sec-head"><span class="pf-num">1</span><div><h4>Ảnh &amp; video</h4><p>Ảnh là thứ khách xem đầu tiên — quyết định khách có bấm vào hay không.</p></div></div>
-        <div class="pf-tip"><b>💡 Mẹo:</b> Ảnh <b>đầu tiên</b> là ảnh bìa hiện ở danh sách sản phẩm. Nên có <b>4–8 ảnh dọc</b> (tỉ lệ 3:4), gồm ảnh mặc toàn thân, ảnh cận chất liệu và ảnh mặt sau. Kéo thả để đổi thứ tự (nếu có), bấm ✕ để bỏ ảnh.</div>
+        <div class="pf-tip"><b>💡 Mẹo:</b> Ảnh <b>đầu tiên</b> là ảnh bìa hiện ở danh sách sản phẩm. Nên có <b>4–8 ảnh dọc</b> (tỉ lệ 3:4), gồm ảnh mặc toàn thân, ảnh cận chất liệu và ảnh mặt sau. <b>Kéo ảnh</b> sang vị trí khác để đổi thứ tự (thả vào ô đầu tiên để làm ảnh bìa), bấm ✕ để bỏ ảnh.</div>
         <div class="a-field">
           <label>Ảnh sản phẩm — tối đa 10 ảnh * <span id="imgCountLabel" style="font-weight:400; color:var(--a-ink-soft);"></span></label>
           <div class="a-img-drop" id="imgDrop" onclick="document.getElementById('imgFile').click()">
@@ -580,7 +580,7 @@
         <div class="a-field">
           <label>Video sản phẩm — tối đa 5 video <span class="pf-opt">không bắt buộc, nhưng video 10–30 giây giúp chốt đơn tốt hơn</span> <span id="videoCountLabel" style="font-weight:400; color:var(--a-ink-soft);"></span></label>
           <div class="a-img-drop" id="videoDrop" onclick="document.getElementById('videoFile').click()">
-            <div id="videoDropText">Bấm để tải video từ máy (mỗi video tối đa 50MB, chọn nhiều được)</div>
+            <div id="videoDropText">Kéo video vào đây hoặc bấm để chọn từ máy (mỗi video tối đa 50MB, chọn nhiều được)</div>
             <input type="file" id="videoFile" accept="video/*" multiple style="display:none;" onchange="handleVideoUpload(event)">
           </div>
           <div class="media-grid" id="videoGrid"></div>
@@ -974,16 +974,87 @@ function removeImgItem(idx){ imageItems.splice(idx,1); renderImgGrid(); }
 function renderImgGrid(){
   document.getElementById('imgCountLabel').textContent = `(${imageItems.length}/${MAX_IMAGES})`;
   document.getElementById('imgGrid').innerHTML = imageItems.map((it,i)=>`
-    <div class="media-item">
-      <img src="${it.previewSrc || it.url}">
-      ${i===0?'<div class="cover-tag">Ảnh bìa</div>':''}
+    <div class="media-item" draggable="true" title="Kéo để đổi thứ tự">
+      <img src="${it.previewSrc || it.url}" draggable="false">
+      ${i===0?'<div class="cover-tag">Ảnh bìa</div>':`<div class="order-tag">${i+1}</div>`}
       <button class="remove-x" onclick="removeImgItem(${i})">✕</button>
     </div>
   `).join('');
   document.getElementById('imgDropText').textContent = imageItems.length
     ? 'Bấm để thêm ảnh khác'
-    : 'Bấm để chọn ảnh từ máy (chọn nhiều ảnh cùng lúc được)';
+    : 'Kéo ảnh vào đây hoặc bấm để chọn từ máy (chọn nhiều ảnh cùng lúc được)';
 }
+
+/* Kéo file từ máy thả thẳng vào khung ảnh / video (không cần bấm chọn file).
+   Chỉ phản ứng khi đang kéo FILE (dataTransfer.types có 'Files'), nên không đụng tới
+   việc kéo thả đổi thứ tự ảnh bên dưới. Thả được vào ô chọn file hoặc cả khối ảnh/video. */
+function initFileDropZone(dropId, accept, handler){
+  const drop = document.getElementById(dropId);
+  if(!drop) return;
+  const zone = drop.closest('.a-field') || drop;
+  const hasFiles = e => e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') > -1;
+  let depth = 0;
+  const setOn = on => drop.classList.toggle('drop-active', on);
+  zone.addEventListener('dragenter', e=>{ if(!hasFiles(e)) return; e.preventDefault(); depth++; setOn(true); });
+  zone.addEventListener('dragover', e=>{ if(!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  zone.addEventListener('dragleave', e=>{ if(!hasFiles(e)) return; depth = Math.max(0, depth-1); if(!depth) setOn(false); });
+  zone.addEventListener('drop', e=>{
+    if(!hasFiles(e)) return;
+    e.preventDefault();
+    depth = 0; setOn(false);
+    const all = Array.from(e.dataTransfer.files || []);
+    const files = all.filter(f=>f.type.indexOf(accept) === 0);
+    if(all.length > files.length) showToast(`Đã bỏ qua ${all.length - files.length} file không phải ${accept==='image/'?'ảnh':'video'}`);
+    if(files.length) handler({target:{files, value:''}});
+  });
+}
+initFileDropZone('imgDrop', 'image/', handleImgUpload);
+initFileDropZone('videoDrop', 'video/', handleVideoUpload);
+
+/* Kéo thả để đổi thứ tự ảnh: ảnh đầu tiên là ảnh bìa (hiện trước nhất ở cửa hàng).
+   Gắn sự kiện 1 lần lên #imgGrid (renderImgGrid dựng lại innerHTML nên dùng uỷ quyền sự kiện). */
+(function initImgDragSort(){
+  const grid = document.getElementById('imgGrid');
+  if(!grid) return;
+  let dragFrom = -1;
+  const idxOf = el => Array.prototype.indexOf.call(grid.children, el);
+  const clearOver = () => grid.querySelectorAll('.drag-over').forEach(e=>e.classList.remove('drag-over'));
+  grid.addEventListener('dragstart', e=>{
+    const item = e.target.closest && e.target.closest('.media-item');
+    if(!item){ return; }
+    dragFrom = idxOf(item);
+    e.dataTransfer.effectAllowed = 'move';
+    try{ e.dataTransfer.setData('text/plain', String(dragFrom)); }catch(_){}
+    setTimeout(()=>item.classList.add('dragging'), 0);
+  });
+  grid.addEventListener('dragover', e=>{
+    if(dragFrom < 0) return;
+    const item = e.target.closest && e.target.closest('.media-item');
+    if(!item) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    clearOver();
+    if(idxOf(item) !== dragFrom) item.classList.add('drag-over');
+  });
+  grid.addEventListener('dragleave', e=>{
+    const item = e.target.closest && e.target.closest('.media-item');
+    if(item && !item.contains(e.relatedTarget)) item.classList.remove('drag-over');
+  });
+  grid.addEventListener('drop', e=>{
+    if(dragFrom < 0) return;
+    e.preventDefault();
+    const item = e.target.closest && e.target.closest('.media-item');
+    const to = item ? idxOf(item) : -1;
+    const from = dragFrom;
+    dragFrom = -1;
+    clearOver();
+    if(to < 0 || to === from) { renderImgGrid(); return; }
+    const [moved] = imageItems.splice(from, 1);
+    imageItems.splice(to, 0, moved);
+    renderImgGrid();
+  });
+  grid.addEventListener('dragend', ()=>{ dragFrom = -1; clearOver(); grid.querySelectorAll('.dragging').forEach(e=>e.classList.remove('dragging')); });
+})();
 
 /* ============ VIDEO SẢN PHẨM (tối đa 5 video: file tải lên + link dán) ============ */
 function handleVideoUpload(e){
@@ -1021,8 +1092,8 @@ function renderVideoGrid(skipTextareaSync){
     return `<div class="media-item"><video src="${it.previewSrc || it.url}" muted></video><div class="play-badge">▶</div><button class="remove-x" onclick="removeVideoItem(${i})">✕</button></div>`;
   }).join('');
   document.getElementById('videoDropText').textContent = videoItems.filter(i=>i.source!=='url').length
-    ? 'Bấm để thêm video khác'
-    : `Bấm để tải video từ máy (mỗi video tối đa ${MAX_VIDEO_MB}MB, chọn nhiều được)`;
+    ? 'Kéo thêm video vào đây hoặc bấm để chọn'
+    : `Kéo video vào đây hoặc bấm để chọn từ máy (mỗi video tối đa ${MAX_VIDEO_MB}MB, chọn nhiều được)`;
   if(!skipTextareaSync){
     document.getElementById('fVideoUrls').value = videoItems.filter(it=>it.source==='url').map(it=>it.url).join('\n');
   }
