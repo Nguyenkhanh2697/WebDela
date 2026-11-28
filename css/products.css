@@ -1,0 +1,195 @@
+/* ============================================================
+   PRODUCTS.CSS — Lưới sản phẩm, thẻ sản phẩm, tiêu đề mục, câu chuyện thương hiệu, dải CTA.
+   File này bị mất trong quá trình chỉnh sửa qua nhiều lượt (giống sự cố mất home.js trước đó) —
+   đã dựng lại đầy đủ dựa trên toàn bộ class thực tế được dùng trong js/product-card.js,
+   js/home.js và index.html, đúng theo mọi quyết định thiết kế đã thống nhất trong phiên làm việc
+   (tông đen trắng chủ đạo — --sale đỏ riêng cho giảm giá, tên sản phẩm serif, chấm màu dưới giá...).
+============================================================ */
+
+/* ============ LƯỚI SẢN PHẨM ============ */
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px 20px;}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr); gap:20px 12px;}}
+
+.empty-state{text-align:center; padding:60px 20px; color:var(--ink-soft); font-size:14px;}
+
+/* ============ THẺ SẢN PHẨM ============ */
+.card{position:relative;}
+.card-img{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--bg-alt);}
+.card-img img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0; transition:opacity .4s ease;}
+.card-img img.img2{opacity:0;}
+/* QUAN TRỌNG: hiệu ứng đổi ảnh + hiện nhãn "Xem nhanh" khi rê chuột (:hover) — chỉ bọc trong
+   @media(hover:hover) để CHỈ áp dụng cho thiết bị có chuột thật (desktop/laptop). Trên điện
+   thoại (không có chuột), trình duyệt mặc định bắt buộc CHẠM LẦN 1 để "giả lập" trạng thái
+   hover này, phải CHẠM LẦN 2 mới thực sự kích hoạt click — đây chính là nguyên nhân gây ra
+   lỗi "phải bấm 2 lần mới vào được sản phẩm" trên mobile. Bọc @media(hover:hover) là cách sửa
+   chuẩn cho vấn đề này — trình duyệt trên điện thoại không khớp điều kiện này nên bỏ qua hẳn
+   hiệu ứng hover, chạm 1 lần là vào thẳng luôn. */
+@media(hover:hover){
+  .card:hover .card-img img.img2{opacity:1;}
+}
+
+/* Skeleton loading cho ảnh (mạng chậm vẫn biết đang tải, không phải trang lỗi) */
+.card-img img.img1{opacity:0;}
+.card-img.img-loaded img.img1{opacity:1;}
+.card-img::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(100deg, var(--bg-alt) 30%, #EDE6D6 50%, var(--bg-alt) 70%);
+  background-size:200% 100%; animation:card-img-shimmer 1.3s ease-in-out infinite;
+}
+.card-img.img-loaded::before{display:none;}
+@keyframes card-img-shimmer{ 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+
+.card-badges{position:absolute; top:10px; left:10px; display:flex; flex-direction:column; gap:6px; z-index:3;}
+.badge{font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; padding:5px 10px; letter-spacing:.08em; text-transform:uppercase; background:var(--card); color:var(--ink); border:1px solid var(--ink);}
+.badge.new{background:var(--card); color:var(--ink); border-color:var(--ink);}
+.badge.sale{background:var(--sale); color:#fff; border-color:var(--sale);}
+.badge.low{background:var(--card); color:var(--ink); border-color:var(--ink);}
+.badge.soldout{background:#3a3a3a; color:#fff; border-color:#3a3a3a;}
+.badge.preorder{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+.card.is-soldout .card-img{filter:grayscale(.35) opacity(.7);}
+
+.card-wish{position:absolute; top:10px; right:10px; z-index:3; background:rgba(255,255,255,.85); border:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.card-wish svg{width:16px; height:16px;}
+.card-wish.active svg{fill:var(--ink); stroke:var(--ink);}
+
+.card-quick{position:absolute; bottom:10px; right:10px; z-index:3; background:rgba(255,255,255,.85); border:none; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12); transition:all .25s;}
+.card-quick svg{width:17px; height:17px;}
+/* Desktop (có chuột thật): ẩn sẵn, chỉ hiện khi rê chuột vào thẻ — tinh tế, đỡ rối mắt khi
+   lướt cả dải sản phẩm. Mobile/cảm ứng: HIỆN SẴN LUÔN — vì không có "hover" để hiện ra, nếu
+   ẩn theo kiểu desktop thì trên điện thoại sẽ KHÔNG BAO GIỜ thấy được nút này (đây chính là lý
+   do "chưa thấy nút Mua nhanh" trên mobile) — bấm được ngay, không cần thao tác gì thêm. */
+@media(hover:hover){
+  .card-quick{opacity:0; transform:translateY(6px);}
+  .card:hover .card-quick{opacity:1; transform:translateY(0);}
+}
+
+.card-info{padding:16px 2px 4px;}
+.card-info .cat{display:none;}
+.card-info h3{font-size:14.5px; font-weight:500; text-transform:none; letter-spacing:0; margin:0 0 6px; font-family:'Playfair Display',serif; line-height:1.35;}
+
+.price-row{display:flex; gap:8px; align-items:baseline; font-family:'Inter',sans-serif; font-size:13px; font-weight:400; color:var(--ink-soft);}
+.price-old{text-decoration:line-through; color:var(--ink-soft); font-size:12px; font-weight:400;}
+.price-new{color:var(--sale); font-weight:700;}
+.price-preorder-tag{font-size:9.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); border:1px solid var(--ink); padding:2px 6px; border-radius:3px;}
+
+/* Chấm tròn màu bên dưới tên sản phẩm (kiểu Versace) — cho khách biết sản phẩm có mấy màu
+   mà không cần bấm vào xem chi tiết */
+.swatches{display:flex; gap:5px; margin-top:8px;}
+.swatch{width:13px; height:13px; border-radius:50%; border:1px solid rgba(0,0,0,.15); flex-shrink:0; cursor:pointer; box-sizing:content-box;}
+.swatch.sel{outline:2px solid var(--ink); outline-offset:2px;}
+/* ============ POPUP "MUA NHANH" (Quick Buy) ============ */
+.qv-block{margin-bottom:16px;}
+.qv-label{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:8px; font-weight:500;}
+.qv-label b{color:var(--ink); text-transform:none; letter-spacing:0; font-weight:600;}
+.qv-sizes{display:flex; flex-wrap:wrap; gap:8px;}
+.qv-detail-link{display:block; text-align:center; margin-top:14px; font-size:12px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px;}
+@media(hover:hover){ .qv-detail-link:hover{color:var(--ink);} }
+/* ============ TRANG "MUA NHANH" RIÊNG ============ */
+.qb-back-link{display:inline-block; font-size:12.5px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; margin:24px 0 20px;}
+@media(hover:hover){ .qb-back-link:hover{color:var(--ink);} }
+.qb-product-head{display:flex; gap:16px; align-items:center; margin-bottom:22px;}
+.qb-product-img{width:88px; height:110px; object-fit:cover; border-radius:8px; flex:none;}
+.qb-product-name{font-family:'Playfair Display',serif; font-weight:600; font-size:19px; margin:4px 0 8px; line-height:1.3;}
+/* Thẻ từng bước (Sản phẩm / Thông tin giao hàng / Xác nhận) — tách biệt rõ ràng bằng nền +
+   viền, đúng mô-tuýp các sàn TMĐT lớn (Shopee/Lazada/Tiki) chia quy trình đặt hàng thành từng
+   khối rõ ràng, dễ theo dõi, thay vì 1 danh sách dài liền mạch không phân đoạn. */
+.qb-page-title{font-family:'Playfair Display',serif; font-weight:600; font-size:24px; margin:4px 0 20px;}
+.qb-card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px;}
+.qb-card-head{display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:.02em; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line);}
+.qb-step-num{
+  display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%;
+  background:var(--ink); color:var(--bg); font-size:11px; font-weight:700; flex:none;
+}
+@media(max-width:600px){
+  .qb-back-link{margin-top:16px;}
+  .qb-page-title{font-size:20px;}
+  .qb-card{padding:16px;}
+  .qb-product-img{width:72px; height:90px;}
+  .qb-product-name{font-size:16px;}
+}
+/* Thanh đặt hàng CỐ ĐỊNH ở đáy màn hình — hiện NGAY TỪ ĐẦU trang (không phải chỉ khi cuộn tới
+   thẻ cuối cùng), khách luôn bấm được ngay, không phải cuộn hết cả 3 thẻ mới tìm ra nút. */
+#quickBuyBody{padding-bottom:88px;}
+.qb-sticky-bar{
+  position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--line);
+  padding:14px 20px calc(14px + env(safe-area-inset-bottom)); z-index:50; box-shadow:0 -4px 16px rgba(0,0,0,.06);
+}
+.qb-sticky-bar .order-submit-btn{position:static; max-width:600px; margin:0 auto;}
+/* Nút trong popup "Mua nhanh" — khung khá hẹp (chia đôi cột trong modal), nếu dùng nguyên
+   style nút to toàn site (chữ hoa, dãn cách rộng, đệm 30px ngang) sẽ khiến chữ dài như
+   "+ Thêm vào đơn nháp" bị vỡ dòng/tràn ra ngoài rất xấu. Thu nhỏ riêng cho đúng khung này. */
+.qv-action-btn{font-size:11px; letter-spacing:.03em; padding:13px 10px; white-space:nowrap;}
+@media(max-width:720px){
+  #quickViewBody{grid-template-columns:1fr !important;}
+}
+
+/* ============ MỤC "SẢN PHẨM NỔI BẬT" — giờ hiện đầy đủ nhãn (Mới/Sale/Pre-order/Hết hàng)
+   và giá như các mục khác, để khách thấy rõ thông tin ngay không cần bấm vào xem chi tiết.
+   (Trước đây cố tình ẩn hết badge/giá cho tối giản kiểu Versace, nay đổi lại theo yêu cầu —
+   riêng nút tim/xem nhanh/chấm màu vẫn ẩn để ảnh không bị rối vì carousel khá nhỏ). */
+#autoScrollTrack .card-wish,
+#autoScrollTrack .swatches{display:none;}
+/* Nút "Mua nhanh" VẪN hiện ở đây (khác với tim yêu thích/swatches màu — vẫn ẩn cho gọn) —
+   theo yêu cầu gắn cả vào mục Sản phẩm nổi bật, không chỉ riêng Tổng hợp sản phẩm/Trang chủ. */
+#autoScrollTrack .card-quick{opacity:1 !important; transform:none !important;}
+#autoScrollTrack .card-info{padding-top:14px;}
+
+@media(max-width:720px){
+  .card-info h3{font-size:13px; line-height:1.35;}
+  .price-row{font-size:12px;}
+}
+
+/* ============ TIÊU ĐỀ MỤC (section-head) ============ */
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; padding-bottom:0;}
+.section-head h2{font-size:24px; font-weight:500; text-transform:none; letter-spacing:0;}
+/* Tiêu đề canh giữa kiểu biên tập — dùng cho section không kèm tab/link bên cạnh */
+.section-head.center{justify-content:center; align-items:center; text-align:center; flex-direction:column; gap:4px;}
+/* Chữ giữ đúng kích thước/kiểu font như tiêu đề thường ("Sản phẩm nổi bật") — chỉ khác vị
+   trí canh giữa, không còn chữ hoa/dãn cách riêng như trước để đồng nhất toàn trang. */
+.section-head.center h2{font-size:24px; font-weight:500; text-transform:none; letter-spacing:0;}
+@media(max-width:720px){
+  .section-head{margin-bottom:22px;}
+  .section-head h2{font-size:19px;}
+}
+
+/* ============ CÂU CHUYỆN THƯƠNG HIỆU ============ */
+.brand-story{padding:80px 0; background:var(--bg-alt);}
+.brand-story-inner{display:grid; grid-template-columns:.72fr 1fr; gap:60px; align-items:center;}
+/* Ảnh thu nhỏ lại — trước đây chiếm nửa khối (1fr 1fr) nên quá to, lấn át phần chữ. Giờ khung
+   ảnh hẹp hơn (cột .72fr) + giới hạn max-width để ảnh chỉ còn như 1 điểm nhấn bên cạnh câu
+   chuyện thương hiệu, không còn to bằng nửa section như trước. */
+.brand-story-img{aspect-ratio:4/5; overflow:hidden; max-width:340px; margin:0 auto;}
+.brand-story-img img{width:100%; height:100%; object-fit:cover;}
+.brand-story-text h2{font-size:26px; font-weight:400; text-transform:none; letter-spacing:0; margin:10px 0 18px; line-height:1.3;}
+.brand-story-body{font-size:14.5px; line-height:1.8; color:var(--ink-soft); margin-bottom:26px;}
+.brand-story-body em{color:var(--ink); font-style:italic; font-family:'Playfair Display',serif;}
+@media(max-width:820px){
+  .brand-story-inner{grid-template-columns:1fr; gap:32px;}
+  .brand-story-img{max-width:260px;}
+  .brand-story{padding:50px 0;}
+}
+
+/* ============ DẢI CTA CANH GIỮA (tham khảo "JOIN THE HOUSE OF..." của Versace) ============ */
+.cta-band{padding:80px 0; text-align:center;}
+.cta-band .wrap{max-width:560px;}
+.cta-band-eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:14px;}
+.cta-band h2{font-size:26px; margin-bottom:14px;}
+.cta-band p{font-size:14px; line-height:1.7; color:var(--ink-soft); margin-bottom:28px;}
+@media(max-width:720px){
+  .cta-band{padding:56px 0;}
+  .cta-band h2{font-size:21px;}
+}
+
+/* ============ ĐÁNH GIÁ KHÁCH HÀNG TRÊN TRANG CHỦ ============ */
+.home-reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+@media(max-width:820px){.home-reviews-grid{grid-template-columns:1fr;}}
+
+/* ============ TABS "MỚI VỀ / BÁN CHẠY / XU HƯỚNG" (mục Tuyển chọn cho bạn) ============
+   Hàng ngang, chữ nhỏ, chỉ mục đang chọn có gạch chân — gọn gàng, hài hòa, không chiếm
+   nhiều diện tích, khách bấm vào để chuyển đổi giữa các nhóm sản phẩm. */
+.tabs{display:flex; gap:22px; align-items:center;}
+.tab{font-size:12px; letter-spacing:.03em; color:var(--ink-soft); cursor:pointer; padding-bottom:5px; border-bottom:1px solid transparent; transition:color .2s, border-color .2s;}
+@media(hover:hover){ .tab:hover{color:var(--ink);} }
+.tab.active{color:var(--ink); border-bottom-color:var(--ink); font-weight:500;}
+@media(max-width:480px){ .tabs{gap:14px;} .tab{font-size:11px;} }

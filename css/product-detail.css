@@ -1,0 +1,309 @@
+/* ============ TRANG CHI TIẾT SẢN PHẨM ============ */
+  .pd-layout{display:grid; grid-template-columns:1fr 1fr; gap:56px; padding:48px 0;}
+  .pd-layout > div{min-width:0;} /* khắc phục lỗi CSS Grid kinh điển: item con có nội dung tràn ngang
+    (dải ảnh đánh giá tự chạy) sẽ ép cả cột grid rộng ra theo min-content nếu không có dòng này */
+  @media(max-width:860px){.pd-layout{grid-template-columns:1fr; gap:24px;}}
+  .pd-gallery-main{aspect-ratio:3/4; overflow:hidden; background:var(--bg-alt); position:relative;}
+  /* Ảnh chính TRÀN VIỀN (full-bleed) trên di động — phá vỡ padding 2 bên của .wrap bằng margin
+     âm, để ảnh to rộng hết màn hình như các trang landing thời trang tham khảo, thay vì bị
+     bó hẹp lại với khoảng trắng 2 bên. Cao hơn (aspect-ratio cao hơn) để ảnh chiếm nhiều diện
+     tích màn hình hơn, tạo cảm giác choáng ngợp/ấn tượng ngay từ đầu trang sản phẩm. Chỉ áp
+     dụng khi bố cục đã chuyển 1 cột (dưới 860px, khớp đúng breakpoint .pd-layout bên dưới) —
+     trên desktop 2 cột vẫn giữ nguyên kích thước gọn trong lưới như cũ. */
+  @media(max-width:860px){
+    .pd-gallery-main{margin:0 -24px; width:calc(100% + 48px); aspect-ratio:3/4.3;}
+  }
+  @media(max-width:720px){
+    .pd-gallery-main{margin:0 -16px; width:calc(100% + 32px);}
+  }
+  .pd-gallery-main img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.16,1,.3,1), opacity .3s ease;}
+  @media(hover:hover){ .pd-gallery-main:hover img{transform:scale(1.08);} }
+
+  /* Skeleton loading cho ảnh chính (thường là ảnh lớn nhất trang, chậm nhất khi mạng yếu) */
+  .pd-gallery-main img{opacity:0;}
+  .pd-gallery-main.img-loaded img{opacity:1;}
+  .pd-gallery-main::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(100deg, var(--bg-alt) 30%, #EDE6D6 50%, var(--bg-alt) 70%);
+    background-size:200% 100%; animation:card-img-shimmer 1.3s ease-in-out infinite;
+  }
+  .pd-gallery-main.img-loaded::before{display:none;}
+  #pdVideoWrap{position:absolute; inset:0; background:#000;}
+  #pdVideoWrap video, #pdVideoWrap iframe{width:100%; height:100%; object-fit:cover; border:none; display:block;}
+  /* ============ DẢI THUMBNAIL ẢNH/VIDEO — XUỐNG DÒNG KHI NHIỀU ẢNH ============
+     Theo đúng yêu cầu: nhiều ảnh thì tự xuống dòng (flex-wrap) thay vì cuộn ngang — không
+     còn giới hạn số lượng, không tràn/vỡ layout dù sản phẩm có bao nhiêu ảnh/video. */
+  .pd-thumbs{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;}
+  .pd-thumbs .pd-thumb-wrap{position:relative; width:70px; height:88px; cursor:pointer; flex-shrink:0;}
+  .pd-thumbs img{width:70px; height:88px; object-fit:cover; cursor:pointer; opacity:.55; border:1px solid transparent; flex-shrink:0;}
+  .pd-thumbs img.sel{opacity:1; border-color:var(--ink);}
+  .pd-thumb-play{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;}
+  .pd-thumb-play svg{width:22px; height:22px; color:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));}
+  .pd-gallery-arrows{position:absolute; top:50%; width:100%; display:flex; justify-content:space-between; transform:translateY(-50%); padding:0 12px;}
+  .pd-gallery-arrows button{background:rgba(255,255,255,.85); border:none; width:34px; height:34px; border-radius:50%;}
+  .pd-cat{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft);}
+  .pd-title{font-family:'Playfair Display',serif; font-style:normal; font-weight:600; text-transform:none; font-size:26px; letter-spacing:-.005em; line-height:1.32; margin:8px 0 12px;}
+
+  /* Đồng hồ đếm ngược khuyến mãi — chỉ hiện với sản phẩm đang sale */
+  /* Đồng hồ đếm ngược ưu đãi — làm nổi bật hơn (nền màu wine đậm thay vì viền nhạt) để tạo
+     cảm giác cấp bách rõ ràng, đúng tinh thần "sale sắp hết giờ". */
+  .pd-countdown{display:flex; align-items:center; gap:11px; background:var(--sale); color:#fff; padding:16px 20px; font-size:15px; margin-bottom:16px; border-radius:3px; font-weight:600; animation:countdownPulse 1.8s ease-in-out infinite;}
+  /* Icon đồng hồ lắc MẠNH liên tục — biên độ lắc lớn hơn hẳn để thật sự thu hút ánh nhìn. */
+  .pd-countdown-icon{font-size:30px; display:inline-block; animation:countdownShake 1s ease-in-out infinite;}
+  .pd-countdown-time{font-weight:800; font-size:21px; color:#fff; letter-spacing:.04em; margin-left:auto; font-variant-numeric:tabular-nums; animation:countdownShake 1s ease-in-out infinite;}
+  /* Chữ "Ưu đãi kết thúc trong" cũng rung nhẹ theo, đồng bộ nhịp với icon đồng hồ. */
+  .pd-countdown > span:not(.pd-countdown-icon):not(.pd-countdown-time){animation:countdownTextShake 1s ease-in-out infinite;}
+  @keyframes countdownShake{
+    0%, 100%{transform:rotate(0deg) scale(1);}
+    10%{transform:rotate(-18deg) scale(1.08);} 20%{transform:rotate(16deg) scale(1.08);} 30%{transform:rotate(-14deg);}
+    40%{transform:rotate(10deg);} 50%{transform:rotate(-4deg);} 60%{transform:rotate(0deg) scale(1);}
+  }
+  @keyframes countdownTextShake{
+    0%, 55%, 100%{transform:translateX(0);}
+    10%{transform:translateX(-2px);} 20%{transform:translateX(2px);} 30%{transform:translateX(-2px);} 40%{transform:translateX(1px);}
+  }
+  /* Toàn khung khuyến mãi tự "thở" nhẹ (đổ bóng phồng lên rồi xẹp xuống) — tạo cảm giác sống
+     động, cấp bách hơn hẳn so với 1 khối màu tĩnh đứng yên hoàn toàn. */
+  @keyframes countdownPulse{
+    0%, 100%{box-shadow:0 0 0 0 rgba(176,39,42,.45);}
+    50%{box-shadow:0 0 0 10px rgba(176,39,42,0);}
+  }
+  @media(prefers-reduced-motion: reduce){
+    .pd-countdown, .pd-countdown-icon, .pd-countdown-time, .pd-countdown > span{animation:none;}
+  }
+
+  .pd-price-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+
+  /* ============ KHỐI TIN CẬY NGẮN Ở TRANG "MUA NHANH" (js/quickbuy.js) ============
+     CSS này từng bị xoá khi gộp khối trust-row trùng lặp ở trang chi tiết sản phẩm chính
+     (nơi có sẵn khối "Chính sách bán hàng" đầy đủ nên bỏ bớt cho gọn) — nhưng quên mất trang
+     "Mua nhanh" (bấm "Mua nhanh" ngay trên thẻ sản phẩm, không qua trang chi tiết) VẪN dùng
+     đúng 2 class này, và KHÔNG có khối chính sách nào khác thay thế — nên khi xoá CSS, icon ở
+     đây mất kích thước quy định, hiện ra to hết cỡ gốc SVG (~300px). Thêm lại đây, kích
+     thước nhỏ gọn phù hợp cho 1 dòng nhắc nhở ngắn trước nút xác nhận, không cần cầu kỳ như
+     khối "Chính sách bán hàng" chính. */
+  .pd-trust-row{display:flex; flex-wrap:wrap; gap:10px 20px; margin:14px 0 0; padding:14px; background:var(--bg-alt); border-radius:8px;}
+  .pd-trust-item{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink); font-weight:600;}
+  .pd-trust-item svg{width:20px; height:20px; flex-shrink:0; color:var(--ink);}
+  .pd-price{font-family:'Inter',sans-serif; font-size:26px; font-weight:600; color:var(--wine); margin-bottom:4px;}
+  .pd-discount-badge{background:var(--sale); color:#fff; font-size:12px; font-weight:700; padding:4px 9px; border-radius:3px;}
+  .pd-discount-badge.pd-preorder-badge{background:var(--ink);}
+
+  /* Nhắc nhở tin cậy cạnh giá, củng cố quyết định mua ngay tại điểm quan trọng nhất — khối
+     pd-trust-row cũ đã BỊ XOÁ (gộp chung vào "Chính sách bán hàng" pd-policy-grid bên dưới,
+     vì 3/4 mục bị trùng nội dung — VD "Kiểm tra hàng trước khi thanh toán" trùng với thẻ
+     "Thanh toán", "Giao COD toàn quốc" trùng với thẻ "Vận chuyển"... — tách 2 khối riêng
+     nhìn thừa/lặp lại). Mục còn lại "Hàng chuẩn 100%" không mất đi hoàn toàn — vẫn còn ở
+     thanh chạy trên đầu trang (trustbar, xem base.css). */
+
+  .stars{color:#E9AC30; font-size:16px; margin-bottom:6px; letter-spacing:1px; text-shadow:0 1px 1px rgba(0,0,0,.08);}
+  .pd-sold-count{font-family:'Inter',sans-serif; font-size:12px; color:var(--ink-soft); letter-spacing:0; vertical-align:middle;}
+  /* "Voucher chip" kiểu Shopee — viền đứt nét đặc trưng hình tấm vé, tạo cảm giác "ưu đãi" dù
+     nội dung bên trong là chính sách thật (COD/đổi size/đổi lỗi), không phải mã giảm giá giả. */
+  .variant-block{margin-bottom:22px;}
+  .variant-block h5{font-size:12px; text-transform:uppercase; letter-spacing:.1em; font-weight:500; color:var(--ink-soft); margin-bottom:12px;}
+  .size-guide-link{font-size:11.5px; letter-spacing:.03em; text-decoration:underline; color:var(--ink-soft); margin-left:10px;}
+  .size-opt2{border:1px solid var(--line); padding:11px 18px; font-size:14px; letter-spacing:.03em; background:var(--card); color:var(--ink);}
+  .size-opt2.sel{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .size-opt2:disabled{opacity:.3; text-decoration:line-through; cursor:not-allowed;}
+  .pd-soldout-note{font-size:12px; color:var(--sale); margin:10px 0 0; font-weight:500;}
+  .pd-actions{display:flex; flex-direction:column; gap:10px; margin:26px 0 14px;}
+  /* Dòng cam kết ngắn gọn ngay dưới nút "Mua ngay" — tăng niềm tin đúng lúc khách sắp quyết
+     định mua, tham khảo cấu trúc landing page bán hàng phổ biến, nhưng viết giọng văn tối
+     giản/tinh tế thay vì hô hào, giữ đúng tinh thần thương hiệu Déla. */
+  .pd-guarantee-note{font-size:11.5px; color:var(--ink-soft); text-align:center; margin:-2px 0 0; letter-spacing:.01em;}
+  .pd-actions-row{display:flex; gap:10px;}
+  .pd-actions-row .btn{flex:1;}
+  .pd-actions .btn-solid{font-size:14px; padding:17px; font-weight:600; letter-spacing:.08em;}
+
+  /* Thanh cảnh báo tồn kho — dựa trên số liệu tồn kho thật */
+  .pd-stock-bar{height:6px; background:var(--line); border-radius:4px; overflow:hidden; margin-bottom:14px;}
+  .pd-stock-bar-fill{height:100%; border-radius:4px; transition:width .4s ease;}
+
+  .accordion-item{border-top:1px solid var(--line);}
+  .accordion-item:last-child{border-bottom:1px solid var(--line);}
+  /* Chữ mô tả sản phẩm & tiêu đề mục cỡ TO hơn hẳn (13.5px→15.5px, 15.5px→17px) — khách hàng
+     đặt trực tiếp qua landing quảng cáo chủ yếu là các chị/cô lớn tuổi, cần chữ dễ đọc hơn
+     chữ nhỏ kiểu web thời trang thông thường. */
+  .accordion-head{display:flex; justify-content:space-between; align-items:center; padding:16px 2px; cursor:pointer; font-size:17px; letter-spacing:0; text-transform:none; font-weight:500; font-family:'Playfair Display',serif; font-style:italic; color:var(--ink);}
+  .accordion-body{max-height:0; overflow:hidden; transition:max-height .3s ease; font-size:15.5px; color:var(--ink-soft); line-height:1.7; letter-spacing:.005em;}
+  /* Cụm từ quan trọng (in đậm bằng <b>) trong nội dung — đổi màu ấm + gạch chân thay vì đen
+     tuyền như chữ thường, để nổi bật đúng ý mà vẫn tinh tế, không chỏi với tông tối giản. */
+  .accordion-body b{color:#9C6B1F; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;}
+  .accordion-body.open{max-height:900px; padding-bottom:16px;}
+  @media(max-width:720px){ .accordion-head{font-size:16px;} .accordion-body{font-size:15px;} }
+  .sticky-add{display:none;}
+  @media(max-width:720px){
+    /* Trước đây chừa khoảng cách 56px phía dưới (tính cho 1 thanh điều hướng dưới cùng dạng
+       tab-bar) — nhưng thanh đó không hề tồn tại trong code, để lại khoảng trống vô nghĩa
+       khiến nút "Mua ngay" lơ lửng giữa chừng thay vì nằm sát đáy màn hình. Sửa lại nằm
+       đúng sát đáy, chỉ chừa khoảng an toàn cho tai thỏ/thanh home iPhone (nếu có). */
+    /* Sửa lại bố cục: giá tiền + 2 nút icon (yêu thích/giỏ) cố định gọn, không kéo giãn — chỉ
+       nút "Mua ngay" chiếm phần không gian còn lại. Trước đây nút "+Giỏ" cũng kéo giãn (flex:1)
+       ngang bằng "Mua ngay", cộng thêm giá tiền chen giữa khiến cả dải bị chật/sát mép. */
+    .sticky-add.show{display:flex; position:fixed; bottom:env(safe-area-inset-bottom); left:0; width:100%; background:var(--card); border-top:1px solid var(--line); padding:10px 14px; z-index:54; gap:8px; align-items:center;}
+    .sticky-add #stickyPrice{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .sticky-add .btn-solid{flex:1; text-align:center; padding:12px;}
+  }
+  @media(max-width:360px){ .sticky-add .sticky-price-wrap{display:none;} }
+  .review-item{border-top:1px solid var(--line); padding:20px 0;}
+  .review-head{display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft); margin-bottom:6px;}
+  .verified{color:#16A34A; font-size:11px; margin-left:8px; font-weight:500;}
+
+  /* ============ ĐÁNH GIÁ KHÁCH HÀNG KIỂU "UY TÍN" (avatar, ảnh khách chụp tự chạy,
+     phản hồi người bán) — dùng cho đánh giá thật do admin thêm qua trang quản trị. ============ */
+  .review-item2{padding:22px 0;}
+  .review-top{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .review-avatar{width:42px; height:42px; border-radius:50%; object-fit:cover; flex-shrink:0;}
+  .review-avatar-fallback{
+    display:flex; align-items:center; justify-content:center; background:var(--sand); color:var(--ink);
+    font-weight:700; font-size:16px; font-family:'Playfair Display',serif;
+  }
+  .review-top-info{display:flex; flex-direction:column; gap:3px;}
+  .review-name{font-weight:600; font-size:14px;}
+  .review-variant{font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;}
+  .review-text{font-size:13.5px; line-height:1.6; margin:0 0 12px;}
+
+  .review-photos-wrap{display:block; width:100%; overflow:hidden; margin-bottom:14px; border-radius:8px; min-width:0;}
+  .review-photos-track{display:flex; justify-content:flex-start; width:100%; gap:6px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; min-width:0;}
+  .review-photos-track::-webkit-scrollbar{display:none;}
+  .review-photo{flex:0 0 auto; width:120px; height:120px; border-radius:8px; overflow:hidden; cursor:pointer;}
+  .review-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease;}
+  @media(hover:hover){ .review-photo:hover img{transform:scale(1.06);} }
+
+  /* ============ LIGHTBOX ẢNH ĐÁNH GIÁ ============ */
+  .review-lightbox{
+    position:fixed; inset:0; background:rgba(17,17,17,.94); z-index:200;
+    display:none; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .25s ease;
+  }
+  .review-lightbox.show{display:flex; opacity:1;}
+  .review-lightbox-img{max-width:88vw; max-height:82vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.4);}
+  .review-lightbox-close{
+    position:absolute; top:24px; right:24px; background:none; border:none; color:#fff;
+    font-size:22px; cursor:pointer; width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; transition:background .2s;
+  }
+  @media(hover:hover){ .review-lightbox-close:hover{background:rgba(255,255,255,.12);} }
+  .review-lightbox-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%;
+    border:none; background:rgba(255,255,255,.12); color:#fff; font-size:26px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:background .2s;
+  }
+  @media(hover:hover){ .review-lightbox-arrow:hover{background:rgba(255,255,255,.24);} }
+  .review-lightbox-prev{left:20px;}
+  .review-lightbox-next{right:20px;}
+  .review-lightbox-counter{position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:#fff; font-size:12px; letter-spacing:.05em;}
+  @media(max-width:720px){
+    .review-lightbox-arrow{width:38px; height:38px; font-size:20px;}
+    .review-lightbox-prev{left:8px;} .review-lightbox-next{right:8px;}
+  }
+
+  .review-seller-reply{background:var(--bg-alt); border-radius:8px; padding:14px 16px; margin-bottom:12px;}
+  .review-seller-reply-title{font-weight:600; font-size:13px; margin-bottom:6px;}
+  .review-seller-reply p{font-size:13px; line-height:1.6; margin:0; color:var(--ink-soft);}
+
+  .review-foot{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-soft);}
+  .review-likes{display:flex; align-items:center; gap:4px;}
+
+  /* ============ CHÍNH SÁCH BÁN HÀNG — 4 THẺ NGAY DƯỚI NÚT MUA ============
+     Đặt đúng điểm khách sắp quyết định mua — làm nổi bật các cam kết THẬT (bảo hành/vận
+     chuyển/thanh toán/hotline) để dễ đọc, dễ tiếp cận, tăng uy tín. Giữ đúng tông đen-trắng-
+     kem tối giản của Déla (không dùng thẻ màu mè kiểu chợ) — vẫn nổi bật nhờ khung viền +
+     nền --bg-alt tách bạch hẳn khỏi phần nội dung xung quanh. */
+  .pd-policy{background:var(--bg-alt); border-radius:10px; padding:18px 16px 20px; margin:4px 0 22px;}
+  .pd-policy-title{font-size:11px; text-transform:uppercase; letter-spacing:.14em; font-weight:600; color:var(--ink-soft); margin-bottom:14px;}
+  .pd-policy-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px 14px;}
+  @media(max-width:420px){.pd-policy-grid{grid-template-columns:1fr;}}
+  /* Icon TRÊN + chữ CĂN GIỮA bên dưới (thay vì icon-trái/chữ-phải như trước), icon to hẳn lên. */
+  .pd-policy-card{display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px;}
+  .pd-policy-card svg{width:44px; height:44px; flex-shrink:0;}
+  /* Màu icon giờ dùng gradient vàng ánh kim "goldMetallic" khai báo trực tiếp trong HTML
+     (stroke="url(#goldMetallic)"), không còn dùng màu rời theo nth-child như trước nữa. */
+  .pd-policy-card h6{font-size:13px; font-weight:600; margin:0 0 3px; font-family:'Inter',sans-serif; letter-spacing:0;}
+  .pd-policy-card p{font-size:12px; line-height:1.5; color:var(--ink-soft); margin:0;}
+  .pd-policy-phone{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
+
+  /* ============ ĐÁNH GIÁ KIỂU "BÌNH LUẬN FACEBOOK" ============
+     Avatar tròn + bong bóng chữ xám nhạt bo góc (giống comment Facebook thật) thay vì khung
+     kẻ line cũ — quen mắt, dễ đọc, tăng cảm giác đây là bình luận thật từ khách chứ không
+     phải nội dung PR. Dòng "Thích · Phản hồi · 👍 N · x phút trước" nằm ngay dưới bong bóng,
+     đúng bố cục Facebook. Phản hồi của người bán lồng bên dưới, thụt vào, avatar là logo shop. */
+  /* ============ THANH CÔNG CỤ TRÊN DANH SÁCH ĐÁNH GIÁ (số lượng thật + sắp xếp) ============ */
+  .review-toolbar{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:4px;}
+  .review-toolbar-count{font-size:13px; color:var(--ink-soft);}
+  .review-toolbar-sort{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft);}
+  .review-toolbar-sort select{padding:7px 10px; font-size:11px;}
+
+  /* ============ ĐÁNH GIÁ KIỂU "BÌNH LUẬN FACEBOOK" ============
+     Avatar tròn + tên đậm, nội dung, rồi dòng sao — sau đó tới hàng hành động "Thích - Phản
+     hồi" (chữ xanh y hệt Facebook) kèm biểu tượng thích màu xanh + số lượt, và mốc thời gian
+     — đúng bố cục quen thuộc của khung bình luận Facebook thật. Phản hồi của người bán lồng
+     thụt vào bên dưới, có avatar riêng, y hệt cách Trang trả lời bình luận khách trên FB. */
+  .review-fb-row{display:flex; align-items:flex-start; gap:10px;}
+  .review-fb-avatar{width:40px; height:40px; flex-shrink:0;}
+  .review-fb-body{flex:1; min-width:0;}
+  .review-fb-name{font-weight:700; font-size:14px;}
+  /* Riêng dòng tên "Déla" ở phần Shop trả lời — dùng font cách điệu Playfair Display nghiêng,
+     giống đúng font logo thật, khác với tên khách hàng (vẫn dùng font thường ở trên). */
+  .review-fb-name-brand{font-family:'Playfair Display',serif; font-style:italic; font-size:15px;}
+  .review-fb-name .verified{margin-left:4px;}
+  .review-fb-variant{font-size:12px; color:var(--ink-soft); margin:2px 0 4px;}
+  .review-fb-text{font-size:13.5px; line-height:1.55; margin:2px 0 6px;}
+  .review-fb-body .stars{margin:0 0 6px; font-size:14px;}
+  .review-fb-meta{display:flex; align-items:center; gap:6px; font-size:12.5px; flex-wrap:wrap;}
+  .review-fb-link{color:#1877F2; font-weight:700; cursor:default;}
+  @media(hover:hover){ .review-fb-link:hover{text-decoration:underline;} }
+  .review-fb-sep{color:var(--ink-soft);}
+  .review-fb-like-badge{display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:#1877F2; margin-left:2px;}
+  .review-fb-like-badge svg{width:10px; height:10px; color:#fff;}
+  .review-fb-like-count{font-weight:600; color:var(--ink); margin-left:2px;}
+  .review-fb-time{color:var(--ink-soft);}
+  .review-fb-photos{display:flex; gap:6px; margin:8px 0 6px; overflow-x:auto;}
+  .review-fb-photos .review-photo{width:84px; height:84px; flex-shrink:0; border-radius:8px;}
+  .review-fb-reply{display:flex; align-items:flex-start; gap:10px; margin:12px 0 0 32px;}
+  .review-fb-reply .review-fb-avatar{width:32px; height:32px;}
+  @media(max-width:480px){ .review-fb-reply{margin-left:20px;} }
+
+  /* ============ GIỚI THIỆU FANPAGE FACEBOOK (chỉ hiện ở landing khoá — xem base.css) ============
+     Bố cục tham khảo đúng "thẻ Shop" của Shopee: avatar + tên/tick xác minh + hạng mục ở hàng
+     trên (căn trái, không dùng margin âm/canh giữa phức tạp dễ vỡ layout như các bản trước),
+     mô tả ngắn, rồi hàng số liệu 3 cột ngăn viền dọc mảnh, cuối cùng là 2 nút hành động full-
+     width. Tick xanh dùng <svg> KHÔNG set fill ở thẻ <svg> cha (chỉ set ở từng path con) +
+     display:block để không bị lệch dòng do bounding-box bất đối xứng của hình sao 8 cánh. */
+  /* Đường ngăn cách kiểu tinh tế: mờ dần 2 đầu (gradient) thay vì 1 nét kẻ thô đồng đều, có
+     1 hoạ tiết kim cương nhỏ ở chính giữa — kiểu divider thường thấy ở các trang thời trang
+     cao cấp, hợp với font Playfair Display/tinh thần tối giản của Déla hơn 1 đường thẳng trơn. */
+  .pd-fbpage-divider{
+    height:1px; margin:32px 0 24px; position:relative;
+    background:linear-gradient(to right, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  }
+  .pd-fbpage-divider::after{
+    content:''; position:absolute; left:50%; top:50%;
+    width:7px; height:7px; background:var(--bg); border:1px solid var(--ink-soft);
+    transform:translate(-50%,-50%) rotate(45deg);
+  }
+  .pd-fbpage-card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px;}
+  .pd-fbpage-top{display:flex; align-items:center; gap:12px;}
+  .pd-fbpage-avatar{width:50px; height:50px; border-radius:50%; object-fit:cover; flex-shrink:0; border:1px solid var(--line);}
+  .pd-fbpage-nameblock{flex:1; min-width:0;}
+  .pd-fbpage-name{font-family:'Playfair Display',serif; font-style:italic; font-weight:600; font-size:16px; display:flex; align-items:center; gap:4px; letter-spacing:0; line-height:1.3;}
+  .pd-fbpage-badge{width:14px; height:14px; flex-shrink:0; display:block;}
+  .pd-fbpage-cat{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .pd-fbpage-desc{font-size:12px; color:var(--ink-soft); margin:12px 0 0; line-height:1.55;}
+  .pd-fbpage-stats-row{display:flex; margin-top:14px; padding-top:14px; border-top:1px solid var(--line);}
+  .pd-fbpage-stat{flex:1; text-align:center; border-left:1px solid var(--line); display:flex; flex-direction:column; align-items:center; gap:3px; padding:0 4px;}
+  .pd-fbpage-stat:first-child{border-left:none;}
+  .pd-fbpage-stat b{font-size:15px; font-weight:700; color:var(--ink); font-family:'Inter',sans-serif;}
+  .pd-fbpage-stat span{font-size:10.5px; color:var(--ink-soft); letter-spacing:.01em;}
+  .pd-fbpage-stat svg{width:17px; height:17px; color:#1DB954;}
+  .pd-fbpage-actions{display:flex; gap:8px; margin-top:14px;}
+  .fb-btn{flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 10px; border-radius:6px; font-size:12.5px; font-weight:600; text-decoration:none; font-family:'Inter',sans-serif; transition:background .15s ease;}
+  .fb-btn svg{width:15px; height:15px; flex-shrink:0;}
+  .fb-btn-primary{background:#1877F2; color:#fff;}
+  @media(hover:hover){ .fb-btn-primary:hover{background:#166FE0;} }
+  .fb-btn-secondary{background:#E4E6EB; color:#050505;}
+  @media(hover:hover){ .fb-btn-secondary:hover{background:#D8DADF;} }
+  html.dark .fb-btn-secondary{background:#3A3B3C; color:#E4E6EB;}
+  @media(hover:hover){ html.dark .fb-btn-secondary:hover{background:#4E4F50;} }
+

@@ -1,0 +1,46 @@
+/* ============================================================
+   CHUYỂN ĐỘNG TRƯỞNG THÀNH — ghi đè các hiệu ứng "vui nhộn" cũ (nạp SAU css/home-fx.css)
+   Nguyên tắc: không nhún, không nảy, không nhấp nháy lặp lại, không lấp lánh, không nhiều màu.
+   Chỉ mờ dần chậm và nhích rất ít. Khi màn hình chờ (loader) mở ra, trang chủ hiện theo thứ tự:
+   ảnh banner lắng dần → dòng chữ nhỏ → tiêu đề → các link — thay vì đã chạy xong sau màn chờ.
+   Muốn quay lại hiệu ứng cũ: xoá dòng <link ... calm-fx.css> trong index.html.
+============================================================ */
+
+/* 1. Không mờ dần 2 lần: màn hình chờ đã lo phần hiện trang */
+body{animation:none;}
+
+/* 2. Banner chính chỉ bắt đầu chạy hiệu ứng khi màn hình chờ mở ra (html.dl-lock do js/loader.js gắn) */
+html.dl-lock .hero-slide.active picture,
+html.dl-lock .hero-eyebrow,
+html.dl-lock .hero-content h1,
+html.dl-lock .hero-links a{animation-play-state:paused !important;}
+.hero-slide.active picture{animation-duration:3.2s !important;}
+
+/* 3. Nút Zalo / Messenger: bỏ nhún lên xuống liên tục — hiện 1 lần rồi đứng yên */
+.fab-chat a{animation:calmFabIn 1s cubic-bezier(.22,.61,.36,1) 1.2s backwards;}
+html.dl-lock .fab-chat a{animation-play-state:paused;}
+.fab-chat a + a{animation-delay:1.35s;}
+@media(hover:hover){
+  .fab-chat a:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.14);}
+}
+@keyframes calmFabIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+/* 4. Chấm "+" trên banner: bỏ vòng toả nhấp nháy, chỉ còn viền mảnh tĩnh */
+.hotspot{animation:none; box-shadow:0 0 0 5px rgba(255,255,255,.22); transition:transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease;}
+@media(hover:hover){ .hotspot:hover{transform:scale(1.08); box-shadow:0 0 0 7px rgba(255,255,255,.28);} }
+
+/* 5. Dải cam kết: icon một màu theo chữ, chạy chậm hơn */
+.trustbar .item:nth-child(n) svg{color:var(--ink);}
+.trustbar-track{animation-duration:48s;}
+
+/* 6. Tim yêu thích: phản hồi nhẹ thay vì nảy to */
+@keyframes wishPop{0%{transform:scale(1);} 40%{transform:scale(1.1);} 100%{transform:scale(1);}}
+
+/* 7. Đặt hàng thành công: dấu tick hiện êm, bỏ tia lấp lánh */
+.success-spark{display:none !important;}
+@keyframes success-pop{from{opacity:0; transform:scale(.9);} to{opacity:1; transform:none;}}
+.success-box .check{animation-duration:.7s; animation-timing-function:cubic-bezier(.22,.61,.36,1);}
+
+@media (prefers-reduced-motion: reduce){
+  .fab-chat a{animation:none;}
+}

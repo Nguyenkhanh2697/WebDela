@@ -1,0 +1,90 @@
+/* ============ MÀN HÌNH CHỜ (LOADER) — xem js/loader.js ============
+   Hiệu ứng vector kiểu Lottie viết bằng SVG + CSS thuần (không cần thư viện lottie-web ~250KB,
+   không tải file .json) → hiện ngay lập tức, nét sắc ở mọi màn hình.
+   Kịch bản:
+   1. Móc treo + chiếc đầm tự vẽ nét (như phác thảo thiết kế)
+   2. Đầm phủ lớp vải satin có vệt sáng lướt qua, gấu váy bay nhẹ, móc treo đung đưa
+   3. Chữ "Déla" hiện từng ký tự, "STUDIO" giãn chữ, thanh tiến trình chạy theo dữ liệu thật
+   4. Tải xong: hình đầm + chữ phụ mờ đi, chữ "Déla" bay về đúng vị trí logo trên đầu trang rồi hoà
+      vào logo thật, cùng lúc nền tan dần lộ trang (js/loader.js tính vị trí). Không thấy logo trên
+      màn hình (vd. admin trên điện thoại, admin chưa đăng nhập) thì chỉ mờ dần.
+   Chốt an toàn: nếu JS lỗi, sau 8 giây màn hình chờ tự ẩn bằng CSS. */
+/* Giữ sẵn chỗ cho thanh cuộn: khi màn chờ đóng, trang không bị xô ngang vài pixel */
+html{scrollbar-gutter:stable;}
+html.dl-lock, html.dl-lock body{overflow:hidden;}
+.dl{
+  position:fixed; inset:0; z-index:100000;
+  display:grid; place-items:center;
+  background:#FAFAF8; color:#111;
+  transition:opacity .7s cubic-bezier(.4,0,.2,1) .15s, visibility 0s linear .85s;
+  animation:dl-failsafe .01s 8s forwards;
+}
+.dl-stage{display:grid; justify-items:center; gap:6px; transition:opacity .45s ease, transform .6s cubic-bezier(.4,0,.2,1);}
+
+/* ---- Móc treo + đầm ---- */
+.dl-art{width:112px; height:140px; overflow:visible;}
+.dl-swing{transform-box:view-box; transform-origin:60px 10px; animation:dl-swing 2.4s ease-in-out 1.1s infinite;}
+.dl-draw{fill:none; stroke:#111; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:1; stroke-dashoffset:1; animation:dl-draw 1.1s cubic-bezier(.65,0,.35,1) forwards;}
+.dl-hook{animation-delay:0s;}
+.dl-hanger{animation-delay:.15s;}
+.dl-dress{animation-delay:.35s; animation-duration:1.3s;}
+.dl-detail{stroke-width:1; opacity:.45; animation-delay:.9s; animation-duration:.8s;}
+.dl-fabric{opacity:0; animation:dl-fade .8s ease 1.1s forwards;}
+.dl-spark{opacity:0; transform-box:fill-box; transform-origin:center; animation:dl-twinkle 2.2s ease-in-out infinite;}
+.dl-spark.s2{animation-delay:.8s;}
+.dl-spark.s3{animation-delay:1.5s;}
+
+/* ---- Chữ thương hiệu ---- */
+.dl-word{display:flex; margin-top:10px; font-family:'Playfair Display',Georgia,'Times New Roman',serif; font-size:38px; font-weight:500; line-height:1; letter-spacing:.02em;
+  transform-origin:center; transition:transform .95s cubic-bezier(.65,0,.35,1), opacity .35s ease;}
+.dl-word span{display:inline-block; opacity:0; transform:translateY(14px); animation:dl-rise .7s cubic-bezier(.22,1,.36,1) forwards;}
+.dl-word span:nth-child(1){animation-delay:.55s} .dl-word span:nth-child(2){animation-delay:.63s}
+.dl-word span:nth-child(3){animation-delay:.71s} .dl-word span:nth-child(4){animation-delay:.79s}
+.dl-sub{font:500 10.5px/1 'Inter',system-ui,sans-serif; letter-spacing:.55em; margin-right:-.55em; text-transform:uppercase; opacity:0; animation:dl-spread 1.1s cubic-bezier(.22,1,.36,1) .9s forwards;}
+.dl-bar{position:relative; width:132px; height:1px; margin-top:18px; background:rgba(17,17,17,.12); overflow:hidden;}
+.dl-bar i{position:absolute; inset:0; background:#111; transform-origin:left; transform:scaleX(0);}
+.dl-tip{min-height:16px; margin-top:12px; font:400 12px/1.3 'Inter',system-ui,sans-serif; color:#6B6B6B; letter-spacing:.04em; transition:opacity .35s ease, transform .35s ease;}
+.dl-tip.is-out{opacity:0; transform:translateY(4px);}
+
+/* ---- Kết thúc (cách đơn giản): nội dung mờ + nhích lên nhẹ, nền mờ dần ---- */
+.dl.is-done{opacity:0; visibility:hidden; pointer-events:none;}
+.dl.is-done .dl-stage{opacity:0; transform:translateY(-8px);}
+
+/* ---- Kết thúc (chuyển tiếp về logo): nền tan dần, chữ "Déla" bay về logo đầu trang ---- */
+.dl.is-handoff{background:transparent; pointer-events:none; transition:background-color .75s cubic-bezier(.4,0,.2,1) .2s;}
+.dl.is-handoff .dl-art, .dl.is-handoff .dl-sub, .dl.is-handoff .dl-bar, .dl.is-handoff .dl-tip{animation:dl-out .35s ease forwards;}
+.dl.is-landed .dl-word{opacity:0;}
+
+@keyframes dl-draw{to{stroke-dashoffset:0}}
+@keyframes dl-fade{to{opacity:1}}
+@keyframes dl-out{from{opacity:1}to{opacity:0}}
+@keyframes dl-swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes dl-twinkle{0%,100%{opacity:0; transform:scale(.4) rotate(0)}45%{opacity:1; transform:scale(1) rotate(45deg)}70%{opacity:0; transform:scale(.6) rotate(90deg)}}
+@keyframes dl-rise{to{opacity:1; transform:none}}
+@keyframes dl-spread{from{opacity:0; letter-spacing:.2em; margin-right:-.2em}to{opacity:.85; letter-spacing:.55em; margin-right:-.55em}}
+@keyframes dl-failsafe{to{visibility:hidden; opacity:0; pointer-events:none}}
+
+@media (max-width:480px){ .dl-art{width:96px; height:120px} .dl-word{font-size:32px} }
+/* Người dùng bật "giảm chuyển động": bỏ đung đưa / lấp lánh, chỉ hiện tĩnh rồi mờ dần */
+@media (prefers-reduced-motion: reduce){
+  .dl-swing, .dl-spark{animation:none}
+  .dl-draw{animation-duration:.01s; animation-delay:0s}
+  .dl-word span, .dl-sub, .dl-fabric{animation-duration:.3s; animation-delay:0s}
+  .dl.is-done .dl-stage{transform:none}
+  .dl-word{transition:opacity .3s ease}
+}
+
+/* ---- Bản tông tím cho trang quản trị (admin.html: .dl-admin) ---- */
+.dl-admin{background:radial-gradient(circle at 20% 15%,#F6EEFF 0,transparent 45%),radial-gradient(circle at 85% 85%,#FFEAF1 0,transparent 40%),#F7F3FA;}
+.dl-admin.is-handoff{background:transparent;}
+.dl-admin .dl-draw{stroke:#7B3FE4;}
+.dl-admin .dl-spark{fill:#DA8CFF;}
+.dl-admin #dlSatin stop{stop-color:#EFE4FF;}
+.dl-admin #dlSatin stop:nth-child(3){stop-color:#FFFFFF;}
+.dl-admin #dlSatin stop:last-child{stop-color:#E3D2FF;}
+.dl-admin .dl-word span{background:linear-gradient(to right,#DA8CFF,#9A55FF); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.dl-admin .dl-sub{color:#7B3FE4;}
+.dl-admin .dl-bar{background:rgba(154,85,255,.15);}
+.dl-admin .dl-bar i{background:linear-gradient(to right,#DA8CFF,#9A55FF);}
+.dl-admin .dl-tip{color:#8A7FA0;}

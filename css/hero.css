@@ -1,0 +1,187 @@
+/* ============ HERO BANNER TRANG CHỦ — CAROUSEL TỰ CHẠY ============ */
+  .hero{position:relative; height:94vh; min-height:600px; max-height:980px; overflow:hidden;}
+  /* Hero nhỏ hơn hẳn trên mobile so với desktop (94vh quá cao trên màn hình dọc điện thoại) */
+  @media(max-width:720px){ .hero{height:62vh; min-height:420px; max-height:620px;} }
+  .hero-slides{position:relative; width:100%; height:100%;}
+  .hero-slide{position:absolute; inset:0; opacity:0; transition:opacity .8s ease; pointer-events:none;}
+  .hero-slide.active{opacity:1; pointer-events:auto;}
+  .hero img{width:100%; height:100%; object-fit:cover;}
+  .hero-overlay{position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35));}
+  /* Chữ canh GIỮA theo chiều ngang, nằm ở đáy ảnh (tham khảo Versace: "MÙA THU ĐÔNG 2026" +
+     3 link nằm giữa, không còn canh trái như trước) */
+  .hero-content{position:absolute; left:50%; bottom:64px; transform:translateX(-50%); padding:0 24px; color:#fff; max-width:760px; width:100%; text-align:center;}
+  .hero-eyebrow{font-family:'Inter',sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; opacity:.9; margin-bottom:16px;}
+  .hero-content h1{font-size:52px; line-height:1.15; font-weight:300; letter-spacing:.01em; text-transform:uppercase; margin:0 0 24px;}
+  /* Link gạch chân — trên desktop xếp HÀNG NGANG canh giữa (tham khảo Versace: SHOP WOMEN'S ·
+     SHOP MEN'S · DISCOVER MORE cùng 1 hàng); trên mobile xếp dọc, vẫn canh giữa. */
+  .hero-links{display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center;}
+  .hero-links a{color:#fff; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;}
+  @media(hover:hover){ .hero-links a:hover{opacity:.75;} }
+  @media(min-width:721px){ .hero-links{flex-direction:row; gap:32px;} }
+  @media(max-width:720px){.hero-content{bottom:32px; padding:0 20px;} .hero-eyebrow{font-size:9.5px; letter-spacing:.14em; margin-bottom:10px;} .hero-content h1{font-size:26px; margin-bottom:16px;} .hero-links{gap:11px;} .hero-links a{font-size:10.5px;}}
+
+  /* ============ 2 ẢNH SONG SONG FULL-BLEED (tham khảo Versace: WOMEN'S COLLECTION /
+     MEN'S COLLECTION) — mỗi bên chiếm nửa màn hình, cao gần full viewport, chữ trắng
+     canh giữa dưới đáy ảnh có lớp phủ tối, tự "bay lên" khi cuộn tới nhờ class .reveal
+     có sẵn (xem css/effects.css + js/effects.js). ============ */
+  /* ============ 2 ẢNH SONG SONG (tham khảo Versace: WOMEN'S COLLECTION / MEN'S COLLECTION) ============
+     Dùng chung ĐÚNG khung .wrap chuẩn của toàn site (không còn khung riêng hẹp hơn nữa) — để
+     2 ảnh này thẳng hàng đúng mép trái/phải với "Sản phẩm nổi bật" và mọi mục khác bên dưới,
+     tránh lệch padding gây mất cân đối như trước. */
+  .split-banner-section{padding:64px 0;}
+  .split-banner{display:flex; width:100%; gap:24px;}
+  .split-banner-tile{position:relative; flex:1; overflow:hidden; cursor:pointer; aspect-ratio:3/4;}
+  .split-banner-tile img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.16,1,.3,1);}
+  @media(hover:hover){ .split-banner-tile:hover img{transform:scale(1.05);} }
+  .split-banner-overlay{position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%);}
+  .split-banner-text{position:absolute; left:50%; bottom:64px; transform:translateX(-50%); text-align:center; color:#fff; width:88%;}
+  .split-banner-text h2{font-size:30px; font-weight:500; margin:0 0 16px; text-transform:none;}
+  .split-banner-text a{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:500; color:#fff; text-decoration:underline; text-underline-offset:5px;}
+  /* Ghi đè translateY mặc định của .reveal — chữ trong banner này "bay lên" từ xa hơn 1 chút
+     (36px thay vì 28px) cho rõ hiệu ứng trên khối chữ to. */
+  .split-banner-text.reveal{transform:translate(-50%, 36px);}
+  .split-banner-text.reveal.in-view{transform:translateX(-50%);}
+  @media(max-width:720px){
+    .split-banner-section{padding:36px 0;}
+    .split-banner{flex-direction:column; gap:16px;}
+    .split-banner-tile{aspect-ratio:3/4;}
+    .split-banner-text{bottom:32px;}
+    .split-banner-text h2{font-size:22px; margin-bottom:12px;}
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 30px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:500;
+    border:1px solid currentColor; background:transparent; color:inherit; transition:all .25s;
+    line-height:1.2; text-align:center;
+  }
+  .btn-solid{background:var(--wine); border-color:var(--wine); color:#fff;}
+  /* Bọc @media(hover:hover) — .btn-solid là class nút chính (VD "Mua ngay") dùng khắp site.
+     Không bọc thì trên iOS phải bấm 2 LẦN mới bấm được (lần 1 chỉ kích hoạt hover giả lập) —
+     xem giải thích đầy đủ ở css/products.css. */
+  @media(hover:hover){
+    .btn-solid:hover{background:var(--wine-dark);}
+    .btn-light:hover{background:#fff; color:var(--ink);}
+  }
+  .btn-messenger{background:var(--messenger); border-color:var(--messenger); color:#fff;}
+  .btn-excel{background:var(--excel); border-color:var(--excel); color:#fff;}
+  .btn-block{width:100%; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px;}
+
+  /* Nhãn giảm giá treo dọc bên trái hero */
+  .hero-ribbon{position:absolute; left:0; top:50%; transform:translateY(-50%) rotate(-90deg) translateX(-50%); transform-origin:left top; background:var(--ink); color:var(--bg); font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:10px 18px; z-index:5; white-space:nowrap;}
+  @media(max-width:720px){.hero-ribbon{display:none;}}
+
+  /* Mũi tên điều hướng carousel */
+  .hero-arrow{position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:none; background:rgba(255,255,255,.85); color:var(--ink); font-size:22px; line-height:1; cursor:pointer; z-index:5; display:flex; align-items:center; justify-content:center; transition:background .2s;}
+  @media(hover:hover){ .hero-arrow:hover{background:#fff;} }
+  .hero-arrow-prev{left:20px;}
+  .hero-arrow-next{right:20px;}
+  @media(max-width:720px){.hero-arrow{width:34px; height:34px; font-size:18px;}}
+
+  .hero-dots{position:absolute; bottom:20px; right:24px; display:flex; gap:8px; z-index:5;}
+  .hero-dots .dot{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.5); cursor:pointer; border:none; padding:0; transition:background .2s;}
+  .hero-dots .dot.active{background:#fff;}
+
+  .hotspot{position:absolute; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.9); border:1px solid rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center; cursor:pointer; animation:pulse 2.4s infinite; z-index:4;}
+  .hotspot::before{content:'+'; font-size:16px; color:var(--ink);}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7);}70%{box-shadow:0 0 0 12px rgba(255,255,255,0);}100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}}
+
+  /* 3 Ô khuyến mãi lớn — ảnh phóng to dần khi rê chuột vào */
+  .promo-tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:2px;}
+  @media(max-width:720px){.promo-tiles{grid-template-columns:1fr;}}
+  .promo-tile{position:relative; cursor:pointer; overflow:hidden;}
+  .promo-tile-img{aspect-ratio:4/5; overflow:hidden;}
+  .promo-tile-img img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.16,1,.3,1);}
+  @media(hover:hover){ .promo-tile:hover .promo-tile-img img{transform:scale(1.12);} }
+  .promo-tile-label{position:absolute; left:20px; bottom:20px; color:#fff; font-size:13px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; text-shadow:0 2px 8px rgba(0,0,0,.4);}
+
+  /* ============ LƯỚI DANH MỤC (tham khảo Versace) — ảnh full-bleed sạch, không chữ đè
+     lên ảnh; tên danh mục nằm RIÊNG bên dưới, canh giữa, chữ serif hoa nhẹ nhàng. ============ */
+  .cat-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .cat-tile{cursor:pointer;}
+  .cat-tile-img{aspect-ratio:3/4; overflow:hidden; background:var(--bg-alt);}
+  .cat-tile-img img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.16,1,.3,1);}
+  @media(hover:hover){ .cat-tile:hover .cat-tile-img img{transform:scale(1.06);} }
+  .cat-tile-label{text-align:center; font-family:'Playfair Display',serif; font-size:16px; text-transform:uppercase; letter-spacing:.06em; padding:16px 8px;}
+  @media(max-width:720px){
+    .cat-tiles{grid-template-columns:repeat(2,1fr);}
+    .cat-tile-label{font-size:13px; padding:12px 6px;}
+  }
+
+  /* ============ POPUP ƯU ĐÃI (hiện sau vài giây khi vào trang) ============
+     Thiết kế lại cân đối, chuyên nghiệp hơn: (1) "Giảm 5%" đổi từ đỏ sans-serif đậm sang serif
+     nghiêng (Playfair Display) cùng phông với logo Déla phía trên — cả popup giờ là 1 khối
+     hình ảnh thương hiệu thống nhất, không phải "chữ to đỏ + logo" rời rạc như trước; (2) thêm
+     đường kẻ mảnh dưới logo tạo phân tầng rõ ràng; (3) nới rộng padding + khoảng cách dòng cho
+     thoáng, đỡ chật; (4) nút đóng (X) đổi thành nút tròn có hiệu ứng hover rõ ràng thay vì icon
+     trôi nổi; (5) thêm viền mảnh quanh toàn popup để "có khung" rõ ràng trên nền tối phía sau. */
+  .promo-popup-bg{position:fixed; inset:0; background:rgba(28,27,24,.55); z-index:150; opacity:0; pointer-events:none; transition:opacity .35s ease;}
+  .promo-popup-bg.show{opacity:1; pointer-events:auto;}
+  .promo-popup{
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-46%); width:400px; max-width:88vw;
+    background:var(--card); border:1px solid var(--line); z-index:155; padding:48px 40px 40px; text-align:center;
+    box-shadow:0 24px 70px rgba(28,27,24,.32); opacity:0; pointer-events:none; transition:opacity .35s ease, transform .35s ease;
+  }
+  .promo-popup.show{opacity:1; pointer-events:auto; transform:translate(-50%,-50%);}
+  .promo-popup-close{
+    position:absolute; top:14px; right:14px; background:none; border:none; font-size:14px; color:var(--ink-soft);
+    cursor:pointer; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    transition:background .2s, color .2s;
+  }
+  @media(hover:hover){ .promo-popup-close:hover{background:var(--bg-alt); color:var(--ink);} }
+  .promo-popup-logo{margin-bottom:20px;}
+  .promo-popup-logo-img{height:26px; width:auto; display:block; margin:0 auto;}
+  html.dark .promo-popup-logo-img{filter:invert(1);}
+  .promo-popup-divider{width:36px; height:1px; background:var(--line); margin:0 auto 26px;}
+  .promo-popup-pct{font-family:'Playfair Display',serif; font-style:italic; font-size:46px; font-weight:600; color:var(--ink); line-height:1; margin-bottom:16px;}
+  .promo-popup-text{font-size:13px; color:var(--ink-soft); line-height:1.7; max-width:280px; margin:0 auto 30px;}
+  .promo-popup-skip{display:block; font-size:11.5px; letter-spacing:.03em; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; margin-top:16px;}
+
+  /* Tab nhắc lại ưu đãi — dạng dọc treo cạnh trái màn hình, xuất hiện sau khi đóng popup.
+     Đổi màu đỏ (--sale) sang đen (--ink) để đồng bộ với .hero-ribbon (cùng ý nghĩa "ưu đãi"
+     nhưng đang dùng đen) và với tông đen-trắng-kem tối giản xuyên suốt cả site — trước đây
+     màu đỏ tươi nổi bật quá mức so với phần còn lại, nhìn rời rạc/kém tinh tế. */
+  .promo-tab{
+    position:fixed; left:0; top:50%; transform:translateY(-50%) rotate(-90deg) translateX(-50%); transform-origin:left top;
+    background:var(--ink); color:var(--bg); border:none; padding:10px 18px; font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:600; cursor:pointer; z-index:60; opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .promo-tab.show{opacity:1; pointer-events:auto;}
+
+  /* ============ DẢI SẢN PHẨM TỰ ĐỘNG CUỘN NGANG (chủ yếu cho mobile) ============
+     LỖI ĐÃ SỬA: scroll-snap-type (dù mandatory hay proximity) chặn trình duyệt áp dụng
+     scrollLeft do JS gán trong vòng lặp requestAnimationFrame — khiến dải ảnh đứng yên,
+     không tự "chạy dây chuyền" được. Bỏ hẳn scroll-snap-type khỏi các track tự chạy này. */
+  .auto-scroll-wrap{overflow:hidden; position:relative; width:100%;}
+  .auto-scroll-track{display:flex; gap:20px; overflow-x:auto; padding-bottom:0; scrollbar-width:none; -ms-overflow-style:none; width:100%;}
+  .auto-scroll-track::-webkit-scrollbar{display:none;}
+  .auto-scroll-track .card{flex:0 0 auto; width:calc((100% - 20px) / 2);}
+  @media(min-width:600px){ .auto-scroll-track .card{width:calc((100% - 40px) / 3);} }
+  @media(min-width:900px){ .auto-scroll-track .card{width:calc((100% - 60px) / 4);} }
+
+  /* ============ FULL-BLEED: dải ảnh tràn full 2 bên màn hình ============
+     Dùng thủ thuật 100vw + margin âm để thoát khỏi max-width/padding của .wrap,
+     cho ảnh chạm sát mép trái/phải màn hình bất kể section cha có container hẹp. */
+  .conveyor-fullbleed{width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);}
+
+  /* ============ KHUNG CHỨA + NÚT ĐIỀU HƯỚNG (dây chuyền cuộn ngang) ============
+     Nút back/next giờ nằm ĐÈ LÊN trên chính dải ảnh (position:absolute), dạng 1 nút
+     tròn nhỏ màu trắng — thay vì nút to màu vàng nằm ngoài lề như trước. */
+  .conveyor-wrap{position:relative;}
+  .conveyor-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:6;
+    width:34px; height:34px; border-radius:50%; border:none; background:#fff; color:var(--ink);
+    font-size:16px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.18); transition:transform .15s ease, opacity .15s ease; opacity:.92;
+  }
+  @media(hover:hover){ .conveyor-arrow:hover{opacity:1; transform:translateY(-50%) scale(1.08);} }
+  .conveyor-arrow.conveyor-prev{left:14px;}
+  .conveyor-arrow.conveyor-next{right:14px;}
+  @media(max-width:720px){ .conveyor-arrow{width:30px; height:30px; font-size:14px;} .conveyor-arrow.conveyor-prev{left:10px;} .conveyor-arrow.conveyor-next{right:10px;} }
+
+  /* Kệ hàng cuộn ngang (Đầm/Set/Instagram) khi đặt trong khung full-bleed cũng dùng
+     tỉ lệ ảnh lớn giống dải "Đang được săn đón" cho đồng bộ toàn trang. */
+  .conveyor-fullbleed .shelf-scroll{gap:20px; scroll-snap-type:none; padding-bottom:0;}
+  .conveyor-fullbleed .shelf-scroll .card{flex:0 0 auto; width:calc((100vw - 20px) / 2);}
+  @media(min-width:600px){ .conveyor-fullbleed .shelf-scroll .card{width:calc((100vw - 40px) / 3);} }
+  @media(min-width:900px){ .conveyor-fullbleed .shelf-scroll .card{width:calc((100vw - 60px) / 4);} }
+

@@ -1,0 +1,17 @@
+name = "dela-web"
+pages_build_output_dir = "."
+compatibility_date = "2026-08-01"
+
+# ============================================================
+# database_id và bucket_name đã điền sẵn theo project Cloudflare của bạn
+# (dela-db / dela-media) — không cần sửa gì thêm ở đây nữa.
+# ============================================================
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dela-db"
+database_id = "ee11e454-0ef3-4493-8d5a-f37891a162ac"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "dela-media"

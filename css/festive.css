@@ -1,0 +1,93 @@
+/* ============ MÙA LỄ HỘI — khung trang trí viền vàng mảnh trên nền kem ============
+   Đầu mục: 2 góc khung viền đôi màu vàng (đường kẻ mờ dần về cuối), hoạ tiết sao 4 cánh ở góc,
+   huy hiệu móc treo + đầm (cùng hình với màn chờ), chữ nhỏ vàng giãn chữ, tiêu đề chữ có chân.
+   Bên dưới: lưới ảnh tông tối ấm (điện thoại 2 cột, máy tính 4 cột), chữ danh mục canh giữa. */
+.fest{--gold:#A9864F; --cream:#F6F1E8; background:var(--cream); padding:56px 0 64px; color:#1E1B16;}
+.fest-frame{position:relative; padding:78px 24px 52px; text-align:center;}
+.fest-corner{position:absolute; top:22px; width:min(42%, 460px); height:calc(100% - 22px); pointer-events:none;}
+.fest-l{left:0;} .fest-r{right:0;}
+.fest-corner::before, .fest-corner::after{content:""; position:absolute; border-color:var(--gold); border-style:solid; border-width:0;
+  -webkit-mask-image:linear-gradient(to bottom, #000 55%, transparent); mask-image:linear-gradient(to bottom, #000 55%, transparent);}
+.fest-l::before{inset:0 0 0 0; border-top-width:1px; border-left-width:1px;}
+.fest-l::after{inset:9px 14% 18% 9px; border-top-width:1px; border-left-width:1px;}
+.fest-r::before{inset:0 0 0 0; border-top-width:1px; border-right-width:1px;}
+.fest-r::after{inset:9px 9px 18% 14%; border-top-width:1px; border-right-width:1px;}
+/* Đường ngang mờ dần về phía giữa */
+.fest-l::before, .fest-l::after{-webkit-mask-image:linear-gradient(to right, #000 70%, transparent), linear-gradient(to bottom, #000 55%, transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, #000 70%, transparent), linear-gradient(to bottom, #000 55%, transparent); mask-composite:intersect;}
+.fest-r::before, .fest-r::after{-webkit-mask-image:linear-gradient(to left, #000 70%, transparent), linear-gradient(to bottom, #000 55%, transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(to left, #000 70%, transparent), linear-gradient(to bottom, #000 55%, transparent); mask-composite:intersect;}
+.fest-orn{position:absolute; top:-13px; width:26px; height:26px; fill:var(--cream); stroke:var(--gold); stroke-width:1; z-index:1;}
+.fest-l .fest-orn{left:-13px;} .fest-r .fest-orn{right:-13px;}
+
+.fest-emblem{display:inline-grid; place-items:center; width:58px; height:58px; border:1px solid var(--gold); border-radius:50%; margin-bottom:26px;}
+.fest-emblem svg{width:26px; height:32px; fill:none; stroke:var(--gold); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;}
+.fest-eyebrow{margin:0 0 14px; font:500 12px/1 'Inter',sans-serif; letter-spacing:.32em; padding-left:.32em; text-transform:uppercase; color:var(--gold);}
+.fest-title{margin:0; font-family:'Playfair Display',Georgia,serif; font-weight:400; font-size:clamp(24px, 3.2vw, 38px); line-height:1.35; letter-spacing:.01em; color:#1E1B16; text-transform:none;}
+
+.fest-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:44px;}
+.fest-tile{display:block; text-align:center; color:inherit; text-decoration:none;}
+.fest-img{display:block; aspect-ratio:4/5; overflow:hidden; background:#E9E2D5;}
+.fest-img img{width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  filter:saturate(.82) contrast(1.06) sepia(.1) brightness(.97); transition:transform 1.2s cubic-bezier(.22,1,.36,1);}
+@media(hover:hover){ .fest-tile:hover .fest-img img{transform:scale(1.045);} .fest-tile:hover .fest-cap{color:var(--gold);} }
+.fest-cap{display:block; padding:20px 8px 0; font:300 16px/1.45 'Inter',sans-serif; letter-spacing:.03em; transition:color .3s;}
+.fest-tile:focus-visible{outline:1px solid var(--gold); outline-offset:6px;}
+
+html.dark .fest{--cream:#1B1915; color:#EFE9DE;}
+html.dark .fest-title{color:#EFE9DE;}
+
+@media (max-width:720px){
+  .fest{padding:36px 0 44px;}
+  .fest-frame{padding:62px 16px 36px;}
+  .fest-corner{width:40%; top:16px; height:calc(100% - 16px);}
+  .fest-emblem{width:50px; height:50px; margin-bottom:20px;}
+  .fest-eyebrow{font-size:10.5px;}
+  .fest-grid{grid-template-columns:repeat(2,1fr); gap:20px 16px; margin-top:30px;}
+  .fest-cap{padding-top:14px; font-size:14px;}
+}
+@media (prefers-reduced-motion: reduce){ .fest-img img{transition:none;} }
+
+/* ---- Khép mục: 2 góc khung lật ngược + huy hiệu Déla ở giữa ---- */
+.fest{position:relative; overflow:hidden;}
+.fest > .wrap{position:relative; z-index:1;}
+.fest-end{padding:70px 24px 30px; margin-top:28px;}
+.fest-end .fest-corner{top:auto; bottom:12px; height:calc(100% - 12px); transform:scaleY(-1);}
+.fest-medal{width:76px; height:76px; display:block; margin:0 auto;}
+.fest-medal .m-line{fill:none; stroke:var(--gold); stroke-width:1;}
+.fest-medal .m-fill{fill:var(--gold); opacity:.92;}
+.fest-medal .m-dot circle{fill:var(--cream); stroke:var(--gold); stroke-width:1;}
+.fest-medal .m-d{font-family:'Playfair Display',Georgia,serif; font-size:24px; font-style:italic; fill:var(--cream);}
+
+@media (max-width:720px){ .fest-end{padding:54px 16px 20px;} .fest-medal{width:64px; height:64px;} }
+
+/* ============ Bản 2: khung chạy sát mép màn hình, lưới rộng 2 hàng × 4 (gộp "Mua sắm theo danh mục") ============ */
+.fest{padding:28px 0 40px;}
+.fest-in{position:relative; z-index:1; padding:0 clamp(16px, 2.2vw, 36px);}
+.fest-frame{padding:74px 24px 34px;}
+.fest-corner{width:min(26%, 420px);}
+.fest-emblem{width:46px; height:46px; margin-bottom:18px;}
+.fest-emblem svg{width:20px; height:25px;}
+.fest-eyebrow{font-size:10.5px; letter-spacing:.34em; padding-left:.34em; margin-bottom:12px;}
+/* Tiêu đề: chữ nghiêng nét mảnh (Cormorant Garamond), nhỏ gọn, thanh thoát */
+.fest-title{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif; font-style:italic; font-weight:400;
+  font-size:clamp(22px, 2.1vw, 32px); line-height:1.32; letter-spacing:.015em; color:#2A241B;}
+.fest-grid{max-width:1760px; margin:22px auto 0; padding:0 clamp(0px, 5vw, 150px); gap:14px;}
+.fest-img{aspect-ratio:4/5;}
+.fest-img img{filter:none;}
+.fest-cap{padding-top:14px; font-size:13px; font-weight:400; letter-spacing:.04em; color:#2A241B;}
+.fest-end{margin-top:18px;}
+@media (max-width:720px){
+  .fest-corner{width:38%;}
+  .fest-frame{padding:58px 12px 26px;}
+  .fest-title{font-size:21px;}
+  .fest-grid{padding:0; gap:16px 10px; margin-top:18px;}
+  .fest-cap{font-size:12.5px; padding-top:10px;}
+}
+
+/* ============ 2 ảnh bộ sưu tập (đồ ngắn / đồ dài) nằm trong khung lễ hội ============ */
+.fest-split{max-width:1760px; margin:46px auto 0; padding:0 clamp(0px, 5vw, 150px);}
+.fest-split .split-banner{gap:14px;}
+.fest-split .split-banner-tile{aspect-ratio:4/5;}
+.fest-split .split-banner-overlay{background:linear-gradient(180deg, rgba(20,14,8,0) 50%, rgba(20,14,8,.55) 100%);}
+.fest-split .split-banner-text h2{font-family:'Cormorant Garamond','Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(24px, 2.4vw, 38px); letter-spacing:.01em;}
+.fest-split .split-banner-text a{font-size:10.5px; letter-spacing:.24em;}
+@media (max-width:720px){ .fest-split{margin-top:28px;} .fest-split .split-banner{gap:12px;} }

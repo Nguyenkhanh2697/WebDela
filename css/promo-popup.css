@@ -1,0 +1,130 @@
+/* ============ POPUP ƯU ĐÃI — bố cục tạp chí thời trang (ghi đè kiểu cũ trong css/misc.css...) ============
+   Máy tính: 2 cột — ảnh sản phẩm bên trái, nội dung bên phải. Điện thoại: tấm trượt lên từ dưới.
+   Hiện ra: nền mờ + nhoè, thẻ nổi lên nhẹ, ảnh thu dần về đúng khung, chữ hiện lần lượt. */
+.promo-popup-bg{background:rgba(17,17,17,.42); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); transition:opacity .5s ease;}
+
+.promo-popup{
+  width:min(780px, 92vw); max-width:none; padding:0; text-align:left; border:0; border-radius:4px; overflow:hidden;
+  display:grid; grid-template-columns:44% 1fr;
+  box-shadow:0 40px 100px rgba(17,17,17,.28), 0 8px 24px rgba(17,17,17,.08);
+  transform:translate(-50%,-47%) scale(.985);
+  transition:opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.promo-popup.show{transform:translate(-50%,-50%);}
+
+.pp-media{position:relative; min-height:500px; overflow:hidden; background:#ECEAE5;}
+.pp-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; transform:scale(1.08); transition:transform 1.6s cubic-bezier(.2,.7,.2,1);}
+.promo-popup.show .pp-media img{transform:none;}
+
+.pp-body{position:relative; padding:46px 44px 34px; display:flex; flex-direction:column; justify-content:center;}
+.pp-body > *{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
+.promo-popup.show .pp-body > *{opacity:1; transform:none;}
+.promo-popup.show .pp-body > :nth-child(2){transition-delay:.12s}
+.promo-popup.show .pp-body > :nth-child(3){transition-delay:.18s}
+.promo-popup.show .pp-body > :nth-child(4){transition-delay:.24s}
+.promo-popup.show .pp-body > :nth-child(5){transition-delay:.30s}
+.promo-popup.show .pp-body > :nth-child(6){transition-delay:.36s}
+.promo-popup.show .pp-body > :nth-child(n+7){transition-delay:.42s}
+
+.pp-body .promo-popup-close{top:14px; right:14px; width:36px; height:36px; color:var(--ink); opacity:.55; transition:opacity .2s, background .2s;}
+.pp-body .promo-popup-close:hover{opacity:1;}
+.pp-body .promo-popup-close:focus{outline:none;}
+.pp-body .promo-popup-close:focus-visible{outline:1px solid var(--ink); outline-offset:2px;}
+.pp-body .promo-popup-logo-img{height:22px; width:auto; align-self:flex-start; margin:0;}
+
+.pp-eyebrow{display:flex; align-items:center; gap:12px; margin:30px 0 14px; font-size:10.5px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-soft);}
+.pp-eyebrow::before{content:""; width:24px; height:1px; background:currentColor;}
+
+.pp-title{display:flex; align-items:flex-start; margin:0 0 20px; font-family:'Playfair Display',serif; font-weight:500; color:var(--ink); line-height:.82;}
+.pp-num{font-size:112px; letter-spacing:-.02em;}
+.pp-unit{display:flex; flex-direction:column; font-size:42px; padding-top:8px; margin-left:6px;}
+.pp-unit small{margin-top:14px; max-width:170px; font-family:'Inter',sans-serif; font-size:10.5px; font-weight:500; letter-spacing:.16em; line-height:1.55; text-transform:uppercase; color:var(--ink-soft);}
+
+.pp-body .promo-popup-text{margin:0 0 20px; max-width:none; font-size:13.5px; line-height:1.7; color:var(--ink-soft);}
+.pp-perks{list-style:none; margin:0 0 28px; padding:18px 0 0; border-top:1px solid var(--line); display:grid; gap:10px; font-size:12.5px; color:var(--ink); letter-spacing:.01em;}
+.pp-perks li{display:flex; align-items:center; gap:12px;}
+.pp-perks li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--ink); flex:none;}
+.pp-body .btn-block{letter-spacing:.16em;}
+.pp-body .promo-popup-skip{align-self:center; margin-top:16px;}
+
+html.dark .pp-media{background:#1B1B1B;}
+
+/* Điện thoại: tấm trượt lên từ dưới, ảnh thành dải ngang phía trên */
+@media (max-width:640px){
+  .promo-popup{
+    top:auto; bottom:0; left:0; width:100%; max-width:100%; border-radius:18px 18px 0 0;
+    grid-template-columns:1fr; transform:translateY(100%); max-height:92vh; overflow-y:auto;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .promo-popup.show{transform:none;}
+  .pp-media{min-height:0; height:200px;}
+  .pp-media img{object-position:center 18%;}
+  /* pp-body không định vị → nút đóng bám theo khung popup, nằm góc trên ảnh */
+  .pp-body{position:static; padding:26px 24px 22px;}
+  .pp-body .promo-popup-close{top:12px; right:12px; background:rgba(255,255,255,.88); opacity:1; border-radius:50%;}
+  .pp-eyebrow{margin:20px 0 10px;}
+  .pp-num{font-size:84px;} .pp-unit{font-size:32px;}
+  .pp-perks{margin-bottom:22px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .promo-popup, .pp-media img, .pp-body > *{transition:opacity .3s ease !important; transform:none !important;}
+  .promo-popup{transform:translate(-50%,-50%) !important;}
+}
+@media (prefers-reduced-motion: reduce) and (max-width:640px){ .promo-popup{transform:none !important;} }
+
+/* Ảnh lookbook: chỉnh màu dịu kiểu ấn phẩm thời trang + chú thích nhỏ góc dưới */
+.pp-media img{object-position:68% 38%; filter:saturate(.82) contrast(1.04) brightness(1.02);}
+.pp-media::after{content:""; position:absolute; inset:auto 0 0 0; height:42%; background:linear-gradient(to top, rgba(17,17,17,.55), transparent); pointer-events:none;}
+.pp-caption{position:absolute; left:22px; bottom:20px; z-index:1; display:grid; gap:4px; color:#fff; font-family:'Inter',sans-serif;}
+.pp-caption b{font-family:'Playfair Display',serif; font-size:17px; font-weight:500; letter-spacing:.02em;}
+.pp-caption em{font-style:normal; font-size:9.5px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; opacity:.85;}
+@media (max-width:640px){ .pp-media img{object-position:68% 30%;} .pp-caption{left:18px; bottom:14px;} }
+
+/* ============ Ảnh minh hoạ kiểu bản phác thảo (giống màn chờ) + popup gọn hơn ============ */
+.promo-popup{width:min(660px, 92vw); grid-template-columns:42% 1fr;}
+.pp-media{min-height:430px; background:#EFECE6; color:var(--ink,#111);}
+.pp-media::after{display:none;}
+.pp-art{position:absolute; inset:0; width:100%; height:100%;}
+.pp-media::before{content:""; position:absolute; inset:16px; border:1px solid currentColor; opacity:.14; pointer-events:none;}
+.pp-t{font:500 9px 'Inter',sans-serif; letter-spacing:.28em; fill:currentColor; opacity:.55;}
+.pp-t-soft{opacity:.35;}
+.pp-d{fill:none; stroke:currentColor; stroke-width:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1;}
+.pp-fine{stroke-width:.4; opacity:.45;}
+.pp-fabric{opacity:0;}
+.pp-measure{fill:none; stroke:currentColor; stroke-width:1; stroke-opacity:.3; opacity:0;}
+.pp-measure text{stroke:none;}
+.promo-popup.show .pp-d{animation:pp-draw 1.3s cubic-bezier(.65,0,.35,1) .25s forwards;}
+.promo-popup.show .pp-dress{animation-delay:.45s; animation-duration:1.5s;}
+.promo-popup.show .pp-fine{animation-delay:1s;}
+.promo-popup.show .pp-fabric{animation:pp-in 1s ease 1.2s forwards;}
+.promo-popup.show .pp-measure{animation:pp-in .8s ease 1.5s forwards;}
+@keyframes pp-draw{to{stroke-dashoffset:0}}
+@keyframes pp-in{to{opacity:1}}
+.pp-caption{color:var(--ink,#111); left:36px; bottom:36px;}
+.pp-caption em{opacity:.6;}
+
+.pp-body{padding:34px 34px 24px;}
+.pp-eyebrow{margin:22px 0 10px;}
+.pp-title{margin-bottom:14px;}
+.pp-num{font-size:84px;}
+.pp-unit{font-size:32px; padding-top:6px;}
+.pp-unit small{margin-top:10px;}
+.pp-body .promo-popup-text{margin-bottom:14px; font-size:13px; line-height:1.6;}
+.pp-perks{margin-bottom:20px; padding-top:14px; gap:8px; font-size:12px;}
+.pp-body .promo-popup-skip{margin-top:10px;}
+html.dark .pp-media{background:#1E1E1D; color:#EDEBE6;}
+
+@media (max-width:640px){
+  .promo-popup{width:100%; grid-template-columns:minmax(0,1fr);}
+  .pp-media::before, .pp-art .pp-t{display:none;}
+  .pp-media{height:210px; min-height:0;}
+  .pp-art{width:auto; height:100%; left:50%; right:auto; transform:translateX(-50%); aspect-ratio:400/520;}
+  .pp-measure, .pp-t-soft, .pp-caption{display:none;}
+  .pp-body{padding:22px 22px 18px;}
+  .pp-num{font-size:64px;} .pp-unit{font-size:26px;}
+  .pp-perks{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  .pp-d{stroke-dashoffset:0; animation:none !important;}
+  .pp-fabric, .pp-measure{opacity:1; animation:none !important;}
+}

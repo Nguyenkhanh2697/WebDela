@@ -1,0 +1,14 @@
+# ============================================================
+# Web này là single-page app (chỉ có 1 file index.html thật, mọi "trang" khác chỉ là
+# đổi giao diện bằng JS chứ không phải URL thật). File này báo cho Cloudflare Pages:
+# nếu ai đó vào thẳng /cam-on (hoặc tải lại trang khi đang ở /cam-on — ví dụ quảng cáo
+# Facebook/Google/TikTok ghé kiểm tra link) thì vẫn trả về đúng index.html bình thường,
+# KHÔNG báo lỗi 404. Trạng thái "200" nghĩa là coi như trang tồn tại thật (không redirect
+# chuyển hướng đi đâu, giữ nguyên URL /cam-on trên thanh địa chỉ).
+# ============================================================
+/cam-on   /index.html   200
+/thank-you   /index.html   200
+# Link riêng cho từng sản phẩm — dùng khi chạy quảng cáo Facebook/TikTok/Google cho 1 sản
+# phẩm cụ thể (dán vào ô "URL trang web" trong Ads Manager), để khách bấm quảng cáo vào
+# thẳng đúng sản phẩm đó. Lấy link: vào admin, bấm nút "Sao chép link" ở mỗi sản phẩm.
+/sp/*   /index.html   200

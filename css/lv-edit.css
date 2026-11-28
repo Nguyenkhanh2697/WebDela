@@ -1,0 +1,112 @@
+/* ============ CỤM SẢN PHẨM KIỂU NHÀ MỐT (tham khảo nhịp trang chủ Louis Vuitton) ============
+   Dải ảnh mỏng toàn chiều rộng → chữ nhỏ + tiêu đề nét mảnh → 4 sản phẩm trên nền xám studio,
+   tên nhỏ canh trái → 2 nút viền bo tròn. Dữ liệu: renderLvEdits() trong js/home.js. */
+.lv-strip{height:clamp(150px, 21vw, 400px); overflow:hidden; background:#2a2826;}
+.lv-strip img{width:100%; height:100%; object-fit:cover; display:block;}
+
+.lv-edit{padding:46px 0 70px; background:#fff; text-align:center;}
+.lv-eyebrow{margin:0 0 10px; font:500 10px/1 'Inter',sans-serif; letter-spacing:.24em; padding-left:.24em; text-transform:uppercase; color:#555;}
+.lv-title{margin:0 0 26px; font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(20px, 1.7vw, 26px); letter-spacing:.01em; line-height:1.3; color:#19110B; text-transform:none;}
+
+.lv-edit .lv-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:1760px; margin:0 auto; padding:0 clamp(16px, 5vw, 150px); text-align:left;}
+.lv-edit .card{background:transparent; border:0; box-shadow:none;}
+.lv-edit .card-img{aspect-ratio:4/5; background:linear-gradient(180deg,#E7E6E3 0%,#F5F5F3 100%); border-radius:0;}
+.lv-edit .card-img img{object-fit:cover;}
+.lv-edit .card-info{padding:12px 2px 0;}
+.lv-edit .card-info .cat, .lv-edit .card-info .swatches{display:none;}
+.lv-edit .card-info h3{margin:0 0 4px; font:400 12.5px/1.45 'Inter',sans-serif; letter-spacing:.01em; color:#19110B; text-transform:none;
+  display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
+.lv-edit .price-row{font-size:12px; color:#6b6b6b; font-weight:400;}
+.lv-edit .card-wish{top:12px; right:12px; background:transparent; box-shadow:none; width:28px; height:28px;}
+.lv-edit .card-wish svg{width:16px; height:16px;}
+.lv-edit .card-badges .badge{font-size:9.5px; letter-spacing:.12em; padding:4px 7px;}
+
+.lv-actions{display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:36px; padding:0 16px;}
+.lv-pill{display:inline-flex; align-items:center; height:44px; padding:0 24px; border:1px solid #19110B; border-radius:999px;
+  font:400 12.5px/1 'Inter',sans-serif; letter-spacing:.02em; color:#19110B; text-decoration:none; background:#fff; transition:background .25s, color .25s;}
+@media(hover:hover){ .lv-pill:hover{background:#19110B; color:#fff;} }
+.lv-pill:focus-visible{outline:2px solid #19110B; outline-offset:2px;}
+
+html.dark .lv-edit{background:var(--bg);}
+html.dark .lv-title, html.dark .lv-edit .card-info h3{color:var(--ink);}
+html.dark .lv-pill{background:transparent; color:var(--ink); border-color:var(--ink);}
+html.dark .lv-edit .card-img{background:linear-gradient(180deg,#232220,#1a1918);}
+
+@media (max-width:720px){
+  .lv-edit{padding:32px 0 48px;}
+  .lv-title{margin-bottom:18px;}
+  .lv-edit .lv-grid{grid-template-columns:repeat(2,1fr); gap:16px 8px; padding:0 8px;}
+  .lv-actions{margin-top:26px; gap:10px;}
+  .lv-pill{height:40px; padding:0 18px; font-size:12px;}
+}
+
+/* Dải video phân cách */
+.lv-strip video{width:100%; height:100%; object-fit:cover; display:block;}
+/* Dải video giữ đúng tỉ lệ 1920×560 để không cắt đầu người mẫu trong "The Lineup" */
+.lv-strip{height:auto; aspect-ratio:1920/560;}
+.lv-atelier{position:relative; background:url(../images/fest/linen.png) 0 0/256px repeat, radial-gradient(ellipse at 50% 35%, #FBF7EF 0%, #E6DCCB 100%);}
+.lv-atelier .at-art{position:absolute; inset:0; width:100%; height:100%; display:block;}
+.lv-atelier .at-tape-wrap{position:absolute; left:-2%; width:104%; top:23.6%; height:11.8%; overflow:hidden; transform:rotate(-2.2deg); box-shadow:0 6px 12px rgba(90,70,48,.22);}
+.lv-atelier .at-tape{display:block; height:100%; width:auto; will-change:transform; animation:atTape 100s linear infinite;}
+.lv-atelier.is-paused .at-tape, .lv-atelier.is-still .at-tape{animation-play-state:paused;}
+@keyframes atTape{to{transform:translateX(-50%)}}
+
+/* ============ Băng lướt ngang kiểu nhà mốt (ô sát nhau, mũi tên vuông) ============ */
+.lv-track-wrap{position:relative; max-width:2400px; margin:0 auto; padding:0 clamp(0px, 3.6vw, 96px);}
+.lv-edit .lv-grid.grid{display:grid !important; grid-auto-flow:column; grid-template-columns:none !important; grid-auto-columns:calc((100% - 6px) / 4);
+  gap:2px !important; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 !important; margin:0 !important; overscroll-behavior-x:contain;}
+.lv-edit .lv-grid::-webkit-scrollbar{display:none;}
+.lv-edit .lv-grid .card{scroll-snap-align:start;}
+.lv-edit .card .card-info{padding:18px 22px 10px;}
+.lv-arrow{position:absolute; z-index:3; top:calc((100% - 92px) / 2); width:42px; height:42px; border:0; background:#fff; color:#19110B; cursor:pointer;
+  display:grid; place-items:center; box-shadow:0 1px 3px rgba(0,0,0,.06); transition:opacity .25s, background .2s;}
+.lv-arrow svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;}
+.lv-arrow-prev{left:clamp(0px, 3.6vw, 96px);}
+.lv-arrow-next{right:clamp(0px, 3.6vw, 96px);}
+@media(hover:hover){ .lv-arrow:hover{background:#F2F2F0;} }
+.lv-track-wrap.at-start .lv-arrow-prev, .lv-track-wrap.at-end .lv-arrow-next{opacity:0; pointer-events:none;}
+@media (max-width:1024px){ .lv-edit .lv-grid.grid{grid-auto-columns:calc((100% - 4px) / 3);} }
+@media (max-width:720px){
+  .lv-track-wrap{padding:0;}
+  .lv-edit .lv-grid.grid{grid-auto-columns:calc((100% - 2px) / 2);}
+  .lv-arrow{width:34px; height:34px; top:calc((100% - 80px) / 2);}
+  .lv-arrow-prev{left:0;} .lv-arrow-next{right:0;}
+  .lv-edit .card .card-info{padding:12px 12px 8px;}
+}
+
+/* Màn hình rộng: thêm ô trên băng lướt để ảnh không quá to */
+@media (min-width:1500px){ .lv-edit .lv-grid.grid{grid-auto-columns:calc((100% - 8px) / 5);} }
+@media (min-width:2100px){ .lv-edit .lv-grid.grid{grid-auto-columns:calc((100% - 10px) / 6);} }
+
+/* ============ 2 dải chuyển động: thẳng mép với các băng sản phẩm, chiều cao cố định vừa phải ============ */
+.lv-strip{aspect-ratio:auto; height:clamp(150px, 15vw, 320px); margin-inline:max(clamp(0px, 3.6vw, 96px), calc((100% - 2208px) / 2));}
+.fest + .lv-strip{margin-top:44px;}
+.lv-strip video{object-position:center 45%;}
+.lv-atelier .at-tape-wrap{top:18%; height:clamp(26px, 2.4vw, 46px);}
+.at-label{position:absolute; bottom:12%; z-index:1; color:#6E5A40; pointer-events:none;}
+.at-l{left:5%; font:400 clamp(9px, .8vw, 13px)/1 'League Spartan',sans-serif; letter-spacing:.42em;}
+.at-r{right:5%; font:italic 400 clamp(13px, 1.15vw, 20px)/1 'Cormorant Garamond',Georgia,serif;}
+@media (max-width:720px){ .fest + .lv-strip{margin-top:28px;} .at-r{display:none;} }
+.lv-edit .lv-grid{max-width:none !important;}
+
+/* Chữ "Déla" chìm giữa dải lụa — trộn màu vào vân vải như dập nổi */
+.lv-silk{position:relative;}
+.silk-mark{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:clamp(56px, 8.5vw, 190px); line-height:1; letter-spacing:.06em; padding-left:.06em;
+  color:rgba(255,255,255,.55); mix-blend-mode:soft-light; text-shadow:0 1px 0 rgba(255,255,255,.25), 0 -1px 0 rgba(0,0,0,.25);}
+.lv-strip{margin-inline:0 !important;}
+
+/* Khoảng cách trên/dưới 2 dải chuyển động: đều 2 phía, gọn hơn */
+.lv-strip{margin-top:0 !important; margin-bottom:0 !important;}
+.fest:has(+ .lv-strip){padding-bottom:44px;}
+.lv-edit:has(+ .lv-strip){padding-bottom:44px;}
+.lv-strip + .lv-edit{padding-top:44px;}
+@media (max-width:720px){
+  .fest:has(+ .lv-strip){padding-bottom:28px;}
+  .lv-edit:has(+ .lv-strip){padding-bottom:28px;}
+  .lv-strip + .lv-edit{padding-top:28px;}
+}
+
+/* Vuốt / lướt trackpad: mỗi lần chỉ qua đúng 1 mẫu (không trôi một lèo qua cả cụm) */
+.lv-edit .lv-grid .card{scroll-snap-stop:always;}
+.lv-edit .lv-grid{scroll-behavior:smooth;}

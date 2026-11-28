@@ -1,0 +1,166 @@
+/* ============ BASE: reset, biến màu, typography, nút, badge chung ============ */
+  :root{
+    /* ============ TÔNG MÀU CHỦ ĐẠO ĐEN TRẮNG (kiểu Versace) ============
+       Đổi theo yêu cầu: nền trắng/xám nhạt, chữ đen, nút/link màu đen thay vì đỏ rượu vang
+       trước đây — nhìn cao cấp, tối giản hơn. Riêng --sale (đỏ) CHỈ giữ lại cho nhãn giảm
+       giá/đếm ngược khuyến mãi — vì đây là quy ước phổ biến toàn cầu cho "giảm giá/khẩn cấp"
+       và chính Versace cũng dùng màu đỏ riêng cho phần này, không phải xoá hết mọi màu. */
+    --bg:#FFFFFF; --bg-alt:#F5F5F3; --ink:#111111; --ink-soft:#6B6B6B;
+    --wine:#111111; --wine-dark:#000000; --olive:#111111; --gold:#111111; --sand:#E5E5E2;
+    --sale:#B0272A;
+    --line:#E4E4E1; --card:#FFFFFF; --white:#FFFFFF;
+    --messenger:#0084FF; --excel:#1D6F42;
+    --shadow: 0 8px 30px rgba(0,0,0,0.08);
+    --maxw: 1320px;
+  }
+  html.dark{
+    --bg:#111111; --bg-alt:#1B1B1B; --ink:#F2F2F0; --ink-soft:#A8A8A4;
+    --wine:#F2F2F0; --wine-dark:#FFFFFF; --olive:#F2F2F0; --gold:#F2F2F0; --sand:#2A2A28;
+    --sale:#E0666A;
+    --line:#333331; --card:#181818; --white:#111111;
+    --shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; transition:background .3s ease,color .3s ease; line-height:1.5;}
+  /* ============ TYPOGRAPHY — phong cách biên tập thời trang cao cấp (tham khảo Versace):
+     Tiêu đề/tên sản phẩm dùng serif (Playfair Display, đã kiểm tra hiển thị đúng toàn bộ
+     dấu tiếng Việt kể cả tổ hợp phức tạp Ẫ/Ặ/Ễ/Ỗ/Ớ/Ừ — khác với font Fraunces cũ từng lỗi).
+     Chữ UI/nhãn nhỏ (nút, filter, nav) vẫn giữ Inter sans-serif, viết hoa giãn cách rộng. ============ */
+  h1,h2,h3,h4,.serif{font-family:'Playfair Display',serif; font-weight:500; font-style:normal; letter-spacing:0; margin:0;}
+  /* Kiểu chữ tối giản, viết hoa giãn cách rộng — phong cách Zara. Dùng cho nhãn/tiêu đề nhỏ. */
+  .label-caps{text-transform:uppercase; letter-spacing:.14em; font-weight:500;}
+  .mono{font-family:'Inter',sans-serif; font-variant-numeric:tabular-nums; letter-spacing:.01em;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  /* touch-action:manipulation — tắt việc trình duyệt di động CHỜ xem có bấm lần 2 để zoom
+     hay không trước khi xử lý cú bấm đầu tiên (hành vi mặc định ~300ms). Không tắt dòng này
+     thì nút bấm — đặc biệt các icon nhỏ như trái tim yêu thích — đôi khi cảm giác phải bấm
+     2 lần mới "ăn", vì lần bấm đầu bị trình duyệt giữ lại chờ xác nhận không phải double-tap
+     zoom. Áp dụng cho mọi phần tử bấm được trên toàn site. */
+  a, button, [onclick], [role="button"], input[type="submit"]{touch-action:manipulation;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--ink); color:var(--bg);}
+  :focus-visible{outline:2px solid var(--wine); outline-offset:2px;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  @media(max-width:720px){.wrap{padding:0 16px;}}
+
+  /* ============ THANH THÔNG BÁO TRÊN CÙNG — mảnh, nền xám nhạt, chữ thường (kiểu Versace)
+     thay vì nền đen chữ hoa dãn cách nặng như trước. Vẫn giữ nguyên nội dung xoay vòng vì
+     đây là thông tin hữu ích thật (COD, ưu đãi, fanpage) — chỉ đổi cách trình bày. ============ */
+  .announce{background:var(--ink); color:var(--bg); text-align:center; font-size:12px; letter-spacing:.01em; text-transform:none; font-weight:400; padding:10px 40px; overflow:hidden; position:relative; height:36px; border-bottom:1px solid var(--line);}
+  .announce-close{position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--bg); opacity:.75; font-size:15px; line-height:1; cursor:pointer; padding:4px;}
+  @media(hover:hover){ .announce-close:hover{opacity:1;} }
+  .announce.hide{display:none;}
+  .announce-track{position:relative; height:16px;}
+  .announce-slide{position:absolute; left:0; right:0; opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 4px;}
+  .announce-slide.active{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .announce-slide{transition:none;} }
+  @media(max-width:720px){
+    .announce{font-size:11px; letter-spacing:0; padding:9px 34px; height:34px;}
+    .announce-track{height:14px;}
+  }
+  @media(max-width:400px){ .announce{font-size:9px;} }
+
+  .trustbar{background:var(--bg-alt); border-bottom:1px solid var(--line); overflow:hidden;}
+  .trustbar-marquee{display:flex; width:max-content;}
+  .trustbar-track{display:flex; align-items:center; gap:56px; padding:12px 28px; animation:trustbarScroll 22s linear infinite;}
+  .trustbar .item{display:flex; align-items:center; gap:7px; color:var(--ink-soft); font-size:11.5px; letter-spacing:.03em; white-space:nowrap; flex-shrink:0;}
+  .trustbar svg{width:15px; height:15px; flex-shrink:0;}
+  /* Mỗi icon 1 màu riêng bắt mắt thay vì đồng loạt 1 màu đen/olive đơn điệu như trước —
+     thứ tự icon: check (xanh lá), xe tải (xanh dương), đổi hàng (cam), chat (hồng), khiên (tím). */
+  .trustbar .item:nth-child(1) svg{color:#16A34A;}
+  .trustbar .item:nth-child(2) svg{color:#2563EB;}
+  .trustbar .item:nth-child(3) svg{color:#F59E0B;}
+  .trustbar .item:nth-child(4) svg{color:#EC4899;}
+  .trustbar .item:nth-child(5) svg{color:#7C3AED;}
+  @keyframes trustbarScroll{ from{transform:translateX(0);} to{transform:translateX(-100%);} }
+  @media(hover:hover){ .trustbar-marquee:hover .trustbar-track{animation-play-state:paused;} }
+  @media (prefers-reduced-motion: reduce){ .trustbar-track{animation:none;} }
+
+  .lang-switch{display:flex; align-items:center; gap:5px; font-size:11px; letter-spacing:.02em; color:var(--ink-soft); margin-left:2px;}
+  .lang-btn{background:none; border:none; font-size:16px; line-height:1; cursor:pointer; padding:2px; opacity:.45; filter:grayscale(60%); transition:opacity .2s, filter .2s;}
+  .lang-btn.active{opacity:1; filter:grayscale(0%);}
+
+  /* ============ CHẾ ĐỘ "LANDING PAGE KHOÁ" (.landing-locked trên <body>) ============
+     Bật tự động khi khách vào đúng link riêng của 1 sản phẩm bị admin tick "Ẩn khỏi trang
+     Tổng hợp sản phẩm" (VD: bản giá khác dành riêng cho quảng cáo Chuyển đổi). Ẩn/khoá TOÀN
+     BỘ đường dẫn có thể đưa khách sang phần còn lại của web — nơi rất có thể đang bán ĐÚNG
+     sản phẩm này với giá KHÁC (rẻ hơn, cho quảng cáo Messenger) — tránh khách phát hiện ra
+     sự chênh lệch giá gây mất lòng tin. Khách chỉ còn xem đúng 1 sản phẩm này và đặt hàng,
+     không có lối nào để "đi lạc" sang trang chủ/danh mục/tìm kiếm khác. */
+  .landing-locked nav.main,
+  .landing-locked .hamburger-btn,
+  .landing-locked #searchBtn,
+  .landing-locked .icon-btn[onclick*="openSearch"],
+  .landing-locked .promo-tab,
+  .landing-locked .promo-popup,
+  .landing-locked .promo-popup-bg,
+  .landing-locked footer,
+  .landing-locked .breadcrumb,
+  .landing-locked #pdRelatedSection{
+    display:none !important;
+  }
+  /* Logo vẫn hiện (giữ nhận diện thương hiệu, tạo cảm giác uy tín) nhưng KHÔNG bấm được về
+     trang chủ nữa — chỉ còn là hình ảnh trang trí thuần tuý trong chế độ khoá này. */
+  .landing-locked .logo{pointer-events:none; cursor:default;}
+
+  /* ============ GIAO DIỆN NỔI BẬT HƠN RIÊNG CHO LANDING KHOÁ ============
+     Trang sản phẩm thường giữ nguyên tối giản như cũ — CHỈ khi ở chế độ landing khoá (quảng
+     cáo trả phí, mục tiêu chuyển đổi) mới đẩy mạnh thị giác: chữ to hơn, giá nổi bật hơn, nút
+     mua bắt mắt hơn, thêm huy hiệu "độc quyền" phía trên tên sản phẩm — vẫn giữ đúng bảng màu
+     đen-trắng-kem + font Playfair Display/Inter của thương hiệu, không lệch sang phong cách
+     "landing giảm giá" chợ búa (không dùng đỏ chói, không đếm ngược giả). */
+  .landing-locked .pd-layout{padding-top:56px;}
+  .landing-locked .pd-cat{display:none;} /* ẩn breadcrumb danh mục nhỏ — không cần thiết khi đã khoá điều hướng */
+  .pd-eyebrow-badge{display:none;}
+  .landing-locked .pd-eyebrow-badge{
+    display:inline-block; font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--ink-soft); background:none; padding:0 0 6px; margin-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .landing-locked .pd-title{font-size:30px; line-height:1.25; margin:0 0 18px;}
+  .landing-locked .pd-price{font-size:34px; font-weight:700;}
+  .landing-locked .pd-price-row{margin-bottom:10px;}
+  .landing-locked .stars{margin-bottom:24px;}
+  .landing-locked .pd-actions .btn-solid{
+    font-size:15px; padding:20px; letter-spacing:.1em;
+    box-shadow:0 10px 30px rgba(17,17,17,.18); transition:transform .2s ease, box-shadow .2s ease;
+  }
+  /* Bọc @media(hover:hover) — nếu không, nút "Mua ngay" trên landing bị lỗi kinh điển của
+     Safari iOS: phần tử có :hover phải bấm 2 LẦN (lần 1 chỉ kích hoạt trạng thái hover giả
+     lập, lần 2 mới thực sự bấm được) — cực kỳ tai hại cho ĐÚNG nút chốt đơn trên trang quảng
+     cáo. Xem giải thích đầy đủ hơn ở css/products.css (nơi lỗi này được phát hiện lần đầu). */
+  @media(hover:hover){ .landing-locked .pd-actions .btn-solid:hover{transform:translateY(-2px); box-shadow:0 14px 36px rgba(17,17,17,.24);} }
+  .landing-locked .pd-guarantee-note{font-size:12.5px; margin-top:2px;}
+  @media(max-width:720px){
+    .landing-locked .pd-title{font-size:24px;}
+    .landing-locked .pd-price{font-size:26px;}
+  }
+  /* Footer thu gọn riêng cho landing khoá — chỉ 1 dòng link Chính sách bảo mật + copyright,
+     ẩn hoàn toàn ở mọi trang khác (đã có footer đầy đủ riêng). */
+  .landing-mini-footer{display:none;}
+  /* Nút "← Quay lại sản phẩm" trên trang Yêu thích — CHỈ cần thiết ở chế độ landing khoá (nơi
+     mọi đường điều hướng khác đều đã ẩn); trang thường đã có sẵn menu/logo để quay lại, ẩn hẳn
+     nút này đi cho gọn, không thừa. */
+  #wishlistBackBtn{display:none;}
+  .landing-locked #wishlistBackBtn{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px; letter-spacing:.03em;
+    color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; margin-bottom:18px;
+  }
+  @media(hover:hover){ .landing-locked #wishlistBackBtn:hover{color:var(--ink);} }
+  .landing-locked .landing-mini-footer{
+    display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;
+    padding:20px 24px 40px; border-top:1px solid var(--line); margin-top:24px;
+    font-size:11px; color:var(--ink-soft); letter-spacing:.02em;
+  }
+  .landing-locked .landing-mini-footer a{color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px;}
+  @media(hover:hover){
+    .landing-locked .landing-mini-footer a:hover{color:var(--ink);}
+  }
+  /* Khối giới thiệu Fanpage Facebook — CHỈ hiện ở landing khoá (quảng cáo chuyển đổi), ẩn ở
+     mọi trang khác (trang thường đã có link "Fanpage Facebook" riêng trong footer đầy đủ). */
+  .pd-fbpage{display:none;}
+  .landing-locked .pd-fbpage{display:block; padding:0 24px; margin-top:8px;}
+  @media(max-width:720px){ .landing-locked .pd-fbpage{padding:0 16px;} }

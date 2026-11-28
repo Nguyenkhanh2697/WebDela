@@ -1,0 +1,45 @@
+/* ============ TRANG DANH MỤC: BỘ LỌC, SẮP XẾP, PHÂN TRANG ============ */
+  /* ============ BỐ CỤC MỚI: full-width mặc định, bộ lọc là PANEL TUỲ CHỌN ============
+     Trước đây sidebar bộ lọc chiếm cố định 230px bên trái mọi lúc — giờ lưới sản phẩm full-width,
+     bộ lọc chỉ hiện khi bấm nút "Bộ lọc" (đỡ chiếm chỗ, gọn hơn, đúng yêu cầu "chỉ là optional"). */
+  .collection-layout{padding:40px 0;}
+  .filter-toggle-btn{
+    display:flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid var(--line);
+    background:var(--card); font-size:12px; letter-spacing:.04em; text-transform:uppercase; cursor:pointer;
+  }
+  .filter-toggle-btn svg{width:15px; height:15px;}
+  .filter-toggle-btn.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .filter-active-count{background:var(--wine); color:#fff; border-radius:50%; width:17px; height:17px; font-size:10px; display:flex; align-items:center; justify-content:center; font-weight:600;}
+
+  .filter-panel{max-height:0; overflow:hidden; transition:max-height .4s ease, margin .4s ease; margin-top:0;}
+  /* max-height cũ (600px) không đủ chứa hết nội dung khi mở ra — đặc biệt trên mobile khi
+     các mục xếp dọc 1 cột (8 danh mục + 14 màu + 4 size cộng lại dễ vượt 600px), khiến phần
+     dưới (khoảng giá) bị cắt mất. Tăng lên 2400px để luôn đủ chỗ dù nội dung nhiều đến đâu. */
+  .filter-panel.open{max-height:2400px; margin-top:16px; margin-bottom:16px; padding:16px 18px; background:var(--bg-alt); border:1px solid var(--line);}
+  .filter-panel-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media(max-width:820px){ .filter-panel-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:480px){ .filter-panel-grid{grid-template-columns:1fr;} }
+  /* Gọn lại toàn bộ: margin/padding giữa các mục giảm gần 1 nửa so với trước (28px→14px,
+     20px→12px, tiêu đề mục 14px→8px) — bộ lọc đỡ kéo dài lê thê khi mở trên điện thoại. */
+  .filter-group{margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px;}
+  .filter-group h4{font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; font-weight:500; margin:0 0 8px; color:var(--ink-soft);}
+  /* Danh mục / Bộ sưu tập / Họa tiết đều dàn hàng ngang dạng pill gọn (giống ô Kích cỡ) thay
+     vì checkbox xếp dọc từng dòng to — trước đây chỉ Danh mục có flex-wrap, còn Bộ sưu tập
+     và Họa tiết bị thiếu khiến chúng xếp thành khối to choán hết chiều ngang từng dòng. */
+  #filterCats, #filterCollections, #filterPatterns{display:flex; flex-wrap:wrap; gap:7px;}
+  .filter-opt{display:flex; align-items:center; gap:5px; font-size:11.5px; cursor:pointer; border:1px solid var(--line); padding:6px 10px; white-space:nowrap;}
+  .filter-opt:has(input:checked){background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .filter-opt input{margin:0;}
+  .filter-opt input{accent-color:var(--wine);}
+  .color-row{display:flex; flex-wrap:wrap; gap:7px;}
+  .color-dot{width:20px; height:20px; border-radius:50%; border:2px solid transparent; cursor:pointer;}
+  .color-dot.sel{border-color:var(--wine);}
+  .size-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .size-opt{border:1px solid var(--line); font-size:11.5px; letter-spacing:.03em; padding:6px 10px; cursor:pointer;}
+  .size-opt.sel{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;}
+  select{border:1px solid var(--line); background:var(--card); color:var(--ink); padding:10px 12px; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; font-family:'Inter',sans-serif;}
+  .pager{display:flex; gap:8px; justify-content:center; margin-top:40px;}
+  .pager button{width:34px; height:34px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:12px;}
+  .pager button.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+

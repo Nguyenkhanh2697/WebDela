@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Chặn Safari/iOS tự động biến số điện thoại (và cả mã số thuế, vì trông giống số điện
+     thoại) thành link tô đậm gạch chân — gây rối layout ở khối "Liên hệ" cuối footer. Số
+     hotline vẫn bấm gọi được bình thường vì đã tự tạo link tel: thật ở đúng chỗ cần (xem
+     footerLegalHotline trong js/home.js) — chỉ tắt việc trình duyệt tự ý làm thêm ở chỗ khác. -->
+<meta name="format-detection" content="telephone=no">
+<title>Bộ sưu tập Thu — Đông 2026 | Déla Studio: Vẻ đẹp tối giản</title>
+<meta name="description" content="Déla Studio. Khám phá bộ sưu tập Thu — Đông 2026 với thiết kế tối giản, thanh lịch cho phụ nữ hiện đại. Mua đầm, set đồ, chân váy và hơn thế nữa. Kiểm tra hàng trước khi thanh toán.">
+
+<!-- CANONICAL — báo cho Google biết URL "chuẩn" của trang, tránh bị tính trùng lặp nội dung
+     giữa trang chủ và các link sản phẩm dạng ?sp=id (vốn cùng trỏ về 1 file index.html).
+     Được cập nhật lại bằng JS mỗi khi xem đúng 1 sản phẩm cụ thể (xem updateCanonicalUrl()
+     trong js/home.js) — để mỗi sản phẩm có canonical đúng theo URL của nó. -->
+<link rel="canonical" href="https://delastudio.com.vn/" id="canonicalLink">
+
+<!-- SCHEMA.ORG — dữ liệu có cấu trúc giúp Google hiểu đây là 1 cửa hàng thời trang, tăng khả
+     năng hiện đủ thông tin (tên shop, logo, liên hệ) trên kết quả tìm kiếm. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://delastudio.com.vn/#website",
+      "name": "Déla Studio",
+      "alternateName": ["Déla", "Dela Studio"],
+      "url": "https://delastudio.com.vn/"
+    },
+    {
+      "@type": "ClothingStore",
+      "@id": "https://delastudio.com.vn/#store",
+      "name": "Déla Studio",
+      "url": "https://delastudio.com.vn/",
+      "logo": "https://delastudio.com.vn/images/favicon-512.png",
+      "image": "https://delastudio.com.vn/images/og-share-image.png",
+      "description": "Déla Studio. Khám phá bộ sưu tập Thu — Đông 2026 với thiết kế tối giản, thanh lịch cho phụ nữ hiện đại. Mua đầm, set đồ, chân váy và hơn thế nữa. Kiểm tra hàng trước khi thanh toán.",
+      "priceRange": "$$",
+      "areaServed": "VN"
+    }
+  ]
+}
+</script>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Déla Studio">
+<meta property="og:title" content="Bộ sưu tập Thu — Đông 2026 | Déla Studio: Vẻ đẹp tối giản">
+<meta property="og:description" content="Déla Studio. Khám phá bộ sưu tập Thu — Đông 2026 với thiết kế tối giản, thanh lịch cho phụ nữ hiện đại. Mua đầm, set đồ, chân váy và hơn thế nữa. Kiểm tra hàng trước khi thanh toán.">
+<meta property="og:image" content="https://delastudio.com.vn/images/og-share-image.png">
+<meta property="og:url" content="https://delastudio.com.vn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="application-name" content="Déla Studio">
+<meta name="apple-mobile-web-app-title" content="Déla Studio">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=League+Spartan:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+<!-- xlsx chỉ dùng khi khách bấm tải file đơn hàng (js/excel-export.js) → defer để không chặn hiển thị trang -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="js/api.js?v=202611280121"></script>
+
+<script src="js/pixel.js?v=202611280121"></script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
+/></noscript>
+
+<link rel="stylesheet" href="css/loader.css?v=202611280121">
+<link rel="stylesheet" href="css/base.css?v=202611280121">
+<link rel="stylesheet" href="css/header.css?v=202611280121">
+<link rel="stylesheet" href="css/hero.css?v=202611280121">
+<link rel="stylesheet" href="css/products.css?v=202611280121">
+<link rel="stylesheet" href="css/collection.css?v=202611280121">
+<link rel="stylesheet" href="css/product-detail.css?v=202611280121">
+<link rel="stylesheet" href="css/toast.css?v=202611280121">
+<link rel="stylesheet" href="css/overlays.css?v=202611280121">
+<link rel="stylesheet" href="css/view-state.css?v=202611280121">
+<link rel="stylesheet" href="css/footer-nav.css?v=202611280121">
+<link rel="stylesheet" href="css/misc.css?v=202611280121">
+<link rel="stylesheet" href="css/thankyou.css?v=202611280121">
+<link rel="stylesheet" href="css/effects.css?v=202611280121">
+<link rel="stylesheet" href="css/home-fx.css?v=202611280121">
+<link rel="stylesheet" href="css/calm-fx.css?v=202611280121">
+<link rel="stylesheet" href="css/pd-fx.css?v=202611280121">
+<link rel="stylesheet" href="css/promo-popup.css?v=202611280121">
+<link rel="stylesheet" href="css/hero-film.css?v=202611280121">
+<link rel="stylesheet" href="css/festive.css?v=202611280121">
+<link rel="stylesheet" href="css/lv-edit.css?v=202611280121">
+<link rel="stylesheet" href="css/card-fx.css?v=202611280121">
+<link rel="stylesheet" href="css/lv-type.css?v=202611280121">
+<link rel="stylesheet" href="css/topbar.css?v=202611280121">
+<link rel="stylesheet" href="css/coll-lv.css?v=202611280121">
+<link rel="stylesheet" href="css/pd-lux.css?v=202611280121">
+</head>
+<body>
+
+<!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js ============ -->
+<div class="dl" id="dlLoader" data-target="header.site .logo-img" role="status" aria-live="polite" aria-label="Đang tải Déla Studio">
+  <div class="dl-stage">
+    <svg class="dl-art" viewBox="0 0 120 150" aria-hidden="true">
+      <defs>
+        <!-- Vải satin: vệt sáng lướt chéo qua thân đầm -->
+        <linearGradient id="dlSatin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#EDEBE6"/>
+          <stop offset=".45" stop-color="#EDEBE6"/>
+          <stop offset=".5" stop-color="#FFFFFF"/>
+          <stop offset=".55" stop-color="#EDEBE6"/>
+          <stop offset="1" stop-color="#E4E1DA"/>
+          <animateTransform attributeName="gradientTransform" type="translate" values="-1 -1;1 1" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+      <g class="dl-swing">
+        <path class="dl-draw dl-hook" pathLength="1" d="M54 11a6 6 0 1 1 6 6v7"/>
+        <path class="dl-draw dl-hanger" pathLength="1" d="M60 24 22 44q-4 3 0 4h76q4-1 0-4z"/>
+        <!-- Thân đầm: gấu váy bay nhẹ (đổi hình dạng liên tục) -->
+        <path class="dl-fabric" fill="url(#dlSatin)" d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"><animate attributeName="d" dur="2.4s" begin="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-24 53c12 1 24 8 34 3s22-8 34-1L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/></path>
+        <path class="dl-draw dl-dress" pathLength="1" d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"><animate attributeName="d" dur="2.4s" begin="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-24 53c12 1 24 8 34 3s22-8 34-1L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/></path>
+        <!-- Đai eo + nếp xếp váy -->
+        <path class="dl-draw dl-detail" pathLength="1" d="M50 78q10 3 20 0"/>
+        <path class="dl-draw dl-detail" pathLength="1" d="M56 82 49 132M64 82l7 50M60 82v52"/>
+      </g>
+      <!-- Lấp lánh -->
+      <path class="dl-spark" d="M98 70l1.6 4.4L104 76l-4.4 1.6L98 82l-1.6-4.4L92 76l4.4-1.6z" fill="#111"/>
+      <path class="dl-spark s2" d="M18 92l1.2 3.3 3.3 1.2-3.3 1.2L18 101l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#111"/>
+      <path class="dl-spark s3" d="M92 118l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#111"/>
+    </svg>
+    <div class="dl-word" aria-hidden="true"><span>D</span><span>é</span><span>l</span><span>a</span></div>
+    <div class="dl-sub" aria-hidden="true">Studio</div>
+    <div class="dl-bar" aria-hidden="true"><i></i></div>
+    <div class="dl-tip"></div>
+  </div>
+</div>
+<noscript><style>.dl{display:none}</style></noscript>
+<script src="js/loader.js?v=202611280121"></script>
+
+<div class="announce" id="announceBar">
+  <div class="announce-track" id="announceTrack">
+    <span class="announce-slide" data-i18n="announce">Giao hàng COD toàn quốc — kiểm tra hàng trước khi thanh toán</span>
+    <span class="announce-slide" data-i18n="announce_2">Mua từ 3 sản phẩm, giảm ngay 5% toàn đơn</span>
+    <span class="announce-slide" data-i18n="announce_3">Bộ sưu tập Thu — Đông 2026 đã có mặt</span>
+    <span class="announce-slide" data-i18n="announce_4">Miễn phí đổi size toàn quốc</span>
+  </div>
+  <button class="announce-close" onclick="document.getElementById('announceBar').classList.add('hide'); updateHeaderHeightVar();" aria-label="Đóng thông báo"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<div class="trustbar">
+  <div class="trustbar-marquee" id="trustbarMarquee">
+    <div class="trustbar-track" id="trustbarTrack">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="trust_1">Hàng chuẩn 100%</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="15" height="13" rx="1"/><path d="M16 10h4l3 3v4h-7"/><circle cx="5.5" cy="20" r="1.5"/><circle cx="18.5" cy="20" r="1.5"/></svg><span data-i18n="trust_2">Giao COD toàn quốc</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/></svg><span data-i18n="trust_3">Miễn phí đổi size toàn quốc</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span data-i18n="trust_4">Hỗ trợ qua Messenger 24/7</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span data-i18n="trust_5">Kiểm tra hàng trước khi thanh toán</span></div>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-row">
+    <a href="#" class="logo" onclick="goHome();return false;"><img class="logo-img" src="images/logo-dela.png" alt="Déla"></a>
+    <nav class="main" id="mainNav">
+      <div class="navitem">
+        <span onclick="goHome()" data-i18n="nav_home">Trang chủ</span>
+        <div class="megamenu">
+          <div class="mega-inner">
+            <div>
+              <div class="mega-cats" id="megaCats"></div>
+              <div class="mega-cat mega-cat-sale" onclick="openCollection('all','sale')" data-i18n="mega_sale_link">Giá đặc biệt — Sale</div>
+            </div>
+            <div class="mega-feature">
+              <img src="images/07-vay-maxi-hoa.png" alt="" style="object-fit:cover; object-position:top;">
+              <h4 data-i18n="mega_lookbook_title">Lookbook Thu Đông</h4>
+              <p data-i18n="mega_lookbook_desc">Khám phá câu chuyện thời trang mùa này qua ống kính Déla.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navitem" onclick="openCollection('all','new')" data-i18n="nav_new">Mới Về</div>
+      <div class="navitem" onclick="openCollection('all','best')" data-i18n="nav_best">Bán Chạy</div>
+      <div class="navitem navitem-sale" onclick="openCollection('all','sale')" data-i18n="nav_sale">Sale</div>
+    </nav>
+    <div class="icons">
+      <button class="icon-btn header-only-icon" onclick="toggleTheme()" title="Chế độ sáng/tối" data-i18n-title="tt_theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openSearch()" title="Tìm kiếm" data-i18n-title="tt_search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openWishlistPage()" title="Yêu thích" data-i18n-title="wishlist_title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
+        <span class="badge-count" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" onclick="openCart()" title="Danh sách tư vấn" data-i18n-title="cart_title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+      <div class="lang-switch header-only-icon">
+        <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')" title="Tiếng Việt">VI</button>
+        <span>/</span>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')" title="English">EN</button>
+      </div>
+      <button class="hamburger-btn" onclick="openMobileNav()" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav-drawer" id="mnavDrawer">
+  <div class="mnav-head">
+    <button class="mnav-close" onclick="closeMobileNav()">✕</button>
+    <span class="logo"><img class="logo-img" src="images/logo-dela.png" alt="Déla"></span>
+    <div class="mnav-head-icons">
+      <button class="icon-btn" onclick="closeMobileNav(); openSearch();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" onclick="closeMobileNav(); openCart();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav-body">
+    <div class="mnav-link" onclick="closeMobileNav(); goHome();"><span data-i18n="nav_home">Trang chủ</span> <span class="mnav-arrow">→</span></div>
+    <div class="mnav-link" onclick="closeMobileNav(); openCollection('all','new');"><span data-i18n="nav_new">Mới Về</span> <span class="mnav-arrow">→</span></div>
+    <div class="mnav-link" onclick="closeMobileNav(); openCollection('all','best');"><span data-i18n="nav_best">Bán Chạy</span> <span class="mnav-arrow">→</span></div>
+    <div class="mnav-link mnav-link-sale" onclick="closeMobileNav(); openCollection('all','sale');"><span data-i18n="nav_sale">Sale</span> <span class="mnav-arrow">→</span></div>
+    <div class="mnav-link" onclick="closeMobileNav(); openWishlistPage();"><span data-i18n="wishlist_title">Yêu thích</span> <span class="mnav-arrow">→</span></div>
+  </div>
+  <div class="mnav-foot">
+    <button class="mnav-theme-btn" onclick="toggleTheme()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span data-i18n="tt_theme">Chế độ sáng/tối</span>
+    </button>
+    <div class="mnav-foot-row">
+      <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')" title="Tiếng Việt">VI</button>
+      <span>/</span>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')" title="English">EN</button>
+    </div>
+  </div>
+</div>
+<div class="mnav-bg" id="mnavBg" onclick="closeMobileNav()"></div>
+
+<div class="promo-popup-bg" id="promoPopupBg" onclick="closePromoPopup()"></div>
+<div class="promo-popup" id="promoPopup" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="pp-media" aria-hidden="true"><svg class="pp-art" viewBox="24 24 352 400" preserveAspectRatio="xMidYMid meet">
+    <defs><linearGradient id="ppSatin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9E6DF"/><stop offset=".45" stop-color="#E9E6DF"/><stop offset=".5" stop-color="#FBFAF7"/><stop offset=".55" stop-color="#E9E6DF"/><stop offset="1" stop-color="#DEDAD2"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 -1;1 1" dur="4s" repeatCount="indefinite"/></linearGradient></defs>
+    <text class="pp-t" x="36" y="46">DÉLA · ATELIER</text><text class="pp-t" x="364" y="46" text-anchor="end">N°26</text>
+    <g class="pp-swing" transform="translate(44 34) scale(2.6)">
+      <path class="pp-d" pathLength="1" d="M54 11a6 6 0 1 1 6 6v7"/>
+      <path class="pp-d" pathLength="1" d="M60 24 22 44q-4 3 0 4h76q4-1 0-4z"/>
+      <path class="pp-fabric" fill="url(#ppSatin)" d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/>
+      <path class="pp-d pp-dress" pathLength="1" d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/>
+      <path class="pp-d pp-fine" pathLength="1" d="M50 78q10 3 20 0"/>
+      <path class="pp-d pp-fine" pathLength="1" d="M56 82 49 132M64 82l7 50M60 82v52"/>
+    </g>
+    <g class="pp-measure"><path d="M352 154V384M346 154h12M346 384h12M349 211h6M349 269h6M349 327h6"/><text class="pp-t" x="364" y="273" transform="rotate(90 364 273)" text-anchor="middle">112 CM</text></g>
+    <path class="pp-measure" d="M48 252h22M48 246v12" /><text class="pp-t pp-t-soft" x="48" y="272">EO</text>
+  </svg><span class="pp-caption"><b>Déla Studio</b><em data-i18n="promo_popup_caption">Bộ sưu tập Thu — Đông 2026</em></span></div>
+  <div class="pp-body">
+    <button class="promo-popup-close" onclick="closePromoPopup()" aria-label="Đóng"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img src="images/logo-dela.png" alt="Déla" class="promo-popup-logo-img">
+    <p class="pp-eyebrow" data-i18n="promo_popup_eyebrow">Ưu đãi dành riêng cho bạn</p>
+    <h2 class="pp-title" id="promoTitle"><span class="pp-num">5</span><span class="pp-unit">%<small data-i18n="promo_popup_off">trên toàn đơn hàng</small></span></h2>
+    <p class="promo-popup-text" data-i18n="promo_popup_text">Mua từ 3 sản phẩm trở lên — giảm ngay 5% toàn đơn hàng.</p>
+    <ul class="pp-perks">
+      <li data-i18n="promo_perk_1">Kiểm tra hàng trước khi thanh toán</li>
+      <li data-i18n="promo_perk_2">Miễn phí đổi size toàn quốc</li>
+      <li data-i18n="promo_perk_3">Giao COD toàn quốc</li>
+    </ul>
+    <button class="btn btn-solid btn-block" onclick="closePromoPopup(); openCollection('all');" data-i18n="promo_popup_cta">Khám phá ngay</button>
+    <a href="#" class="promo-popup-skip" onclick="closePromoPopup(); return false;" data-i18n="promo_popup_skip">Để sau</a>
+  </div>
+</div>
+<button class="promo-tab" id="promoTab" onclick="openPromoPopup()" data-i18n="promo_tab">Giảm 5%</button>
+
+<!-- HOME VIEW -->
+<div class="view active" id="view-home">
+  <section class="hero hf" id="heroCarousel" aria-label="Déla — Fashion film">
+    <div class="hf-reel" id="hfReel" aria-hidden="true">
+      <picture class="hf-poster"><source media="(max-width:720px)" srcset="images/film/poster-tall-v3.jpg"><img src="images/film/poster-wide-v3.jpg" alt="" fetchpriority="high" decoding="async"></picture>
+      <video class="hf-video" id="hfVideo" muted loop playsinline preload="none" hidden data-wide="images/film/dela-film-wide-v3.mp4" data-tall="images/film/dela-film-tall-v3.mp4" data-poster-wide="images/film/poster-wide-v3.jpg" data-poster-tall="images/film/poster-tall-v3.jpg"></video>
+    </div>
+    <div class="hf-shade" aria-hidden="true"></div>
+    <div class="hf-grain" aria-hidden="true"></div>
+    <div class="hf-top" aria-hidden="true"><span class="hf-rec"><i></i>Déla Studio — Film N°26</span></div>
+    <div class="hf-mark" aria-hidden="true">Déla</div>
+    <div class="hero-content hf-content">
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow" id="heroEyebrow">Bộ sưu tập Thu — Đông 2026</div>
+      <h1 data-i18n="hero_title" id="heroTitle">Vẻ đẹp tối giản,<br>tinh thần rõ ràng.</h1>
+      <div class="hero-links">
+        <a href="#" onclick="openCollection('dam');return false;" data-i18n="hero_link_dam" id="heroLink1">Xem Đầm</a>
+        <a href="#" onclick="openCollection('set');return false;" data-i18n="hero_link_set" id="heroLink2">Xem Set đồ</a>
+        <a href="#" onclick="openCollection('all');return false;" data-i18n="hero_link_more" id="heroLink3">Khám phá thêm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÙA LỄ HỘI — khung trang trí viền vàng (giao diện: css/festive.css) -->
+  <section class="fest" aria-labelledby="festTitle">
+    <div class="fest-in">
+      <div class="fest-frame">
+        <span class="fest-corner fest-l"><svg class="fest-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.7 8.8 8.8 1.7-8.8 1.7-1.7 8.8-1.7-8.8L1.5 12l8.8-1.7z"/><circle cx="12" cy="12" r="2.6"/></svg></span><span class="fest-corner fest-r"><svg class="fest-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.7 8.8 8.8 1.7-8.8 1.7-1.7 8.8-1.7-8.8L1.5 12l8.8-1.7z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+        <span class="fest-emblem" aria-hidden="true"><svg viewBox="0 0 120 150"><path d="M54 11a6 6 0 1 1 6 6v7"/><path d="M60 24 22 44q-4 3 0 4h76q4-1 0-4z"/><path d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/><path d="M50 78q10 3 20 0"/></svg></span>
+        <p class="fest-eyebrow" data-i18n="fest_eyebrow">Mùa lễ hội</p>
+        <h2 class="fest-title" id="festTitle" data-i18n="fest_title">Khám phá những thiết kế<br>dành riêng cho mùa lễ hội</h2>
+      </div>
+      <div class="fest-split"><div class="split-banner">
+      <div class="split-banner-tile" onclick="openCollectionByTag('ngan')">
+        <img src="images/05-dam-vest-denim.png" alt="Bộ sưu tập đồ ngắn 2026" id="split1Img">
+        <div class="split-banner-overlay"></div>
+        <div class="split-banner-text">
+          <h2 data-i18n="split_collection_title" id="split1Title">Bộ sưu tập đồ ngắn 2026</h2>
+          <a href="#" onclick="openCollectionByTag('ngan');return false;" data-i18n="split_shop_now">Xem ngay</a>
+        </div>
+      </div>
+      <div class="split-banner-tile" onclick="openCollectionByTag('dai')">
+        <img src="images/15-dam-anh-kim-truu-tuong.png" alt="Bộ sưu tập đồ dài 2026" id="split2Img">
+        <div class="split-banner-overlay"></div>
+        <div class="split-banner-text">
+          <h2 data-i18n="split_new_title" id="split2Title">Bộ sưu tập đồ dài 2026</h2>
+          <a href="#" onclick="openCollectionByTag('dai');return false;" data-i18n="split_shop_now">Xem ngay</a>
+        </div>
+      </div>
+    </div></div>
+      <div class="fest-frame fest-end" aria-hidden="true">
+        <span class="fest-corner fest-l"><svg class="fest-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.7 8.8 8.8 1.7-8.8 1.7-1.7 8.8-1.7-8.8L1.5 12l8.8-1.7z"/><circle cx="12" cy="12" r="2.6"/></svg></span><span class="fest-corner fest-r"><svg class="fest-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.7 8.8 8.8 1.7-8.8 1.7-1.7 8.8-1.7-8.8L1.5 12l8.8-1.7z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+        <svg class="fest-medal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" class="m-line"/><circle cx="40" cy="40" r="34" class="m-line"/><path d="M40 9 71 40 40 71 9 40z" class="m-fill"/><g class="m-dot"><circle cx="40" cy="15.5" r="3.4"/><circle cx="64.5" cy="40" r="3.4"/><circle cx="40" cy="64.5" r="3.4"/><circle cx="15.5" cy="40" r="3.4"/></g><text x="40" y="48.5" text-anchor="middle" class="m-d">D</text></svg>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <div class="lv-strip lv-atelier" data-strip="atelier" aria-hidden="true"></div>
+  <section class="lv-edit" id="editDam">
+    <p class="lv-eyebrow" data-i18n="lv_eb_dam">Đầm</p>
+    <h2 class="lv-title" data-i18n="lv_t_dam" id="featuredTitle">Thiết kế nổi bật</h2>
+    <div class="lv-grid grid"></div>
+    <div class="lv-actions">
+      <a class="lv-pill" href="#" onclick="openCollection('dam');return false;" data-i18n="lv_b_dam1">Xem tất cả đầm</a>
+      <a class="lv-pill" href="#" onclick="openCollection('all','new');return false;" data-i18n="lv_b_dam2">Hàng mới về</a>
+    </div>
+  </section>
+  <section class="lv-edit" id="editSet">
+    <p class="lv-eyebrow" data-i18n="lv_eb_set">Set đồ</p>
+    <h2 class="lv-title" data-i18n="lv_t_set">Set đồ được yêu thích</h2>
+    <div class="lv-grid grid"></div>
+    <div class="lv-actions">
+      <a class="lv-pill" href="#" onclick="openCollection('set');return false;" data-i18n="lv_b_set1">Xem tất cả set đồ</a>
+      <a class="lv-pill" href="#" onclick="openCollection('vay');return false;" data-i18n="lv_b_set2">Chân váy</a>
+    </div>
+  </section>
+  <div class="lv-strip lv-silk" aria-hidden="true"><video muted loop playsinline preload="none" poster="images/fest/strip-silk.jpg" data-src="images/fest/strip-silk.mp4"></video><span class="silk-mark">Déla</span></div>
+  <section class="lv-edit" id="editNew">
+    <p class="lv-eyebrow" data-i18n="lv_eb_new">Mới về</p>
+    <h2 class="lv-title" data-i18n="lv_t_new" id="picksTitle">Tuyển chọn cho bạn</h2>
+    <div class="lv-grid grid"></div>
+    <div class="lv-actions">
+      <a class="lv-pill" href="#" onclick="openCollection('all','new');return false;" data-i18n="lv_b_new1">Xem hàng mới về</a>
+      <a class="lv-pill" href="#" onclick="openCollection('all','best');return false;" data-i18n="lv_b_new2">Bán chạy nhất</a>
+    </div>
+  </section>
+
+  <section class="brand-story">
+    <div class="wrap brand-story-inner">
+      <div class="brand-story-img"><img src="images/19-dam-da-hoi-xanh-chanh.png" alt="Déla" id="brandImg"></div>
+      <div class="brand-story-text">
+        <div class="hero-eyebrow" data-i18n="brand_story_eyebrow">Câu chuyện Déla</div>
+        <h2 data-i18n="brand_story_title" id="brandTitle">Vẻ đẹp bắt đầu từ sự tối giản</h2>
+        <p data-i18n="brand_story_body" id="brandBody">Déla ra đời từ mong muốn mang đến những thiết kế tối giản, chất liệu bền vững và phù hợp với người phụ nữ hiện đại. Mỗi sản phẩm đều được chọn lọc kỹ lưỡng, chú trọng vào sự thoải mái và tinh tế trong từng đường cắt.</p>
+        <a class="btn btn-dark" href="#" onclick="openCollection('all');return false;" data-i18n="hero_cta">Khám phá bộ sưu tập</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- COLLECTION VIEW -->
+<div class="view" id="view-collection">
+  <nav class="coll-tabs" id="collTabs" aria-label="Danh mục"><button type="button" data-tab="all" onclick="openCollection('all')" data-i18n="coll_tab_all">Tất cả</button><button type="button" data-tab="new" onclick="openCollection('all','new')" data-i18n="coll_tab_new">Mới về</button><button type="button" data-tab="dam" onclick="openCollection('dam')" data-i18n="coll_tab_dam">Đầm</button><button type="button" data-tab="set" onclick="openCollection('set')" data-i18n="coll_tab_set">Set đồ</button><button type="button" data-tab="vay" onclick="openCollection('vay')" data-i18n="coll_tab_vay">Chân váy</button><button type="button" data-tab="ao" onclick="openCollection('ao')" data-i18n="coll_tab_ao">Áo</button><button type="button" data-tab="quan" onclick="openCollection('quan')" data-i18n="coll_tab_quan">Quần</button><button type="button" data-tab="tag-ngan" onclick="openCollectionByTag('ngan')" data-i18n="coll_tab_ngan">Đồ ngắn</button><button type="button" data-tab="tag-dai" onclick="openCollectionByTag('dai')" data-i18n="coll_tab_dai">Đồ dài</button><button type="button" data-tab="sale" onclick="openCollection('all','sale')" data-i18n="coll_tab_sale">Giảm giá</button></nav>
+  <div class="coll-hero"><img src="images/film/poster-wide-v3.jpg" alt="" decoding="async"><div class="coll-hero-text"><h1 id="collHeroTitle">Tất cả sản phẩm</h1><p data-i18n="coll_hero_sub">Bộ sưu tập Thu — Đông 2026. Những thiết kế tối giản, chất liệu chọn lọc và đường cắt tinh tế — dành cho người phụ nữ hiện đại.</p></div></div>
+  <button type="button" class="coll-filter-fab" id="collFilterFab" onclick="toggleFilterPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="coll_filter_fab">Bộ lọc &amp; Sắp xếp</span><span class="coll-fab-count" id="collFabCount"></span></button>
+  <div class="coll-filter-bg" id="collFilterBg" onclick="toggleFilterPanel(false)"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="#" onclick="goHome();return false;" data-i18n="breadcrumb_home">Trang chủ</a> / <span id="collBreadcrumb">Sản phẩm</span></div>
+    <div class="collection-layout">
+      <div class="toolbar">
+        <div class="mono" style="font-size:12.5px;" id="resultCount">0 sản phẩm</div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFilterPanel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span data-i18n="filter_toggle">Bộ lọc</span>
+            <span class="filter-active-count" id="filterActiveCount" style="display:none;">0</span>
+          </button>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="newest" data-i18n="sort_newest">Mới nhất</option>
+            <option value="price-asc" data-i18n="sort_price_asc">Giá: Thấp đến cao</option>
+            <option value="price-desc" data-i18n="sort_price_desc">Giá: Cao đến thấp</option>
+            <option value="best" data-i18n="sort_best">Bán chạy</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-panel" id="filterPanel">
+        <div class="fp-head"><b data-i18n="coll_filter_fab">Bộ lọc &amp; Sắp xếp</b><button type="button" class="fp-close" onclick="toggleFilterPanel(false)" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="fp-sort-slot" id="fpSortSlot"></div>
+        <div class="filter-panel-grid">
+          <div class="filter-group">
+            <h4 data-i18n="filter_cat">Danh mục</h4>
+            <div id="filterCats"></div>
+          </div>
+          <div class="filter-group">
+            <h4 data-i18n="filter_collection">Bộ sưu tập</h4>
+            <div id="filterCollections"></div>
+          </div>
+          <div class="filter-group">
+            <h4 data-i18n="filter_pattern">Họa tiết</h4>
+            <div id="filterPatterns"></div>
+          </div>
+          <div class="filter-group">
+            <h4 data-i18n="filter_color">Màu sắc</h4>
+            <div class="color-row" id="filterColors"></div>
+          </div>
+          <div class="filter-group">
+            <h4 data-i18n="filter_size">Kích cỡ</h4>
+            <div class="size-row" id="filterSizes"></div>
+          </div>
+          <div class="filter-group">
+            <h4 data-i18n="filter_price">Khoảng giá</h4>
+            <input type="range" min="200000" max="2500000" step="50000" id="priceRange" oninput="applyFilters()" style="width:100%; accent-color:var(--wine);">
+            <div class="mono" id="priceRangeLabel" style="font-size:12px; margin-top:6px;"></div>
+          </div>
+        </div>
+        <button class="btn" style="width:100%; margin-top:16px;" onclick="resetFilters()" data-i18n="filter_clear">Xóa bộ lọc</button>
+      </div>
+
+      <div>
+        <div class="grid" id="collectionGrid"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL VIEW -->
+<div class="view" id="view-product">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="#" onclick="goHome();return false;" data-i18n="breadcrumb_home">Trang chủ</a> / <span id="pdBreadcrumb"></span></div>
+    <div class="pd-layout">
+      <div>
+        <div class="pd-gallery-main">
+          <img id="pdMainImg" src="" alt="">
+          <div id="pdVideoWrap" style="display:none;"></div>
+          <div class="pd-gallery-arrows" id="pdGalleryArrows">
+            <button onclick="pdGalleryNav(-1)">‹</button>
+            <button onclick="pdGalleryNav(1)">›</button>
+          </div>
+        </div>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+      <div>
+        <div class="pd-cat" id="pdCat"></div>
+        <div class="pd-eyebrow-badge" id="pdEyebrowBadge" data-i18n="pd_landing_eyebrow">Bộ sưu tập giới hạn</div>
+        <h1 class="pd-title" id="pdTitle"></h1>
+
+        <div id="pdCountdown" class="pd-countdown" style="display:none;">
+          <span class="pd-countdown-icon">⏰</span>
+          <span data-i18n="pd_countdown_label">Ưu đãi kết thúc trong</span>
+          <span id="pdCountdownTime" class="pd-countdown-time mono">00:00:00</span>
+        </div>
+
+        <div class="pd-price-row">
+          <div class="pd-price" id="pdPrice"></div>
+          <div class="pd-discount-badge" id="pdDiscountBadge" style="display:none;"></div>
+          <div class="pd-discount-badge pd-preorder-badge" id="pdPreOrderBadge" style="display:none;"></div>
+        </div>
+        <div class="stars">★★★★★ <span class="mono" style="color:var(--ink-soft); font-size:12px;" id="pdReviewCount"></span> <span class="pd-sold-count" id="pdSoldCount"></span></div>
+
+        <div class="variant-block">
+          <h5><span data-i18n="pd_color">Màu sắc</span>: <span id="pdColorName" style="text-transform:none; color:var(--ink); letter-spacing:0;"></span></h5>
+          <div class="color-row" id="pdColors"></div>
+        </div>
+        <div class="variant-block">
+          <h5><span data-i18n="filter_size">Kích cỡ</span> <button class="size-guide-link" onclick="openSizeGuide()" data-i18n="pd_size_guide">Hướng dẫn chọn size</button></h5>
+          <div class="size-row" id="pdSizes"></div>
+          <p class="pd-soldout-note" id="pdSoldOutNote" style="display:none;"></p>
+        </div>
+        <div class="variant-block">
+          <h5 data-i18n="pd_qty">Số lượng</h5>
+          <div class="qty-stepper" style="width:110px;">
+            <button onclick="pdQty(-1)">−</button><span id="pdQty">1</span><button onclick="pdQty(1)">+</button>
+          </div>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-solid btn-block" onclick="openOrderForm('single')" data-i18n="pd_buy_now">Đăng ký mua hàng</button>
+          <p class="pd-guarantee-note" data-i18n="pd_guarantee">Chưa cần thanh toán — nhân viên Déla sẽ gọi lại tư vấn size và xác nhận đơn trong ít phút.</p>
+          <div class="pd-actions-row">
+            <button class="btn" onclick="addToCartFromPD()" data-i18n="pd_add_cart">+ Thêm vào danh sách</button>
+            <button class="icon-btn" style="border:1px solid var(--line); width:52px; height:52px; align-items:center; justify-content:center;" onclick="toggleWishlistPD()" id="pdWishBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
+            </button>
+          </div>
+        </div>
+        <!-- ============ CHÍNH SÁCH BÁN HÀNG — 4 THẺ ============
+             Đặt ngay dưới nút "Mua ngay", đúng lúc khách sắp quyết định — làm rõ 4 cam kết
+             THẬT đang áp dụng (không bịa thêm chính sách mới) để tăng uy tín, giảm lăn tăn
+             trước khi đặt hàng. Số điện thoại hotline được JS điền vào từ CONFIG.hotline
+             (js/config.js) — đổi số ở đúng 1 chỗ đó, không cần sửa lại đây. -->
+        <div class="pd-policy">
+          <div class="pd-policy-title" data-i18n="pd_policy_title">Chính sách bán hàng</div>
+          <!-- Gradient vàng ánh kim dùng chung cho cả 4 icon bên dưới — định nghĩa 1 lần ở
+               đây, các icon khác chỉ cần stroke="url(#goldMetallic)" là dùng lại được, không
+               cần khai báo lại gradient mỗi icon. Nhiều điểm dừng sáng-tối xen kẽ (không phải
+               2 màu đơn giản) để tạo cảm giác "ánh kim" lấp lánh thay vì vàng phẳng 1 tông. -->
+          <svg width="0" height="0" style="position:absolute;">
+            <defs>
+              <linearGradient id="goldMetallic" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8C158"/>
+                <stop offset="30%" stop-color="#A8760A"/>
+                <stop offset="55%" stop-color="#F4D160"/>
+                <stop offset="80%" stop-color="#8C6208"/>
+                <stop offset="100%" stop-color="#D4A017"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="pd-policy-grid">
+            <div class="pd-policy-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#goldMetallic)" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div><h6 data-i18n="pd_policy_warranty_title">Đổi size</h6><p data-i18n="pd_policy_warranty_body">Miễn phí đổi size trong vòng 5 ngày kể từ khi nhận hàng</p></div>
+            </div>
+            <div class="pd-policy-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#goldMetallic)" stroke-width="1.8"><rect x="1" y="7" width="15" height="13" rx="1"/><path d="M16 10h4l3 3v4h-7"/><circle cx="5.5" cy="20" r="1.6"/><circle cx="18.5" cy="20" r="1.6"/></svg>
+              <div><h6 data-i18n="pd_policy_shipping_title">Vận chuyển</h6><p data-i18n="pd_policy_shipping_body">Giao COD toàn quốc — nhận hàng trong 2–5 ngày</p></div>
+            </div>
+            <div class="pd-policy-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#goldMetallic)" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+              <div><h6 data-i18n="pd_policy_payment_title">Thanh toán</h6><p data-i18n="pd_policy_payment_body">Kiểm tra hàng, ưng ý mới thanh toán (COD)</p></div>
+            </div>
+            <div class="pd-policy-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#goldMetallic)" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg>
+              <div><h6 data-i18n="pd_policy_hotline_title">Hotline tư vấn</h6><p id="pdPolicyHotlineText"></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pdStockNote" class="mono" style="font-size:12px; color:var(--wine); margin-bottom:6px;"></div>
+        <div id="pdStockBar" class="pd-stock-bar" style="display:none;"><div id="pdStockBarFill" class="pd-stock-bar-fill"></div></div>
+        <div style="margin-bottom:10px;"></div>
+
+        <div id="pdAccordion"></div>
+
+        <div class="section-head" style="margin-top:40px; margin-bottom:18px;">
+          <h2 style="font-size:20px;" data-i18n="pd_reviews">Đánh giá khách hàng</h2>
+        </div>
+        <div class="review-toolbar">
+          <span class="review-toolbar-count" id="pdReviewsCount"></span>
+          <label class="review-toolbar-sort">
+            <span data-i18n="review_sort_label">Sắp xếp theo</span>
+            <select id="pdReviewSortSelect" onchange="pdSetReviewSort(this.value)">
+              <option value="newest" data-i18n="review_sort_newest">Mới nhất</option>
+              <option value="helpful" data-i18n="review_sort_helpful">Hữu ích nhất</option>
+            </select>
+          </label>
+        </div>
+        <div style="margin-top:0;">
+          <div id="pdReviews"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="pdRelatedSection" style="padding:20px 0 70px;">
+      <div class="section-head"><h2 data-i18n="pd_related">Có thể bạn cũng thích</h2></div>
+      <div class="grid" id="relatedGrid"></div>
+    </section>
+    <!-- ============ GIỚI THIỆU FANPAGE FACEBOOK — CHỈ HIỆN Ở LANDING KHOÁ ============
+         Đặt cuối trang landing quảng cáo (isHidden) để tăng uy tín bằng chính Fanpage thật.
+         Bố cục tham khảo đúng "thẻ Shop" quen thuộc của Shopee: avatar + tên/tick xác minh +
+         hạng mục ở hàng trên, hàng số liệu (Người theo dõi / Bài viết / Đã xác minh) ngăn
+         viền dọc mảnh, rồi 2 nút hành động full-width bên dưới — mọi thứ căn trái, xếp theo
+         dòng chảy tự nhiên (không dùng margin âm/canh giữa phức tạp như bản trước dễ vỡ
+         layout). Nút "Nhắn tin" dùng lại đúng hàm openMessenger() có sẵn (js/excel-export.js).
+         LƯU Ý CHO ADMIN: "9,8K" và "53" là số liệu THẬT (người theo dõi/bài viết) lúc viết
+         code này — sẽ tăng dần theo thời gian, thỉnh thoảng vào Fanpage xem lại rồi sửa thẳng
+         2 con số này trong index.html cho đúng thực tế. -->
+    <div class="pd-fbpage" id="pdFbPage">
+      <div class="pd-fbpage-divider"></div>
+      <div class="pd-fbpage-card">
+        <div class="pd-fbpage-top">
+          <img src="images/fanpage-avatar.jpg" alt="Déla" class="pd-fbpage-avatar">
+          <div class="pd-fbpage-nameblock">
+            <div class="pd-fbpage-name">Déla <svg class="pd-fbpage-badge" viewBox="0 0 24 24"><path d="M12 2l2.4 1.2 2.6-.6 1.6 2.1 2.6.9.3 2.7 2 1.8-1 2.5 1 2.5-2 1.8-.3 2.7-2.6.9-1.6 2.1-2.6-.6L12 22l-2.4-1.2-2.6.6-1.6-2.1-2.6-.9-.3-2.7-2-1.8 1-2.5-1-2.5 2-1.8.3-2.7 2.6-.9 1.6-2.1 2.6.6z" fill="#1877F2"/><path d="M9 12.5l2 2 4-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="pd-fbpage-cat" data-i18n="pd_fbpage_category">Thiết kế &amp; Thời trang</div>
+          </div>
+        </div>
+        <p class="pd-fbpage-desc" data-i18n="pd_fbpage_desc">Phong cách hướng đến sự trẻ trung, năng động nhưng vẫn giữ được nét thanh lịch cần có.</p>
+        <div class="pd-fbpage-stats-row">
+          <div class="pd-fbpage-stat"><b>9,8K</b><span data-i18n="pd_fbpage_followers">Người theo dõi</span></div>
+          <div class="pd-fbpage-stat"><b>53</b><span data-i18n="pd_fbpage_posts">Bài viết</span></div>
+          <div class="pd-fbpage-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span data-i18n="pd_fbpage_verified">Đã xác minh</span>
+          </div>
+        </div>
+        <div class="pd-fbpage-actions">
+          <a href="https://www.facebook.com/share/1K76jPcpRw/?mibextid=wwXIfr" target="_blank" rel="noopener" class="fb-btn fb-btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span data-i18n="pd_fbpage_follow">Theo dõi</span>
+          </a>
+          <a href="https://www.facebook.com/share/1K76jPcpRw/?mibextid=wwXIfr" target="_blank" rel="noopener" class="fb-btn fb-btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            <span data-i18n="pd_fbpage_message">Nhắn tin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer thu gọn CHỈ hiện trong chế độ landing khoá — footer đầy đủ đã bị ẩn cùng toàn
+         bộ điều hướng khác (xem .landing-locked footer trong css/base.css). Vẫn cần có ít
+         nhất 1 đường vào Chính sách bảo mật để tuân thủ yêu cầu của Meta Business Tools Terms
+         và luật bảo vệ thông tin cá nhân — bấm vào chỉ MỞ MODAL thông tin, không dẫn khách đi
+         đâu khác, không phá vỡ mục đích khoá điều hướng của trang landing. -->
+    <div class="landing-mini-footer">
+      <a href="#" onclick="openPrivacyPolicy();return false;" data-i18n="footer_link_privacy">Chính sách bảo mật</a>
+      <span data-i18n="footer_bottom_short">© 2026 Déla</span>
+    </div>
+  </div>
+  <div class="sticky-add" id="stickyAdd">
+    <div class="sticky-price-wrap" style="flex:none; max-width:64px;">
+      <div style="font-size:9.5px; color:var(--ink-soft); line-height:1.2;" data-i18n="bottom_price_label">Giá SP</div>
+      <div class="mono" id="stickyPrice" style="font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+    </div>
+    <button class="icon-btn" style="border:1px solid var(--line); width:44px; height:44px; flex:none; align-items:center; justify-content:center; padding:0;" onclick="toggleWishlistPD()" id="stickyWishBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
+    </button>
+    <button class="icon-btn" style="border:1px solid var(--line); width:44px; height:44px; flex:none; align-items:center; justify-content:center; padding:0; position:relative;" onclick="addToCartFromPD()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+      <span class="badge-count" id="stickyCartCount">0</span>
+    </button>
+    <button class="btn btn-solid" onclick="openOrderForm('single')" data-i18n="pd_buy_now_short">Đăng ký mua hàng</button>
+  </div>
+</div>
+
+<!-- WISHLIST VIEW -->
+<div class="view" id="view-wishlist">
+  <div class="wrap section">
+    <a href="#" id="wishlistBackBtn" onclick="backToProductFromWishlist();return false;" data-i18n="wishlist_back_to_product">← Quay lại sản phẩm</a>
+    <div class="section-head"><h2 data-i18n="wishlist_title">Danh sách yêu thích</h2></div>
+    <div class="grid" id="wishlistGrid"></div>
+  </div>
+</div>
+
+<!-- TRANG "MUA NHANH" RIÊNG — tham khảo icondenim.com: bấm "Mua nhanh" trên thẻ sản phẩm ở
+     bất kỳ đâu (trang chủ, danh mục...) sẽ vào thẳng trang này — chọn màu/size/số lượng và có
+     sẵn form đặt hàng ngay bên dưới, không cần vào trang chi tiết sản phẩm đầy đủ. Sản phẩm
+     cũng TỰ ĐỘNG được thêm vào giỏ hàng ngay khi vào trang (xem qbAddOrUpdateCart trong
+     js/quickbuy.js) — tiện cho khách, không cần thao tác thêm. -->
+<div class="view" id="view-quickbuy">
+  <div class="wrap section" style="max-width:600px;" id="quickBuyBody"></div>
+</div>
+
+<!-- ============ TRANG "CẢM ƠN" (/cam-on) — màn hình THẬT, không phải popup =============
+     Trước đây màn thành công chỉ là nội dung thay vào bên trong popup đặt hàng — nếu ai
+     (hoặc bot kiểm tra link của nền tảng quảng cáo) vào THẲNG link /cam-on mà không qua
+     luồng đặt hàng thật, trang sẽ hiện trang chủ bình thường chứ không hiện gì liên quan,
+     khiến quảng cáo không xác nhận được đây là "trang thành công". Giờ đây là 1 view riêng,
+     thấy nội dung y hệt dù vào từ luồng đặt hàng thật hay vào thẳng bằng link.
+
+     Thiết kế: mượn đúng 2 dấu ấn thị giác đã có sẵn của Déla — (1) gạch chân "mọc ra" dưới
+     tiêu đề (giống mọi section-head khác trên trang chủ), (2) huy hiệu tròn viết tắt "D" serif
+     nghiêng thay cho dấu tick xanh chung chung (giống logo chữ ký tay của thương hiệu) — để
+     màn này nhìn là "của Déla" chứ không phải màn thành công mặc định của web bán hàng nào
+     cũng có. Có thêm khối "hoá đơn" dạng vé (viền đứt like ticket-stub) hiện đúng sản phẩm
+     vừa mua khi có dữ liệu thật (đặt hàng trong phiên này) — vào thẳng link /cam-on không
+     qua bước đặt hàng thì ẩn khối này đi, không bịa dữ liệu giả. ============ -->
+<div class="view" id="view-thankyou">
+  <div class="ty-page">
+    <div class="ty-monogram"><img src="images/logo-dela.png" alt="Déla" class="ty-monogram-img"></div>
+    <div class="ty-eyebrow" id="tyEyebrow"></div>
+    <div class="section-head center in-view" style="margin-bottom:14px;">
+      <h1 class="ty-headline" id="tyThanksTitle"></h1>
+    </div>
+    <p class="ty-sub" id="tySubtitle"></p>
+
+    <div class="ty-receipt" id="tyReceipt" style="display:none;">
+      <div class="ty-receipt-row ty-receipt-head">
+        <span class="label-caps" id="tyReceiptOrderLabel" style="font-size:10px; color:var(--ink-soft);"></span>
+        <span class="mono" id="tyReceiptOrderNo" style="font-weight:600;"></span>
+      </div>
+      <div class="ty-receipt-punch"></div>
+      <div class="ty-receipt-items" id="tyReceiptItems"></div>
+      <div class="ty-receipt-row ty-receipt-total">
+        <span id="tyReceiptTotalLabel"></span>
+        <span class="mono" id="tyReceiptTotal"></span>
+      </div>
+    </div>
+
+    <div class="ty-steps" id="tySteps"></div>
+
+    <div class="ty-actions">
+      <button class="btn btn-solid" onclick="goHome()" data-i18n="order_back_home">Về trang chủ</button>
+      <a class="btn" href="#" onclick="return openMessenger()" id="tyMessengerBtn"></a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo"><img class="logo-img" src="images/logo-dela.png" alt="Déla"></div>
+      <p style="font-size:13px; color:var(--ink-soft); margin:16px 0 0; max-width:280px;" data-i18n="footer_about_desc">Thời trang nữ tối giản, chất liệu bền vững, thiết kế dành cho phụ nữ hiện đại.</p>
+      <div class="contact-row">
+        <a href="#" onclick="return openMessenger()">💬 Messenger</a>
+      </div>
+    </div>
+    <details class="footer-accordion">
+      <summary><h4 data-i18n="footer_about_title" style="display:inline;">Về Déla</h4></summary>
+      <div class="footer-accordion-body">
+        <a href="#" onclick="openBrandStory();return false;" data-i18n="footer_link_story">Câu chuyện thương hiệu</a><a href="https://www.facebook.com/profile.php?id=61588452441319" target="_blank" rel="noopener" data-i18n="footer_link_fanpage">Fanpage Facebook</a><a href="#" data-i18n="footer_link_store">Cửa hàng</a><a href="#" data-i18n="footer_link_lookbook">Lookbook</a>
+      </div>
+    </details>
+    <details class="footer-accordion">
+      <summary><h4 data-i18n="footer_support_title" style="display:inline;">Hỗ trợ khách hàng</h4></summary>
+      <div class="footer-accordion-body">
+        <a href="#" onclick="openOrderGuide();return false;" data-i18n="footer_link_order_guide">Quy trình đăng ký & nhận hàng</a><a href="#" onclick="openSizeGuide();return false;" data-i18n="footer_link_size_guide">Hướng dẫn chọn size</a><a href="#" onclick="openShippingPolicy();return false;" data-i18n="footer_link_cod_policy">Chính sách giao hàng COD</a><a href="#" onclick="openReturnPolicy();return false;" data-i18n="footer_link_return_policy">Miễn phí đổi size trên toàn quốc</a><a href="#" onclick="openTerms();return false;" data-i18n="footer_link_terms">Điều khoản sử dụng</a><a href="#" onclick="openPrivacyPolicy();return false;" data-i18n="footer_link_privacy">Chính sách bảo mật</a>
+      </div>
+    </details>
+    <details class="footer-accordion">
+      <summary><h4 data-i18n="footer_contact_title" style="display:inline;">Liên hệ</h4></summary>
+      <div class="footer-accordion-body">
+        <p style="font-size:13px; color:var(--ink-soft); margin:0 0 11px;" data-i18n="footer_newsletter_desc">Nhắn Messenger để được tư vấn & nhận mã giảm giá riêng.</p>
+        <a href="#" onclick="return openMessenger()" data-i18n="footer_link_messenger">Nhắn Messenger</a>
+      </div>
+    </details>
+  </div>
+  <!-- ============ THÔNG TIN ĐĂNG KÝ KINH DOANH ============
+       Tăng uy tín bằng đúng thông tin hộ kinh doanh THẬT đã đăng ký (tra được công khai trên
+       VNeID/Tổng cục Thuế) — KHÔNG hiện địa chỉ/SĐT theo yêu cầu (nhà riêng, không phải văn
+       phòng/cửa hàng thật nên không muốn công khai). Chỉ hiện đúng những gì cần thiết để
+       chứng minh đây là hộ kinh doanh có đăng ký hợp pháp: tên đăng ký + mã số thuế + hotline +
+       trạng thái hoạt động — đủ để khách yên tâm mà không lộ thông tin nhạy cảm.
+       Muốn đổi/cập nhật thông tin này thì sửa thẳng trong footer_legal_* ở js/i18n.js (cả 2
+       khối vi/en) — riêng số hotline lấy thẳng từ CONFIG.hotline (js/config.js), đổi ở đó. -->
+  <div class="wrap footer-legal-box">
+    <span class="footer-legal-chunk" data-i18n="footer_legal_name">Hộ Kinh Doanh Thời Trang Déla</span>
+    <span class="footer-legal-sep">·</span>
+    <span class="footer-legal-chunk" data-i18n="footer_legal_address">Phường Hà Đông, TP Hà Nội</span>
+    <span class="footer-legal-sep">·</span>
+    <span class="footer-legal-chunk" data-i18n="footer_legal_tax">MST: 8641154502-001</span>
+    <span class="footer-legal-sep">·</span>
+    <span class="footer-legal-chunk"><span data-i18n="footer_legal_hotline_label">Hotline:</span> <a id="footerLegalHotline" href="#"></a></span>
+    <span class="footer-legal-sep">·</span>
+    <span class="footer-legal-chunk footer-legal-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="footer_legal_status">Đang hoạt động</span></span>
+  </div>
+  <div class="wrap footer-bottom">
+    <span data-i18n="footer_bottom">© 2026 Déla. Đơn hàng được nhân viên gọi xác nhận trước khi giao · Thanh toán khi nhận hàng (COD).</span>
+    <span data-i18n="footer_social">Facebook · Instagram · TikTok</span>
+  </div>
+</footer>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-panel" id="searchPanel">
+  <div class="search-inner">
+    <div class="search-input-row">
+      <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm, danh mục, màu sắc..." data-i18n-placeholder="search_placeholder" oninput="renderSearch()">
+      <button class="search-close-btn" onclick="closeAllOverlays()" aria-label="Đóng tìm kiếm" data-i18n-title="order_close">✕</button>
+    </div>
+    <div class="search-sugg" id="searchSuggestions"></div>
+    <div class="search-results-label" id="searchResultsLabel" data-i18n="search_results_label">Kết quả tìm kiếm</div>
+    <div class="search-results" id="searchResultsGrid"></div>
+  </div>
+</div>
+
+<!-- CART / DRAFT ORDER DRAWER -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3 data-i18n="cart_title">Danh sách tư vấn</h3><button class="close-x" onclick="closeAllOverlays()">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- SIZE GUIDE MODAL -->
+<div class="modal-center" id="sizeGuideModal" style="width:560px;">
+  <div class="modal-pad">
+    <div style="text-align:center; margin-bottom:6px;">
+      <div class="logo" style="height:22px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:22px;"></div>
+      <h3 style="font-weight:400; text-transform:uppercase; letter-spacing:.12em; font-size:13px; margin:6px 0 0; color:var(--ink-soft);" data-i18n="pd_size_guide">Bảng size chuẩn</h3>
+    </div>
+    <table class="size-guide-table">
+      <thead><tr>
+        <th data-i18n="sg_col_size">Size</th>
+        <th data-i18n="sg_col_weight">Cân nặng (kg)</th>
+        <th data-i18n="sg_col_height">Chiều cao (cm)</th>
+        <th data-i18n="sg_col_bust">Ngực (cm)</th>
+        <th data-i18n="sg_col_waist">Eo (cm)</th>
+        <th data-i18n="sg_col_hip">Mông (cm)</th>
+      </tr></thead>
+      <tbody id="sizeGuideBody"></tbody>
+    </table>
+    <p style="font-size:11.5px; color:var(--ink-soft); margin-top:14px; line-height:1.6;" data-i18n="sg_note">Số đo có thể chênh lệch 2–3cm tùy thuộc vào độ co giãn của vải và form mỗi sản phẩm khác nhau.</p>
+
+    <div style="border-top:1px solid var(--line); margin-top:20px; padding-top:20px;">
+      <p style="font-size:12px; color:var(--ink-soft); margin:0 0 14px;" data-i18n="size_guide_hint">Nhập chiều cao và cân nặng của bạn để nhận gợi ý size phù hợp:</p>
+      <div class="form-2col">
+        <div class="form-row"><label data-i18n="size_guide_height">Chiều cao (cm)</label><input id="sgHeight" type="number" placeholder="160"></div>
+        <div class="form-row"><label data-i18n="size_guide_weight">Cân nặng (kg)</label><input id="sgWeight" type="number" placeholder="50"></div>
+      </div>
+      <button class="btn btn-solid btn-block" onclick="recommendSize()" data-i18n="size_guide_btn">Gợi ý size cho tôi</button>
+      <p id="sizeRecommendResult" style="text-align:center; margin-top:12px; font-weight:600;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+<div class="modal-center" id="brandStoryModal" style="width:600px;">
+  <div class="modal-pad">
+    <button class="close-x" onclick="closeAllOverlays()" style="float:right; margin:-8px -8px 0 0;">✕</button>
+    <div style="text-align:center; margin-bottom:22px;">
+      <div class="logo" style="height:26px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:26px;"></div>
+      <div class="hero-eyebrow" style="color:var(--ink-soft); margin-top:8px;" data-i18n="brand_story_eyebrow">Câu chuyện Déla</div>
+    </div>
+    <img src="images/banner-dela.jpeg" alt="Déla" style="width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; margin-bottom:22px;">
+    <div class="brand-story-body" id="brandStoryVi">
+      <p>Déla ra đời từ một câu hỏi giản đơn: điều gì làm nên vẻ đẹp thật sự bền lâu? Không phải những chi tiết cầu kỳ hay xu hướng chóng tàn, mà là sự tối giản có chủ đích — nơi từng đường cắt, từng thớ vải đều được chọn lọc để tôn lên vẻ đẹp tự nhiên của người phụ nữ hiện đại.</p>
+      <p>Chúng tôi tin rằng thời trang không cần phức tạp để trở nên đặc biệt. Mỗi thiết kế của Déla bắt đầu từ những câu hỏi rất thực tế: người mặc có thoải mái suốt cả ngày dài? Form dáng có tôn lên vóc dáng thật, không gượng ép? Chất liệu có bền theo thời gian, không chỉ đẹp trong một mùa?</p>
+      <p>Vì vậy, Déla không chạy theo số lượng bộ sưu tập, mà tập trung vào chất lượng của từng sản phẩm — từ khâu chọn vải, thiết kế rập, đến từng đường may hoàn thiện. Chúng tôi muốn mỗi chiếc đầm, mỗi set đồ khi đến tay khách hàng không chỉ là một món trang phục, mà là người bạn đồng hành tin cậy trong tủ đồ.</p>
+      <p><em>"Beauty in Simplicity"</em> không chỉ là khẩu hiệu — đó là kim chỉ nam cho mọi quyết định của chúng tôi. Cảm ơn bạn đã đồng hành cùng Déla trên hành trình tôn vinh vẻ đẹp giản đơn nhưng không hề đơn giản.</p>
+    </div>
+    <div class="brand-story-body" id="brandStoryEn" style="display:none;">
+      <p>Déla was born from a simple question: what truly makes beauty last? Not elaborate details or fleeting trends, but intentional simplicity — where every cut and every thread is chosen to enhance the natural beauty of the modern woman.</p>
+      <p>We believe fashion doesn't need to be complicated to be special. Every Déla design starts with practical questions: will the wearer feel comfortable all day long? Does the silhouette flatter real bodies, without forcing anything? Will the fabric last, not just look good for one season?</p>
+      <p>That's why Déla doesn't chase collection quantity — we focus on the quality of every single piece, from fabric selection and pattern design to every finishing stitch. We want every dress, every set that reaches our customers to be more than just an item of clothing — a trusted companion in your wardrobe.</p>
+      <p><em>"Beauty in Simplicity"</em> isn't just a tagline — it's the guiding principle behind every decision we make. Thank you for joining Déla on this journey to celebrate beauty that's simple, yet never plain.</p>
+    </div>
+    <button class="btn btn-solid btn-block" style="margin-top:10px;" onclick="closeAllOverlays(); openCollection('all');" data-i18n="hero_cta">Khám phá bộ sưu tập</button>
+  </div>
+</div>
+
+<!-- CHÍNH SÁCH BẢO MẬT — công bố việc thu thập thông tin đặt hàng (tên/SĐT/địa chỉ) và dùng
+     cookie/Meta Pixel để đo lường quảng cáo, theo yêu cầu của Meta Business Tools Terms và quy
+     định về bảo vệ thông tin cá nhân trong thương mại điện tử. -->
+<div class="modal-center" id="privacyModal" style="width:600px;">
+  <div class="modal-pad">
+    <button class="close-x" onclick="closeAllOverlays()" style="float:right; margin:-8px -8px 0 0;">✕</button>
+    <div style="text-align:center; margin-bottom:22px;">
+      <div class="logo" style="height:26px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:26px;"></div>
+      <div class="hero-eyebrow" style="color:var(--ink-soft); margin-top:8px;" data-i18n="privacy_eyebrow">Chính sách bảo mật</div>
+    </div>
+    <div class="brand-story-body" id="privacyVi">
+      <p><b>1. Thông tin chúng tôi thu thập</b><br>Khi bạn đặt hàng, Déla thu thập: họ tên, số điện thoại, địa chỉ giao hàng và ghi chú (nếu có) — chỉ nhằm mục đích xử lý và giao đúng đơn hàng của bạn.</p>
+      <p><b>2. Cookie và công cụ quảng cáo</b><br>Website sử dụng Meta Pixel (Facebook) để ghi nhận các hành động như xem sản phẩm, thêm giỏ hàng, đặt hàng — giúp đo lường hiệu quả quảng cáo và cải thiện trải nghiệm mua sắm. Bạn có thể tắt cookie/theo dõi quảng cáo trong cài đặt trình duyệt hoặc tài khoản Facebook của mình bất cứ lúc nào.</p>
+      <p><b>3. Chia sẻ thông tin</b><br>Thông tin đặt hàng chỉ được chia sẻ với đơn vị vận chuyển để giao hàng tới bạn. Déla không bán, cho thuê hay chia sẻ thông tin cá nhân của khách hàng cho bên thứ ba vì mục đích khác.</p>
+      <p><b>4. Lưu trữ và bảo mật</b><br>Thông tin đơn hàng được lưu trữ trên hệ thống có bảo mật, chỉ nhân viên phụ trách xử lý đơn hàng mới có quyền truy cập.</p>
+      <p><b>5. Quyền của bạn</b><br>Bạn có thể liên hệ Déla qua Messenger bất cứ lúc nào để yêu cầu xem, chỉnh sửa hoặc xoá thông tin cá nhân đã cung cấp.</p>
+      <p><b>6. Liên hệ</b><br>Mọi thắc mắc về chính sách bảo mật, vui lòng nhắn tin qua Fanpage/Messenger của Déla.</p>
+    </div>
+    <div class="brand-story-body" id="privacyEn" style="display:none;">
+      <p><b>1. Information we collect</b><br>When you place an order, Déla collects: full name, phone number, delivery address, and notes (if any) — solely to process and deliver your order.</p>
+      <p><b>2. Cookies and advertising tools</b><br>This website uses Meta Pixel (Facebook) to record actions such as viewing products, adding to cart, and placing orders — to measure advertising performance and improve your shopping experience. You may disable cookies/ad tracking in your browser settings or Facebook account at any time.</p>
+      <p><b>3. Sharing information</b><br>Order information is only shared with shipping partners to deliver your order. Déla does not sell, rent, or share customer personal information with third parties for other purposes.</p>
+      <p><b>4. Storage and security</b><br>Order information is stored on a secured system, accessible only to staff responsible for order processing.</p>
+      <p><b>5. Your rights</b><br>You may contact Déla via Messenger at any time to request access, correction, or deletion of your personal information.</p>
+      <p><b>6. Contact</b><br>For any questions about this privacy policy, please message us via Déla's Fanpage/Messenger.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHÍNH SÁCH VẬN CHUYỂN ============
+     Trước đây link "Chính sách giao hàng COD" ở footer là link chết (href="#" không có
+     onclick) — bấm vào không có gì xảy ra. Giờ mở đúng modal này, nội dung lấy đúng từ những
+     gì ĐÃ công bố thật ở nơi khác trên site (pd_acc_order_body, trust_2/trust_5) — không thêm
+     cam kết mới nào chưa từng nói tới. Phí vận chuyển lấy đúng CONFIG.shippingFee (đổi ở
+     js/config.js là số ở đây tự cập nhật theo, xem initShippingPolicyFee() trong home.js). -->
+<div class="modal-center" id="shippingPolicyModal" style="width:600px;">
+  <div class="modal-pad">
+    <button class="close-x" onclick="closeAllOverlays()" style="float:right; margin:-8px -8px 0 0;">✕</button>
+    <div style="text-align:center; margin-bottom:22px;">
+      <div class="logo" style="height:26px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:26px;"></div>
+      <div class="hero-eyebrow" style="color:var(--ink-soft); margin-top:8px;" data-i18n="shipping_eyebrow">Chính sách vận chuyển</div>
+    </div>
+    <div class="brand-story-body" id="shippingVi">
+      <p><b>1. Phạm vi giao hàng</b><br>Déla giao hàng COD (thu tiền hộ) trên toàn quốc.</p>
+      <p><b>2. Thời gian giao hàng</b><br>Đơn hàng được giao trong khoảng 2–5 ngày làm việc kể từ khi shop xác nhận đơn, tuỳ khu vực.</p>
+      <p><b>3. Phí vận chuyển</b><br>Đồng giá <span id="shippingFeeVi" class="mono"></span> mỗi đơn hàng, hiển thị rõ trong đơn trước khi bạn đặt hàng — không phát sinh thêm phí nào khác.</p>
+      <p><b>4. Kiểm tra hàng</b><br>Bạn được kiểm tra sản phẩm trước khi thanh toán cho nhân viên giao hàng.</p>
+      <p><b>5. Liên hệ</b><br>Nếu đơn hàng giao chậm hơn dự kiến, vui lòng nhắn Messenger/Zalo hoặc gọi hotline để được hỗ trợ kiểm tra.</p>
+    </div>
+    <div class="brand-story-body" id="shippingEn" style="display:none;">
+      <p><b>1. Delivery coverage</b><br>Déla ships Cash-on-Delivery (COD) nationwide.</p>
+      <p><b>2. Delivery time</b><br>Orders arrive within 2–5 business days from confirmation, depending on your area.</p>
+      <p><b>3. Shipping fee</b><br>A flat fee of <span id="shippingFeeEn" class="mono"></span> per order, shown clearly before you place your order — no hidden extra charges.</p>
+      <p><b>4. Inspecting your order</b><br>You may inspect the product before paying the delivery courier.</p>
+      <p><b>5. Contact</b><br>If your order is delayed beyond the estimate, please message us on Messenger/Zalo or call our hotline for assistance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHÍNH SÁCH ĐỔI TRẢ & BẢO HÀNH ============
+     Trước đây link "Miễn phí đổi size trên toàn quốc" ở footer là link chết. Nội dung lấy
+     đúng từ pd_acc_return_body (đã công bố ở accordion trang sản phẩm) — chỉ trình bày lại
+     đầy đủ, có thêm mục "trường hợp không áp dụng" là hệ quả logic trực tiếp của chính điều
+     kiện đã nêu (còn nguyên tem mác/chưa qua sử dụng), không phải điều khoản mới. -->
+<div class="modal-center" id="returnPolicyModal" style="width:600px;">
+  <div class="modal-pad">
+    <button class="close-x" onclick="closeAllOverlays()" style="float:right; margin:-8px -8px 0 0;">✕</button>
+    <div style="text-align:center; margin-bottom:22px;">
+      <div class="logo" style="height:26px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:26px;"></div>
+      <div class="hero-eyebrow" style="color:var(--ink-soft); margin-top:8px;" data-i18n="return_eyebrow">Chính sách đổi trả &amp; bảo hành</div>
+    </div>
+    <div class="brand-story-body" id="returnVi">
+      <p><b>1. Kiểm tra hàng trước khi thanh toán</b><br>Bạn được kiểm tra sản phẩm thoải mái, ưng ý mới nhận hàng và thanh toán. Nếu không ưng và từ chối nhận hàng, vui lòng thanh toán phí ship 35.000đ cho bên vận chuyển.</p>
+      <p><b>2. Số đo có thể chênh lệch</b><br>Tuỳ theo form dáng mỗi người, sản phẩm khi mặc lên có thể chênh lệch 2–3cm so với bảng size.</p>
+      <p><b>3. Đổi size miễn phí</b><br>Trong vòng 5 ngày kể từ khi nhận hàng, với điều kiện sản phẩm còn nguyên tem mác, chưa qua sử dụng.</p>
+      <p><b>4. Không nhận trả lại sản phẩm</b><br>Sau khi bạn đã nhận hàng và thanh toán tiền cho bên vận chuyển, shop không nhận trả lại sản phẩm vì bất kỳ lý do nào.</p>
+      <p><b>5. Không hỗ trợ đổi sang sản phẩm khác</b><br>Shop chỉ hỗ trợ đổi size của đúng mẫu đã đặt, không hỗ trợ đổi sang sản phẩm/mẫu khác vì số lượng mỗi mẫu có giới hạn, mong bạn thông cảm.</p>
+    </div>
+    <div class="brand-story-body" id="returnEn" style="display:none;">
+      <p><b>1. Inspect before you pay</b><br>You may inspect the product freely and only accept and pay once you're satisfied. If you're not happy with it and decline the delivery, please pay the 35,000₫ shipping fee to the courier.</p>
+      <p><b>2. Measurements may vary</b><br>Depending on individual body shape, the fit may vary by 2–3cm from the size chart.</p>
+      <p><b>3. Free size exchange</b><br>Available within 5 days of receiving your order, provided the item still has its original tags and hasn't been worn.</p>
+      <p><b>4. No returns accepted</b><br>Once you have received the order and paid the courier, we do not accept returns for any reason.</p>
+      <p><b>5. No exchange for a different product</b><br>We only support exchanging for a different size of the same item — not for a different product — as quantities of each style are limited. Thank you for understanding.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ĐIỀU KHOẢN SỬ DỤNG / ĐIỀU KIỆN GIAO DỊCH CHUNG ============
+     Site trước đây CHƯA có trang này — 1 trong các mục Bộ Công Thương hay kiểm tra khi duyệt
+     hồ sơ thông báo website TMĐT. Nội dung là điều khoản thương mại tiêu chuẩn/chung, không
+     công bố thông tin riêng nào của shop ngoài những gì đã có sẵn ở nơi khác trên site. -->
+<div class="modal-center" id="termsModal" style="width:600px;">
+  <div class="modal-pad">
+    <button class="close-x" onclick="closeAllOverlays()" style="float:right; margin:-8px -8px 0 0;">✕</button>
+    <div style="text-align:center; margin-bottom:22px;">
+      <div class="logo" style="height:26px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:26px;"></div>
+      <div class="hero-eyebrow" style="color:var(--ink-soft); margin-top:8px;" data-i18n="terms_eyebrow">Điều khoản sử dụng</div>
+    </div>
+    <div class="brand-story-body" id="termsVi">
+      <p><b>1. Phạm vi áp dụng</b><br>Điều khoản này áp dụng cho mọi giao dịch mua bán trên website delastudio.com.vn.</p>
+      <p><b>2. Thông tin sản phẩm &amp; giá</b><br>Giá niêm yết bằng VNĐ, là giá bán sản phẩm, chưa bao gồm phí vận chuyển (được hiển thị riêng trước khi đặt hàng). Déla có thể điều chỉnh giá/khuyến mãi mà không cần báo trước.</p>
+      <p><b>3. Đăng ký &amp; xác nhận đơn</b><br>Khách hàng gửi đăng ký qua nút "Đăng ký tư vấn" trên website hoặc nhắn trực tiếp qua Messenger/Zalo. Nhân viên Déla sẽ gọi điện tư vấn và xác nhận đơn; đơn hàng chỉ được giao sau khi khách hàng đồng ý qua điện thoại.</p>
+      <p><b>4. Thanh toán</b><br>Website không thu tiền trực tuyến. Khách hàng thanh toán khi nhận hàng (COD) trên toàn quốc; trường hợp cần đặt cọc phí vận chuyển, nhân viên sẽ hướng dẫn chuyển khoản khi gọi xác nhận.</p>
+      <p><b>5. Trách nhiệm của khách hàng</b><br>Cung cấp thông tin chính xác (họ tên, số điện thoại, địa chỉ) để đảm bảo đơn hàng được giao thành công.</p>
+      <p><b>6. Giải quyết tranh chấp</b><br>Mọi thắc mắc/khiếu nại vui lòng liên hệ Déla qua Messenger/Zalo/Hotline để được hỗ trợ trước. Trường hợp không thể giải quyết, hai bên thực hiện theo quy định pháp luật Việt Nam hiện hành.</p>
+      <p><b>7. Thay đổi điều khoản</b><br>Déla có thể cập nhật điều khoản này khi cần; phiên bản mới nhất luôn được đăng tại trang này.</p>
+    </div>
+    <div class="brand-story-body" id="termsEn" style="display:none;">
+      <p><b>1. Scope</b><br>These terms apply to all purchase transactions made on delastudio.com.vn.</p>
+      <p><b>2. Product information &amp; pricing</b><br>Prices are listed in VND and represent the product price only, excluding shipping fees (shown separately before checkout). Déla may adjust prices/promotions without prior notice.</p>
+      <p><b>3. Requests &amp; order confirmation</b><br>Send a request via the "Request a consultation" button on the website or message us directly on Messenger/Zalo. A Déla staff member will call to advise and confirm the order; nothing ships until you agree by phone.</p>
+      <p><b>4. Payment</b><br>No online payment is taken on this website. You pay on delivery (COD) nationwide; if a shipping deposit is required, our staff will explain how to transfer it when they call to confirm.</p>
+      <p><b>5. Customer responsibility</b><br>Provide accurate information (name, phone number, address) to ensure successful delivery.</p>
+      <p><b>6. Dispute resolution</b><br>For any questions or complaints, please contact Déla via Messenger/Zalo/Hotline first for support. If unresolved, both parties shall proceed in accordance with applicable Vietnamese law.</p>
+      <p><b>7. Changes to these terms</b><br>Déla may update these terms as needed; the latest version is always posted on this page.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUY TRÌNH ĐẶT HÀNG ============
+     Link "Quy trình đặt hàng" ở footer trước đây là link chết. Mô tả đúng quy trình thật của
+     shop: khách gửi đăng ký -> nhân viên gọi tư vấn & chốt đơn -> giao COD. -->
+<div class="modal-center" id="orderGuideModal" style="width:600px;">
+  <div class="modal-pad">
+    <button class="close-x" onclick="closeAllOverlays()" style="float:right; margin:-8px -8px 0 0;">✕</button>
+    <div style="text-align:center; margin-bottom:22px;">
+      <div class="logo" style="height:26px;"><img class="logo-img" src="images/logo-dela.png" alt="Déla" style="height:26px;"></div>
+      <div class="hero-eyebrow" style="color:var(--ink-soft); margin-top:8px;" data-i18n="footer_link_order_guide">Quy trình đăng ký & nhận hàng</div>
+    </div>
+    <div class="brand-story-body" id="orderGuideVi">
+      <p><b>Bước 1 — Chọn sản phẩm</b><br>Chọn mẫu, màu và size bạn thích (có thể xem Bảng size hoặc nhập chiều cao/cân nặng để được gợi ý).</p>
+      <p><b>Bước 2 — Gửi đăng ký</b><br>Bấm "Đăng ký tư vấn", để lại họ tên, số điện thoại và địa chỉ nhận hàng. Website không thu tiền trực tuyến.</p>
+      <p><b>Bước 3 — Nhân viên gọi tư vấn &amp; chốt đơn</b><br>Nhân viên Déla gọi lại trong giờ làm việc để tư vấn size, xác nhận mẫu, phí vận chuyển và tổng tiền. Đơn chỉ được giao sau khi bạn đồng ý qua điện thoại.</p>
+      <p><b>Bước 4 — Nhận hàng &amp; thanh toán</b><br>Hàng được giao COD toàn quốc trong 2–5 ngày làm việc. Bạn được kiểm tra sản phẩm trước khi thanh toán cho nhân viên giao hàng.</p>
+      <p>Bạn cũng có thể đặt trực tiếp qua Messenger/Zalo hoặc hotline — quy trình xác nhận tương tự.</p>
+    </div>
+    <div class="brand-story-body" id="orderGuideEn" style="display:none;">
+      <p><b>Step 1 — Choose your item</b><br>Pick the style, colour and size you like (see the size chart or enter your height/weight for a suggestion).</p>
+      <p><b>Step 2 — Send a request</b><br>Tap "Request a consultation" and leave your name, phone number and delivery address. No online payment is taken on this website.</p>
+      <p><b>Step 3 — We call to advise &amp; confirm</b><br>A Déla staff member calls you during working hours to advise on size and confirm the item, shipping fee and total. Nothing ships until you agree by phone.</p>
+      <p><b>Step 4 — Delivery &amp; payment</b><br>Orders are delivered COD nationwide within 2–5 business days. You may inspect the item before paying the courier.</p>
+      <p>You can also order directly via Messenger/Zalo or our hotline — the confirmation process is the same.</p>
+    </div>
+  </div>
+</div>
+<!-- QUICK VIEW MODAL -->
+<div class="modal-center" id="quickViewModal" style="width:680px;">
+  <div class="modal-pad" id="quickViewBody" style="display:grid; grid-template-columns:1fr 1fr; gap:26px;"></div>
+</div>
+
+<!-- ORDER FORM MODAL -->
+<div class="modal-center" id="orderFormModal">
+  <div class="modal-pad" id="orderFormBody"></div>
+</div>
+
+<!-- LIGHTBOX ẢNH KHÁCH HÀNG TRONG ĐÁNH GIÁ — xem phóng to, lướt qua các ảnh khác cùng đánh
+     giá đó nếu có nhiều ảnh. Độc lập với overlay-bg chung (z-index cao hơn mọi modal khác). -->
+<div class="review-lightbox" id="reviewLightbox">
+  <button class="review-lightbox-close" onclick="closeReviewLightbox()">✕</button>
+  <button class="review-lightbox-arrow review-lightbox-prev" id="reviewLightboxPrevBtn" onclick="reviewLightboxNav(-1)">‹</button>
+  <img class="review-lightbox-img" id="reviewLightboxImg" src="" alt="">
+  <button class="review-lightbox-arrow review-lightbox-next" id="reviewLightboxNextBtn" onclick="reviewLightboxNav(1)">›</button>
+  <div class="review-lightbox-counter" id="reviewLightboxCounter"></div>
+</div>
+
+<div class="overlay-bg" id="overlayBg" onclick="closeAllOverlays()"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<button class="fab-top" id="fabTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="fab-chat">
+  <a class="zalo" href="https://zalo.me/0981410897" target="_blank" rel="noopener" title="Chat Zalo">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="50" fill="#0068FF"/>
+      <path d="M50 21c-17.7 0-32 11.9-32 26.6 0 8.2 4.5 15.6 11.6 20.5-.5 3.6-2.2 7.2-5 10.1-.6.6-.1 1.6.7 1.5 5.7-.6 10.6-2.6 14.1-5.2 3.4.9 7 1.4 10.6 1.4 17.7 0 32-11.9 32-26.6S67.7 21 50 21z" fill="#fff"/>
+      <text x="50" y="54.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#0068FF" letter-spacing="-.3">Zalo</text>
+    </svg>
+  </a>
+</div>
+
+<script src="js/config.js?v=202611280121"></script>
+<script src="js/utm.js?v=202611280121"></script>
+<script src="js/ga4.js?v=202611280121"></script>
+<script src="js/data.js?v=202611280121"></script>
+<script src="js/state.js?v=202611280121"></script>
+<script src="js/i18n.js?v=202611280121"></script>
+<script src="js/home.js?v=202611280121"></script>
+<script src="js/hero-film.js?v=202611280121"></script>
+<script src="js/snow.js?v=202611280121"></script>
+<script src="js/strips.js?v=202611280121"></script>
+<script src="js/product-card.js?v=202611280121"></script>
+<script src="js/wishlist.js?v=202611280121"></script>
+<script src="js/collection.js?v=202611280121"></script>
+<script src="js/product-detail.js?v=202611280121"></script>
+<script src="js/pd-lux.js?v=202611280121"></script>
+<script src="js/cart.js?v=202611280121"></script>
+<script src="js/order.js?v=202611280121"></script>
+<script src="js/quickbuy.js?v=202611280121"></script>
+<script src="js/excel-export.js?v=202611280121"></script>
+<script src="js/search.js?v=202611280121"></script>
+<script src="js/ui-overlays.js?v=202611280121"></script>
+<script src="js/toast.js?v=202611280121"></script>
+<script src="js/toast-theme.js?v=202611280121"></script>
+<script src="js/effects.js?v=202611280121"></script>
+<script src="js/home-fx.js?v=202611280121"></script>
+<script src="js/pd-fx.js?v=202611280121"></script>
+<script src="js/main.js?v=202611280121"></script>
+</body>
+</html>

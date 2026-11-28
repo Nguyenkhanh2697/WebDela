@@ -1,0 +1,75 @@
+/* ============ THÔNG BÁO NHỎ (TOAST) — xem js/toast.js ============
+   .dt-shop : trang bán hàng — thẻ trắng tối giản đen trắng, nằm giữa phía dưới (không đè nút Messenger/Zalo)
+   .dt-admin: trang quản trị — thẻ trắng có tiêu đề, icon gradient theo tông tím, góc trên bên phải
+   Thu gọn khi tắt bằng grid-template-rows 1fr → 0fr để các thông báo khác trượt lên mượt. */
+.dt-wrap{position:fixed; z-index:100001; display:flex; flex-direction:column; pointer-events:none; width:min(380px, calc(100vw - 24px));}
+.dt-shop{left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); flex-direction:column-reverse;}
+.dt-admin{top:20px; right:20px;}
+
+.dt{display:grid; grid-template-rows:0fr; opacity:0; transform:translateY(14px) scale(.96); pointer-events:auto;
+  transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1), opacity .3s ease, transform .5s cubic-bezier(.21,1.25,.4,1), margin .4s ease;}
+.dt-admin .dt{transform:translateX(26px) scale(.96);}
+.dt.dt-show{grid-template-rows:1fr; opacity:1; transform:none; margin:5px 0;}
+.dt.dt-out{grid-template-rows:0fr; opacity:0; margin:0; transform:scale(.94); transition-duration:.38s, .25s, .3s, .38s;}
+.dt-admin .dt.dt-out{transform:translateX(30px) scale(.96);}
+
+.dt-in{position:relative; overflow:hidden; min-height:0; display:flex; align-items:flex-start; gap:12px; padding:13px 12px 14px 14px;
+  background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-radius:14px; font-family:'Inter',system-ui,sans-serif;}
+.dt-ic{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:#fff;}
+.dt-ic svg{width:16px; height:16px;}
+.dt.dt-show .dt-ic{animation:dt-pop .5s cubic-bezier(.21,1.4,.4,1) .08s both;}
+.dt-body{flex:1; min-width:0; padding-top:1px;}
+.dt-title{display:block; font-size:13.5px; font-weight:600; line-height:1.35; margin-bottom:1px;}
+.dt-msg{margin:0; font-size:13px; line-height:1.45; word-wrap:break-word;}
+.dt-x{flex:none; width:26px; height:26px; margin:-2px -2px 0 0; border:0; border-radius:8px; background:transparent; display:grid; place-items:center; cursor:pointer; opacity:.45; transition:opacity .15s, background .15s;}
+.dt-x svg{width:14px; height:14px;}
+.dt-x:hover{opacity:1;}
+.dt-bar{position:absolute; left:0; right:0; bottom:0; height:2.5px; transform-origin:left; animation:dt-count var(--dt-dur,3600ms) linear forwards;}
+.dt-paused .dt-bar{animation-play-state:paused;}
+@keyframes dt-count{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes dt-pop{from{transform:scale(.3) rotate(-20deg); opacity:0}}
+
+/* ---- Trang bán hàng: đen trắng sang trọng ---- */
+.dt-shop .dt-in{border:1px solid #E7E7E3; box-shadow:0 14px 40px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.05); align-items:center; padding:12px 12px 13px 13px;}
+.dt-shop .dt-ic{background:#111;}
+.dt-shop .dt-error .dt-ic, .dt-shop .dt-heart .dt-ic{background:#B0272A;}
+.dt-shop .dt-warn .dt-ic{background:#fff; color:#111; box-shadow:inset 0 0 0 1.5px #111;}
+.dt-shop .dt-msg{color:#111; font-size:13.5px; letter-spacing:.01em;}
+.dt-shop .dt-title{color:#111;}
+.dt-shop .dt-x{color:#111;}
+.dt-shop .dt-x:hover{background:#F2F2EF;}
+.dt-shop .dt-bar{background:#111; opacity:.85;}
+.dt-shop .dt-error .dt-bar, .dt-shop .dt-heart .dt-bar{background:#B0272A;}
+html.dark .dt-shop .dt-in{background:rgba(28,28,28,.96); border-color:#333331;}
+html.dark .dt-shop .dt-msg, html.dark .dt-shop .dt-x{color:#F2F2F0;}
+html.dark .dt-shop .dt-ic{background:#F2F2F0; color:#111;}
+html.dark .dt-shop .dt-bar{background:#F2F2F0;}
+
+/* ---- Trang quản trị: tông tím ---- */
+.dt-admin .dt-in{border:1px solid #EFE8F7; box-shadow:0 18px 44px rgba(76,40,130,.16), 0 3px 8px rgba(76,40,130,.06);}
+.dt-admin .dt-title{color:#2B2440;}
+.dt-admin .dt-msg{color:#6E6880;}
+.dt-admin .dt-x{color:#2B2440;}
+.dt-admin .dt-x:hover{background:#F5F0FB;}
+.dt-admin .dt-success .dt-ic{background:linear-gradient(135deg,#84D9D2,#07CDAE); box-shadow:0 6px 14px rgba(7,205,174,.3);}
+.dt-admin .dt-success .dt-bar{background:linear-gradient(to right,#84D9D2,#07CDAE);}
+.dt-admin .dt-error .dt-ic{background:linear-gradient(135deg,#FFBF96,#FE7096); box-shadow:0 6px 14px rgba(254,112,150,.32);}
+.dt-admin .dt-error .dt-bar{background:linear-gradient(to right,#FFBF96,#FE7096);}
+.dt-admin .dt-error .dt-in{border-color:#FFE0E9;}
+.dt-admin .dt-warn .dt-ic{background:linear-gradient(135deg,#FFD580,#FFA94D); box-shadow:0 6px 14px rgba(255,169,77,.3);}
+.dt-admin .dt-warn .dt-bar{background:linear-gradient(to right,#FFD580,#FFA94D);}
+.dt-admin .dt-info .dt-ic{background:linear-gradient(135deg,#90CAF9,#047EDF); box-shadow:0 6px 14px rgba(4,126,223,.25);}
+.dt-admin .dt-info .dt-bar{background:linear-gradient(to right,#90CAF9,#047EDF);}
+.dt-admin .dt-order .dt-ic, .dt-admin .dt-heart .dt-ic{background:linear-gradient(135deg,#DA8CFF,#9A55FF); box-shadow:0 6px 14px rgba(154,85,255,.35);}
+.dt-admin .dt-order .dt-bar, .dt-admin .dt-heart .dt-bar{background:linear-gradient(to right,#DA8CFF,#9A55FF);}
+.dt-admin .dt-order .dt-in{background:linear-gradient(135deg,#FFFFFF 60%,#F8F1FF);}
+
+@media (max-width:640px){
+  .dt-admin{top:auto; right:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(50%); flex-direction:column-reverse;}
+  .dt-admin .dt{transform:translateY(14px) scale(.96);}
+  .dt-admin .dt.dt-out{transform:scale(.94);}
+}
+@media (prefers-reduced-motion: reduce){
+  .dt, .dt.dt-show, .dt.dt-out{transition:opacity .2s ease; transform:none;}
+  .dt.dt-show .dt-ic{animation:none;}
+}

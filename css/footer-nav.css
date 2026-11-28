@@ -1,0 +1,39 @@
+/* ============ FOOTER, BOTTOM NAV MOBILE ============ */
+  /* ============ FOOTER — nền TRẮNG (đúng theo bản desktop thật của Versace, không phải xám
+     như phiên bản trước đoán nhầm từ video mobile), chữ đen, dạng accordion (+/−) trên mobile. ============ */
+  footer{background:var(--card); color:var(--ink); padding:64px 0 24px; margin-top:60px; border-top:1px solid var(--line);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:44px; border-bottom:1px solid var(--line);}
+  .footer-grid > div{min-width:0;} /* khắc phục lỗi CSS Grid: cột chứa nút/link dài không co lại được sẽ đẩy cả footer tràn ngang ở màn hình hẹp (dưới 375px) nếu thiếu dòng này */
+  @media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.footer-grid{grid-template-columns:1fr; gap:0;}}
+  footer h4{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:500; margin-bottom:18px; color:var(--ink-soft);}
+  footer a, footer li{display:block; font-size:13px; letter-spacing:.01em; color:var(--ink); opacity:.75; margin-bottom:11px;}
+  @media(hover:hover){ footer a:hover{opacity:1; text-decoration:underline;} }
+  .contact-row{display:flex; gap:10px; margin-top:16px;}
+  .contact-row a{display:flex; align-items:center; gap:8px; border:1px solid var(--ink); padding:10px 16px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); opacity:1; margin-bottom:0;}
+  .footer-bottom{padding-top:22px; font-size:11px; letter-spacing:.02em; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  /* Dòng thông tin đăng ký hộ kinh doanh — tăng uy tín. KHÔNG hiện địa chỉ/SĐT (chỉ hiện
+     hotline) theo yêu cầu. Không dùng nền/tiêu đề riêng — chỉ 1 dòng chữ mảnh, cùng tông với
+     dòng bản quyền bên dưới, không tách thành khối card gây rối mắt/tốn chỗ. */
+  .footer-legal-box{padding-top:22px; font-size:11px; letter-spacing:.02em; color:var(--ink-soft); text-align:center;}
+  .footer-legal-box a{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px;}
+  .footer-legal-chunk{white-space:nowrap; display:inline-block;}
+  .footer-legal-sep{margin:0 6px; opacity:.5;}
+  .footer-legal-status{display:inline-flex; align-items:center; gap:4px; color:#16A34A; font-weight:500;}
+  .footer-legal-status svg{width:12px; height:12px; flex-shrink:0;}
+
+  /* Accordion (+/−) — chỉ hoạt động dạng xổ trên mobile hẹp; desktop/tablet hiện tĩnh đầy đủ */
+  .footer-accordion summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;}
+  .footer-accordion summary::-webkit-details-marker{display:none;}
+  .footer-accordion summary::after{content:'+'; font-size:16px; font-weight:400; color:var(--ink-soft); flex-shrink:0;}
+  .footer-accordion[open] summary::after{content:'−';}
+  @media(min-width:481px){
+    .footer-accordion summary{cursor:default; pointer-events:none;}
+    .footer-accordion summary::after{display:none;}
+  }
+  @media(max-width:480px){
+    .footer-accordion{border-bottom:1px solid var(--line); padding:16px 0;}
+    .footer-accordion summary h4{margin-bottom:0;}
+    .footer-accordion .footer-accordion-body{margin-top:14px;}
+  }
+

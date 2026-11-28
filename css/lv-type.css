@@ -1,0 +1,72 @@
+/* ============ PHONG CÁCH NHÀ MỐT CHO THẺ SẢN PHẨM + TIÊU ĐỀ (toàn web) ============
+   Phông League Spartan (miễn phí, dáng hình học kiểu Futura, có đủ dấu tiếng Việt) — gần nhất với
+   phông độc quyền của Louis Vuitton. Thẻ sản phẩm: nền xám studio, điện thoại tràn sát mép không khe,
+   nhãn "Mới / Pre-order / -20%" là chữ xám nhỏ (bỏ khung đen đè lên ảnh), tên nét mảnh, giá xám,
+   chấm màu nằm bên phải dòng giá. Nạp SAU cùng để ghi đè products.css / lv-edit.css. */
+:root{--lv-font:'League Spartan','Inter',system-ui,sans-serif; --lv-ink:#19110B; --lv-grey:#757575;}
+
+/* ---- Tiêu đề các mục ---- */
+.lv-eyebrow{font-family:var(--lv-font); font-weight:400; font-size:12px; letter-spacing:.16em; padding-left:.16em; color:var(--lv-ink);}
+.lv-title{font-family:var(--lv-font); font-weight:300; font-size:clamp(24px, 2vw, 30px); letter-spacing:.005em; color:var(--lv-ink); margin-bottom:28px;}
+.lv-pill{font-family:var(--lv-font); font-weight:400; font-size:14px; letter-spacing:.01em; height:46px; padding:0 26px;}
+.fest-eyebrow{font-family:var(--lv-font); font-weight:400; font-size:12px; letter-spacing:.2em; padding-left:.2em;}
+.fest-title{font-family:var(--lv-font); font-style:normal; font-weight:300; font-size:clamp(24px, 2.2vw, 32px); line-height:1.3; letter-spacing:.005em; color:var(--lv-ink);}
+.fest-split .split-banner-text h2{font-family:var(--lv-font); font-style:normal; font-weight:300; font-size:clamp(22px, 2vw, 30px); letter-spacing:.01em;}
+.fest-split .split-banner-text a{font-family:var(--lv-font); font-weight:400; font-size:13px; letter-spacing:.06em; text-transform:none;}
+.section-head h2{font-family:var(--lv-font); font-weight:300; letter-spacing:.005em;}
+
+/* ---- Thẻ sản phẩm ---- */
+.card{background:transparent;}
+.card .card-img{background:linear-gradient(180deg,#EBEBEA 0%,#F6F6F5 100%);}
+.card .card-badges{display:none;}
+.card .card-info{position:relative; padding:14px 16px 24px 16px; font-family:var(--lv-font);}
+.card .card-info .cat{display:none;}
+.card .card-tag{min-height:18px; margin:0 0 4px; font:300 14px/1.3 var(--lv-font); color:var(--lv-grey); letter-spacing:.01em;}
+.card .card-tag:empty{min-height:0; margin:0;}
+.card .card-info h3{margin:0 0 6px; font:400 15px/1.35 var(--lv-font); letter-spacing:.01em; color:var(--lv-ink); text-transform:none;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.card .price-row{font:300 14.5px/1.3 var(--lv-font); color:var(--lv-grey); letter-spacing:.01em; padding-right:70px;}
+.card .price-row .price-new{color:var(--lv-ink);}
+.card .price-row .price-old{color:#a3a3a3; font-size:13px;}
+.card .price-preorder-tag{display:none;}
+.card .swatches{display:flex; position:absolute; right:16px; bottom:24px; gap:7px;}
+.card .swatch{width:13px; height:13px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);}
+.card .swatch:nth-child(n+4){display:none;}
+.card .card-wish{background:transparent !important; box-shadow:none !important; top:14px; right:14px;}
+.card .card-wish svg{width:20px; height:20px; stroke-width:1.3;}
+.lv-edit .card-info .swatches{display:flex;}
+
+/* Điện thoại: lưới 2 cột tràn sát mép, không khe (như ứng dụng Louis Vuitton) */
+@media (max-width:720px){
+  .grid, .lv-edit .lv-grid{gap:0 !important; margin-left:-16px; margin-right:-16px; padding:0 !important;}
+  .lv-edit .lv-grid{margin:0;}
+  .card .card-info{padding:12px 12px 22px;}
+  .card .card-info h3{font-size:14px;}
+  .card .price-row{font-size:13.5px; padding-right:52px;}
+  .card .swatches{right:12px; bottom:22px; gap:5px;}
+  .card .swatch{width:11px; height:11px;}
+}
+/* Máy tính: khe mảnh giữa các ảnh */
+@media (min-width:721px){
+  .grid{gap:10px 10px;}
+  .lv-edit .lv-grid{gap:10px;}
+}
+html.dark .card .card-img{background:linear-gradient(180deg,#232220,#1a1918);}
+html.dark .card .card-info h3, html.dark .card .price-row .price-new, html.dark .lv-title, html.dark .fest-title{color:var(--ink);}
+
+/* Nút tim yêu thích: vùng bấm 44px (dễ bấm trúng trên điện thoại), icon 20px cân góc trên phải */
+.card .card-wish, .lv-edit .card-wish{position:absolute; z-index:4; top:6px !important; right:6px !important; width:44px !important; height:44px !important;
+  display:grid !important; place-items:center; padding:0; border:0; border-radius:50%; cursor:pointer;
+  background:rgba(255,255,255,.72) !important; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); box-shadow:0 1px 4px rgba(0,0,0,.06) !important;
+  opacity:1 !important; transform:none !important; transition:background .2s, transform .2s;}
+.card .card-wish svg, .lv-edit .card-wish svg{width:20px !important; height:20px !important; stroke-width:1.5; color:#19110B;}
+.card .card-wish.active svg{fill:#19110B;}
+@media(hover:hover){ .card .card-wish:hover{background:#fff !important; transform:scale(1.06) !important;} }
+.card .card-wish:active{transform:scale(.94) !important;}
+@media (max-width:720px){ .card .card-wish, .lv-edit .card-wish{top:4px !important; right:4px !important; width:40px !important; height:40px !important;} .card .card-wish svg{width:19px !important; height:19px !important;} }
+
+/* Không phóng to ảnh khi rê chuột (theo yêu cầu) — áp dụng mọi nơi */
+.card:hover .card-img img, .card-img:hover img, .card .card-img img,
+.split-banner-tile:hover img, .split-banner-tile img,
+.fest-tile:hover .fest-img img, .pd-cell:hover img{transform:none !important;}
+@media(hover:hover){ .card .card-wish:hover{transform:none !important;} }

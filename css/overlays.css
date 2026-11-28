@@ -1,0 +1,129 @@
+/* ============ OVERLAY: DRAWER GIỎ HÀNG, SEARCH, MODAL, FORM, TOAST ============ */
+  .overlay-bg{position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:90; opacity:0; pointer-events:none; transition:opacity .3s;}
+  .overlay-bg.show{opacity:1; pointer-events:auto;}
+  .drawer{position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; background:var(--card); z-index:95; transform:translateX(100%); transition:transform .35s ease; display:flex; flex-direction:column; box-shadow:-10px 0 30px rgba(0,0,0,.15);}
+  .drawer.show{transform:translateX(0);}
+  .drawer-head{display:flex; justify-content:space-between; align-items:center; padding:22px 24px; border-bottom:1px solid var(--line);}
+  .drawer-head h3{margin:0; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:.1em;}
+  .drawer-body{flex:1; overflow-y:auto; padding:18px 24px;}
+  .close-x{background:none; border:none; font-size:20px; color:var(--ink); line-height:1;}
+
+  .search-panel{position:fixed; top:0; left:0; width:100%; max-height:100vh; max-height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--bg); z-index:95; transform:translateY(-100%); transition:transform .3s ease; border-bottom:1px solid var(--line);}
+  .search-panel.show{transform:translateY(0);}
+  .search-inner{max-width:800px; margin:0 auto; padding:24px 24px calc(50px + env(safe-area-inset-bottom));}
+  /* ============ Ô TÌM KIẾM: icon + input + nút đóng rõ ràng trên cùng 1 hàng ============ */
+  .search-input-row{display:flex; align-items:center; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:10px;}
+  .search-input-row svg{width:22px; height:22px; flex-shrink:0; color:var(--ink-soft);}
+  .search-inner input{flex:1; min-width:0; width:auto; border:none; background:transparent; font-family:'Inter',sans-serif; font-weight:300; font-size:22px; padding:6px 0; color:var(--ink);}
+  .search-inner input:focus{outline:none;}
+  .search-close-btn{
+    flex-shrink:0; width:38px; height:38px; border-radius:50%; border:none; background:var(--bg-alt);
+    color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer;
+  }
+  .search-sugg{margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;}
+  .search-results-label{margin-top:28px; margin-bottom:14px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);}
+  .search-results{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  @media(max-width:720px){
+    .search-results{grid-template-columns:repeat(2,1fr);}
+    .search-inner{padding:18px 18px calc(40px + env(safe-area-inset-bottom));}
+    .search-inner input{font-size:18px;}
+  }
+  .chip{border:1px solid var(--line); padding:8px 16px; font-size:11px; letter-spacing:.06em; text-transform:uppercase;}
+
+  .cart-line{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .cart-line img{width:76px; height:96px; object-fit:cover; background:var(--bg-alt);}
+  .cart-line-info{flex:1;}
+  .cart-line-info h4{margin:0 0 6px; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.03em;}
+  .cart-line-info .meta{font-size:11.5px; letter-spacing:.03em; color:var(--ink-soft); margin-bottom:8px;}
+  .qty-stepper{display:flex; align-items:center; border:1px solid var(--line); width:fit-content;}
+  .qty-stepper button{background:none; border:none; width:26px; height:26px;}
+  .qty-stepper span{width:28px; text-align:center; font-family:'Inter',sans-serif; font-size:12.5px;}
+  .remove-link{font-size:11.5px; color:var(--ink-soft); text-decoration:underline; margin-top:8px; background:none; border:none; padding:0;}
+  .drawer-foot{border-top:1px solid var(--line); padding:20px 24px;}
+  .subtotal-row{display:flex; justify-content:space-between; font-size:14px; margin-bottom:14px;}
+
+  .modal-center{position:fixed; top:50%; left:50%; transform:translate(-50%,-46%); background:var(--card); z-index:99; width:460px; max-width:92vw; max-height:88vh; overflow-y:auto; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:all .3s;}
+  .modal-center.show{opacity:1; pointer-events:auto; transform:translate(-50%,-50%);}
+  .modal-pad{padding:32px;}
+  @media(max-width:720px){
+    .modal-pad{padding:22px 18px;}
+    .size-guide-table{font-size:11.5px;}
+    .size-guide-table th{font-size:9px; padding:7px 2px;}
+    .size-guide-table td{padding:8px 2px;}
+    .brand-story-body p{font-size:13px; line-height:1.75;}
+    .promo-popup{padding:32px 22px 26px;}
+    .promo-popup-pct{font-size:30px;}
+    .promo-popup-logo{font-size:20px;}
+  }
+  .form-row{margin-bottom:16px;}
+  .form-row label{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:500; color:var(--ink-soft); margin-bottom:8px;}
+  .form-row input, .form-row select, .form-row textarea{width:100%; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:12px; font-size:14px; font-family:inherit; transition:border-color .15s;}
+  .form-row.has-error input, .form-row.has-error textarea{border-color:#B23A3A;}
+  .field-error{color:#B23A3A; font-size:11.5px; margin-top:6px; display:none;}
+  .form-row.has-error .field-error{display:block;}
+  .form-2col{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+
+  /* ============ BẢNG SIZE CHUẨN (kiểu Zara) ============ */
+  .size-guide-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .size-guide-table th{text-align:center; padding:9px 4px; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:600; border-bottom:1.5px solid var(--ink);}
+  .size-guide-table th:first-child{text-align:left;}
+  .size-guide-table td{text-align:center; padding:10px 4px; border-bottom:1px solid var(--line); font-family:'Inter',sans-serif;}
+  .size-guide-table td:first-child{text-align:left; font-weight:700;}
+  /* Bảng size RÚT GỌN hiện ngay trong mô tả sản phẩm (kiểu Shopee — khách thấy được khi cuộn
+     đọc mô tả, không cần bấm mở popup mới thấy) — cỡ chữ/khoảng cách nhỏ gọn hơn bảng đầy đủ
+     trong popup, vì nằm lồng trong accordion, không cần chiếm nhiều chỗ. */
+  .size-guide-table-mini{font-size:12.5px; margin-bottom:10px;}
+  .size-guide-table-mini th, .size-guide-table-mini td{padding:7px 4px;}
+  .size-chart-full-link{display:inline-block; font-size:12.5px; color:var(--ink); text-decoration:underline; text-underline-offset:3px; font-weight:600;}
+  @media(hover:hover){ .size-chart-full-link:hover{color:var(--ink-soft);} }
+
+  /* ============ CÂU CHUYỆN THƯƠNG HIỆU ============ */
+  .brand-story-body p{font-size:13.5px; line-height:1.85; color:var(--ink-soft); margin:0 0 16px;}
+  .brand-story-body em{color:var(--ink); font-style:italic; font-family:'Playfair Display',serif;}
+
+  .order-review{background:var(--bg-alt); padding:14px; border-radius:8px; font-size:13px; margin-bottom:18px;}
+  .order-review .ln{display:flex; justify-content:space-between; padding:5px 0;}
+  /* ============ THẺ SẢN PHẨM TRONG ĐƠN — kiểu Shopee, hiện ảnh thật + tên + phân loại =====
+     khách thấy rõ MÌNH ĐANG MUA ĐÚNG GÌ ngay lúc điền form, tăng độ tin cậy/rõ ràng, giảm bỏ
+     dở giữa chừng do phân vân "không chắc mình chọn đúng sản phẩm/màu/size chưa". */
+  .order-review-items{margin-bottom:10px;}
+  .order-line-item{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line);}
+  .order-line-item:last-child{border-bottom:1px solid var(--line); margin-bottom:2px;}
+  .order-line-img{width:56px; height:56px; border-radius:6px; object-fit:cover; flex:none; background:var(--card);}
+  .order-line-info{flex:1; min-width:0;}
+  .order-line-name{font-size:13.5px; font-weight:600; line-height:1.3; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical;}
+  .order-line-variant{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .order-line-price{flex:none; font-size:13px; font-weight:600;}
+  /* Nút xác nhận hiện SẴN tổng tiền ngay trên nút — khách thấy rõ số tiền chính xác sẽ trả
+     ngay lúc bấm, tránh cảm giác "bất ngờ"/nghi ngại ẩn phí, đúng thói quen quen thuộc từ các
+     sàn TMĐT lớn (Shopee/Lazada đều hiện giá ngay trên nút "Đặt hàng"). */
+  /* Dính cố định ở đáy (modal hoặc trang) khi cuộn — khách luôn thấy được nút đặt hàng, không
+     cần cuộn xuống tận cùng mới tìm ra. */
+  .order-submit-btn{display:flex; align-items:center; justify-content:space-between; padding:16px 20px; position:sticky; bottom:0; z-index:5;}
+  .order-submit-price{font-size:15px; font-weight:700;}
+
+  .toast-wrap{position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); right:24px; z-index:250; display:flex; flex-direction:column; gap:10px;}
+  .toast{background:var(--ink); color:var(--bg); padding:14px 20px; font-size:13px; box-shadow:var(--shadow); display:flex; gap:10px; align-items:center; animation:slidein .3s ease; max-width:320px;}
+  @keyframes slidein{from{opacity:0; transform:translateX(30px);} to{opacity:1; transform:translateX(0);}}
+
+  .fab-top{position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); left:24px; background:var(--ink); color:var(--bg); width:42px; height:42px; border-radius:50%; border:none; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s, bottom .3s ease; z-index:50;}
+  .fab-top.show{opacity:1; pointer-events:auto;}
+
+  .fab-chat{position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); right:24px; z-index:56; display:flex; flex-direction:column; gap:12px; align-items:flex-end; transition:bottom .3s ease;}
+  /* Nền nút đổi sang TRẮNG (thay vì đen như trước) — để lộ đúng màu thương hiệu thật của từng
+     icon (Zalo xanh dương, Messenger gradient xanh-tím) thay vì phải tô lại 1 màu trắng/đen
+     đơn sắc lên icon, giúp khách nhận ra ngay đây là app nào — quen mắt hơn hẳn 3 nút đen
+     giống hệt nhau chỉ khác icon nhỏ bên trong. */
+  .fab-chat a{width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); animation:bob 2.6s ease-in-out infinite; background:var(--card); border:1px solid var(--line);}
+  .fab-chat a.messenger svg{width:34px; height:34px;}
+  .fab-chat a.zalo svg{width:34px; height:34px;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+  /* Khi thanh mua hàng cố định (sticky "MUA NGAY") đang hiện ở trang sản phẩm, đẩy nút chat/email
+     nổi lên cao hơn hẳn để không che mất chữ trên thanh mua hàng — xem toggle class ở product-detail.js */
+  /* Trước đây tính 148px (giả định có thêm 1 thanh điều hướng dưới cùng ~56px không hề tồn
+     tại trong code) — giờ đo lại đúng chiều cao thật của thanh dính (~64px) + khoảng cách an
+     toàn, để nút chat/lên đầu trang không bị đẩy lên quá cao, lơ lửng vô lý phía trên. */
+  body.has-sticky-buybar .fab-chat, body.has-sticky-buybar .fab-top{ bottom:calc(88px + env(safe-area-inset-bottom)); }
+  @media(min-width:721px){ body.has-sticky-buybar .fab-chat, body.has-sticky-buybar .fab-top{ bottom:calc(24px + env(safe-area-inset-bottom)); } }
+

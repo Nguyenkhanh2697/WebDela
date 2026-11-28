@@ -1,0 +1,18 @@
+# ============================================================
+# Sửa lỗi "deploy bản mới rồi mà web vẫn hiện bản cũ" — do trình duyệt (và Cloudflare) tự
+# lưu cache các file .html/.js/.css khá lâu vì tên file không đổi giữa các lần deploy.
+#
+# File này báo cho Cloudflare Pages: mọi trang/file code (HTML, JS, CSS) đều phải để trình
+# duyệt LUÔN HỎI LẠI SERVER xem có bản mới không mỗi lần tải trang ("no-cache" — không phải
+# "không được cache" mà là "cache thì cache, nhưng phải xác nhận lại với server trước khi
+# dùng"). Nếu chưa đổi gì, server trả lời rất nhanh "vẫn vậy, dùng bản cũ đi" (không tải lại
+# từ đầu, không chậm) — nếu ĐÃ đổi (vừa deploy xong), trình duyệt lấy ngay bản mới.
+#
+# Riêng ảnh sản phẩm (/images/*) vẫn cho cache dài hạn bình thường (1 năm) vì ảnh sản phẩm
+# hiếm khi đổi và khá nặng, cache lâu giúp trang tải nhanh hơn cho khách.
+# ============================================================
+/*
+  Cache-Control: no-cache
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable

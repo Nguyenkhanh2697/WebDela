@@ -1,0 +1,64 @@
+/* ============================================================
+   HIỆU ỨNG TRANG CHỦ — PHONG CÁCH TIẾT CHẾ KIỂU NHÀ MỐT LỚN
+   Nguyên tắc (tham khảo cách Chanel, Dior, Celine, The Row, Jacquemus làm):
+   - Chỉ dùng: hiện mờ dần chậm + nhích lên RẤT ÍT (≤12px), ảnh thu nhẹ từ 103% về 100%.
+   - KHÔNG nảy, không lướt sáng, không chữ chạy, không quầng sáng theo chuột, không đổi giãn chữ.
+   - Thời gian dài (1–1.6s), đường cong êm — chậm rãi mới là sang.
+   Nạp SAU css/effects.css nên ghi đè được các hiệu ứng cũ trong đó.
+   Muốn tắt: xoá dòng <link ... home-fx.css> và <script src="js/home-fx.js"> trong index.html.
+============================================================ */
+:root{ --lux-ease:cubic-bezier(.25,.1,.25,1); --lux-out:cubic-bezier(.22,.61,.36,1); }
+
+/* ---------- Tắt các hiệu ứng "phô" có sẵn trong css/effects.css ---------- */
+.hero-cursor-glow{display:none !important;}                       /* quầng sáng chạy theo chuột */
+.btn-solid::before, .btn-dark::before{display:none !important;}    /* vệt sáng lướt trên nút */
+nav.main>.navitem:hover{letter-spacing:inherit !important;}        /* chữ menu giãn ra khi rê */
+.section-head h2::after, .section-head h1::after{display:none !important;} /* vạch vàng dưới tiêu đề */
+.trustbar .item:hover{transform:none !important;}
+
+/* ---------- Đầu trang: chỉ thêm 1 đường kẻ mảnh khi đã cuộn ---------- */
+header.site{transition:box-shadow .6s var(--lux-ease);}
+header.site.fx-scrolled{box-shadow:0 1px 0 var(--line);}
+
+/* ---------- Banner chính: ảnh lắng dần về đúng cỡ, chữ hiện mờ dần ---------- */
+.hero-slide picture{display:block; width:100%; height:100%;}
+.hero-slide.active picture{animation:luxSettle 2.8s var(--lux-out) both;}
+@keyframes luxSettle{from{transform:scale(1.04);} to{transform:scale(1);}}
+.hero-eyebrow, .hero-content h1, .hero-links a{animation:luxIn 1.4s var(--lux-out) both !important;}
+.hero-eyebrow{animation-delay:.3s !important;}
+.hero-content h1{animation-delay:.5s !important;}
+.hero-links a:nth-child(1){animation-delay:.8s !important;}
+.hero-links a:nth-child(2){animation-delay:.9s !important;}
+.hero-links a:nth-child(3){animation-delay:1s !important;}
+@keyframes luxIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+
+/* ---------- Ảnh bộ sưu tập / danh mục / câu chuyện: hiện mờ dần khi cuộn tới ---------- */
+.fx-fade{opacity:0; transition:opacity 1.4s var(--lux-ease);}
+.fx-fade img{transform:scale(1.03); transition:transform 1.8s var(--lux-out) !important;}
+.fx-fade.in-view{opacity:1;}
+.fx-fade.in-view img{transform:scale(1);}
+/* Rê chuột: ảnh phóng cực nhẹ, rất chậm */
+@media(hover:hover){
+  .split-banner-tile img, .cat-tile-img img{transition:transform 1.6s var(--lux-out) !important;}
+  .split-banner-tile:hover img, .cat-tile:hover .cat-tile-img img,
+  .split-banner-tile.fx-fade.in-view:hover img, .cat-tile:hover .fx-fade.in-view img{transform:scale(1.03) !important;}
+}
+.split-banner-text a, .cat-tile-label{transition:opacity .5s var(--lux-ease);}
+@media(hover:hover){ .split-banner-tile:hover .split-banner-text a, .cat-tile:hover .cat-tile-label{opacity:.7;} }
+
+/* ---------- Thẻ sản phẩm & tiêu đề mục: nhích lên rất ít, chậm ---------- */
+/* LƯU Ý: loại .split-banner-text — phần tử này canh giữa bằng translateX(-50%) (css/hero.css),
+   ghi đè transform sẽ làm chữ lệch khỏi ảnh. */
+.reveal:not(.split-banner-text){transform:translateY(12px) !important; transition:opacity 1.2s var(--lux-ease), transform 1.2s var(--lux-out) !important; transition-delay:var(--fx-d,0ms) !important;}
+.reveal.in-view:not(.split-banner-text){transform:none !important;}
+.split-banner-text.reveal{transition:opacity 1.2s var(--lux-ease), transform 1.2s var(--lux-out);}
+@media(hover:hover){
+  .card-img img{transition:transform 1.4s var(--lux-out), opacity .6s ease !important;}
+  .card:hover .card-img img.img1, .card-img:hover img.img1{transform:scale(1.03) !important;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .fx-fade{opacity:1 !important;}
+  .fx-fade img{transform:none !important;}
+  .hero-slide.active picture, .hero-eyebrow, .hero-content h1, .hero-links a{animation:none !important;}
+}

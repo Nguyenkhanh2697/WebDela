@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déla — Quản trị</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/loader.css?v=202611280121">
+<link rel="stylesheet" href="css/admin.css?v=202611280121">
+<link rel="stylesheet" href="css/admin-theme.css?v=202611280121">
+<link rel="stylesheet" href="css/toast.css?v=202611280121">
+<link rel="stylesheet" href="css/admin-orders.css?v=202611280121">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="js/toast.js?v=202611280121"></script>
+<script src="js/api.js?v=202611280121"></script>
+</head>
+<body>
+<!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
+<div class="dl dl-admin" id="dlLoader" data-target=".a-logo-row" data-tips="Đang kiểm tra đăng nhập…|Đang đồng bộ sản phẩm…|Đang tải đơn hàng mới nhất…" role="status" aria-live="polite" aria-label="Đang tải trang quản trị">
+  <div class="dl-stage">
+    <svg class="dl-art" viewBox="0 0 120 150" aria-hidden="true">
+      <defs>
+        <!-- Vải satin: vệt sáng lướt chéo qua thân đầm -->
+        <linearGradient id="dlSatin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#EDEBE6"/>
+          <stop offset=".45" stop-color="#EDEBE6"/>
+          <stop offset=".5" stop-color="#FFFFFF"/>
+          <stop offset=".55" stop-color="#EDEBE6"/>
+          <stop offset="1" stop-color="#E4E1DA"/>
+          <animateTransform attributeName="gradientTransform" type="translate" values="-1 -1;1 1" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+      <g class="dl-swing">
+        <path class="dl-draw dl-hook" pathLength="1" d="M54 11a6 6 0 1 1 6 6v7"/>
+        <path class="dl-draw dl-hanger" pathLength="1" d="M60 24 22 44q-4 3 0 4h76q4-1 0-4z"/>
+        <!-- Thân đầm: gấu váy bay nhẹ (đổi hình dạng liên tục) -->
+        <path class="dl-fabric" fill="url(#dlSatin)" d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"><animate attributeName="d" dur="2.4s" begin="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-24 53c12 1 24 8 34 3s22-8 34-1L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/></path>
+        <path class="dl-draw dl-dress" pathLength="1" d="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"><animate attributeName="d" dur="2.4s" begin="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-24 53c12 1 24 8 34 3s22-8 34-1L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z;M48 46C47 54 44 60 46 68l4 10-22 54c12 6 22-2 32 3s20-5 32-3L70 78l4-10c2-8-1-14-2-22q-12 10-24 0z"/></path>
+        <!-- Đai eo + nếp xếp váy -->
+        <path class="dl-draw dl-detail" pathLength="1" d="M50 78q10 3 20 0"/>
+        <path class="dl-draw dl-detail" pathLength="1" d="M56 82 49 132M64 82l7 50M60 82v52"/>
+      </g>
+      <!-- Lấp lánh -->
+      <path class="dl-spark" d="M98 70l1.6 4.4L104 76l-4.4 1.6L98 82l-1.6-4.4L92 76l4.4-1.6z" fill="#111"/>
+      <path class="dl-spark s2" d="M18 92l1.2 3.3 3.3 1.2-3.3 1.2L18 101l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#111"/>
+      <path class="dl-spark s3" d="M92 118l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#111"/>
+    </svg>
+    <div class="dl-word" aria-hidden="true"><span>D</span><span>é</span><span>l</span><span>a</span></div>
+    <div class="dl-sub" aria-hidden="true">Studio · Admin</div>
+    <div class="dl-bar" aria-hidden="true"><i></i></div>
+    <div class="dl-tip"></div>
+  </div>
+</div>
+<noscript><style>.dl{display:none}</style></noscript>
+<script src="js/loader.js?v=202611280121"></script>
+
+<div id="lockScreen">
+  <div class="a-login-card">
+    <div class="a-login-logo">déla</div>
+    <p>Đăng nhập bằng tài khoản admin (đã cấu hình trong Cloudflare Pages secrets)</p>
+    <input type="email" id="loginEmail" placeholder="Email quản trị" autocomplete="username">
+    <input type="password" id="loginPass" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryLogin()">
+    <p class="a-login-err" id="loginError"></p>
+    <button class="a-btn a-btn-primary a-btn-block" onclick="tryLogin()">Đăng nhập</button>
+  </div>
+</div>
+
+<div class="a-shell">
+  <aside class="a-sidebar" id="sidebar">
+    <div class="a-logo-row">
+      <span class="a-logo-mark">D</span>
+      <span class="a-logo">déla studio</span>
+      <span class="a-logo-tag">Admin</span>
+    </div>
+    <nav class="a-nav">
+      <div class="a-nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Tổng quan
+      </div>
+      <div class="a-nav-item" data-view="products" onclick="switchView('products')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        Sản phẩm
+      </div>
+      <div class="a-nav-item" data-view="orders" onclick="switchView('orders')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+        Đơn hàng
+      </div>
+      <div class="a-nav-item" data-view="reviews" onclick="switchView('reviews')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 17.3l-6.2 3.7 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.7 7.1.6-5.4 4.7 1.6 7z"/></svg>
+        Đánh giá
+      </div>
+      <div class="a-nav-item" data-view="homepage" onclick="switchView('homepage')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Trang chủ
+      </div>
+    </nav>
+    <div class="a-sidebar-foot">
+      <div class="a-user-row">
+        <div class="a-avatar" id="userAvatar">?</div>
+        <div class="a-user-email" id="loggedInAs"></div>
+      </div>
+      <a class="a-sidebar-link" onclick="doLogout()">Đăng xuất</a>
+      <a class="a-sidebar-link" href="index.html">← Về trang bán hàng</a>
+    </div>
+  </aside>
+
+  <div class="a-main">
+    <div class="a-topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="a-mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <h1 id="pageTitle">Tổng quan</h1>
+      </div>
+      <div class="a-topbar-right">
+        <div id="topbarActions"></div>
+        <button class="a-topbar-link a-notify-btn" id="notifyBtn" onclick="enableOrderAlerts()" title="Bật chuông + thông báo khi có đơn mới">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span id="notifyBtnText">Bật thông báo đơn</span><i class="a-notify-dot" id="notifyDot" hidden></i>
+        </button>
+        <a class="a-topbar-link" href="index.html" target="_blank" rel="noopener" title="Mở trang bán hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          <span>Xem web</span>
+        </a>
+        <a class="a-topbar-link" onclick="doLogout()" title="Đăng xuất">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Đăng xuất</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="a-content">
+
+      <div class="a-view active" id="view-dashboard">
+        <div class="a-stat-grid">
+          <div class="a-stat-card">
+            <div class="a-stat-icon a-ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+            <div><div class="a-stat-label">Sản phẩm đang bán</div><div class="a-stat-value" id="dashProductCount">0</div><div class="a-stat-sub" id="dashProductSub">&nbsp;</div></div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-icon a-ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></div>
+            <div><div class="a-stat-label">Tổng số đơn</div><div class="a-stat-value" id="dashOrderCount">0</div><div class="a-stat-sub" id="dashOrderSub">&nbsp;</div></div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-icon a-ic-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <div><div class="a-stat-label">Doanh thu tạm tính</div><div class="a-stat-value" id="dashRevenue">0₫</div><div class="a-stat-sub" id="dashRevenueSub">&nbsp;</div></div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-icon a-ic-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+            <div><div class="a-stat-label">Giá trị đơn TB</div><div class="a-stat-value" id="dashAvgOrder">0₫</div><div class="a-stat-sub">trên mỗi đơn</div></div>
+          </div>
+        </div>
+
+        <div class="a-dash-grid a-dash-grid-a">
+          <div class="a-card">
+            <div class="a-card-head"><div><h3>Nguồn đơn hàng</h3><p>Khách đến từ kênh nào — xếp theo số đơn</p></div></div>
+            <div class="a-src-top" id="dashSourceTop"></div>
+            <div class="a-src-list" id="dashSources"></div>
+            <div class="a-card-foot" id="chartSourceFoot">&nbsp;</div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-head"><div><h3>Đơn hàng 14 ngày qua</h3><p>Số đơn và doanh thu mỗi ngày</p></div></div>
+            <div class="a-card-body"><div class="a-chart"><canvas id="chartDaily"></canvas></div></div>
+            <div class="a-card-foot" id="chartDailyFoot">&nbsp;</div>
+          </div>
+        </div>
+
+        <div class="a-dash-grid a-dash-grid-b">
+          <div class="a-card">
+            <div class="a-card-head"><div><h3>Doanh thu theo tháng</h3><p>12 tháng gần nhất · tạm tính theo giá trị đơn</p></div></div>
+            <div class="a-card-body"><div class="a-chart"><canvas id="chartMonthly"></canvas></div></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-head"><div><h3>Sản phẩm được đặt nhiều</h3><p>Theo tổng số lượng trong các đơn</p></div></div>
+            <div id="dashTopProducts"></div>
+          </div>
+        </div>
+
+        <div class="a-card">
+          <div class="a-card-head">
+            <div><h3>Đơn hàng gần đây</h3><p id="recentOrdersSub">Chưa có đơn hàng nào</p></div>
+            <button class="a-btn" onclick="switchView('orders')">Xem tất cả</button>
+          </div>
+          <div id="dashRecentOrdersList"></div>
+        </div>
+      </div>
+
+      <div class="a-view" id="view-products">
+        <div class="a-guide" id="prodGuide">
+          <button class="a-guide-x" onclick="dismissProductGuide()" title="Ẩn hướng dẫn">✕</button>
+          <div class="a-guide-title">📌 Đăng sản phẩm chuẩn trong 3 bước</div>
+          <div class="a-guide-steps">
+            <div><b>1</b><span><strong>Chuẩn bị</strong>Ảnh dọc 3:4 (4–8 ảnh), mã trên Pancake, giá, nội dung câu trả lời nhanh.</span></div>
+            <div><b>2</b><span><strong>Bấm "+ Thêm sản phẩm"</strong>Điền lần lượt 6 bước — khung bên phải báo còn thiếu gì.</span></div>
+            <div><b>3</b><span><strong>Đăng &amp; kiểm tra</strong>Sản phẩm lên web ngay. Bấm 🔗 để lấy link chạy quảng cáo.</span></div>
+          </div>
+          <div class="a-guide-legend"><span><b>Nút cuối mỗi dòng:</b></span><span>🔗 Sao chép link quảng cáo</span><span>⧉ Nhân bản (bản giá riêng)</span><span>✎ Sửa</span><span>🗑 Gỡ khỏi web</span><span>▲▼ Đưa lên đầu / xuống cuối</span><span class="a-guide-tip">Di chuột lên nút để xem tên</span></div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-head">
+            <div><h3>Sản phẩm đang hiển thị trên web</h3><p>Cập nhật trực tiếp — sửa/xóa có hiệu lực ngay cho mọi khách hàng</p></div>
+            <div class="a-toolbar">
+              <div class="a-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input type="text" id="productSearch" placeholder="Tìm theo tên hoặc mã sản phẩm..." oninput="renderProductTable()">
+              </div>
+              <button class="a-btn a-btn-primary" onclick="openProductDrawer()">+ Thêm sản phẩm</button>
+            </div>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table" id="prodTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-view" id="view-orders">
+        <div class="a-stat-grid os-stats">
+          <div class="a-stat-card">
+            <div class="a-stat-label">Tổng số đơn</div>
+            <div class="a-stat-value" id="orderStatCount">0</div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-label">Doanh thu tạm tính <small>(trừ huỷ/hoàn)</small></div>
+            <div class="a-stat-value" id="orderStatRevenue">0₫</div>
+          </div>
+          <div class="a-stat-card os-stat-warn" onclick="setOrderFilter('todo')" title="Bấm để xem các đơn cần gọi">
+            <div class="a-stat-label">Cần gọi xác nhận</div>
+            <div class="a-stat-value" id="orderStatTodo">0</div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-label">Tỉ lệ nhận hàng</div>
+            <div class="a-stat-value" id="orderStatRate">—</div>
+          </div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-head">
+            <div><h3>Đơn hàng từ tất cả khách hàng</h3><p>Gọi xác nhận rồi bấm nút tích ngay trên dòng. Bấm 📝 để ghi chú và xem lịch sử xử lý.</p></div>
+            <button class="a-btn a-btn-primary" onclick="exportOrdersExcel()">⬇ Xuất Excel</button>
+          </div>
+          <div class="os-tabs" id="orderTabs"></div>
+          <div class="os-toolbar">
+            <input type="search" id="orderSearch" class="os-search" placeholder="Tìm mã đơn, tên khách, số điện thoại…" oninput="renderOrderTable(true)">
+          </div>
+          <div class="os-bulk" id="orderBulk" hidden>
+            <span>Đã chọn <b id="orderBulkN">0</b> đơn</span>
+            <select id="orderBulkStatus"></select>
+            <button class="a-btn a-btn-primary" onclick="applyBulkOrderStatus()">Áp dụng</button>
+            <button class="os-link" onclick="clearOrderSelection()">Bỏ chọn</button>
+          </div>
+          <div class="a-table-wrap">
+            <table class="a-table os-table" id="orderTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-view" id="view-reviews">
+        <div class="a-card">
+          <div class="a-card-head">
+            <div><h3>Đánh giá khách hàng</h3><p>Thêm đánh giá kèm ảnh để trang chi tiết sản phẩm trông uy tín, đáng tin cậy hơn</p></div>
+            <div class="a-toolbar">
+              <div class="a-field" style="margin:0; min-width:220px;">
+                <select id="reviewProductFilter" onchange="renderReviewList()"></select>
+              </div>
+              <button class="a-btn a-btn-primary" onclick="openReviewDrawer()">+ Thêm đánh giá</button>
+            </div>
+          </div>
+          <div id="reviewListWrap"></div>
+        </div>
+      </div>
+
+      <div class="a-view" id="view-homepage">
+        <div class="hc-toolbar" id="hcToolbar">
+          <div class="hc-toolbar-text">
+            <h3>Nội dung trang chủ</h3>
+            <p>Đổi ảnh/chữ ở từng mục trang chủ theo đúng thứ tự hiển thị trên web — không cần sửa code, khách sẽ thấy thay đổi ngay sau khi Lưu.</p>
+          </div>
+          <div class="hc-toolbar-actions">
+            <span class="hc-dirty-badge" id="hcDirtyBadge">● Có thay đổi chưa lưu</span>
+            <button class="a-btn a-btn-primary" onclick="saveHomepageContent()" id="hcSaveBtn">💾 Lưu thay đổi</button>
+          </div>
+        </div>
+
+        <div class="hc-layout">
+          <nav class="hc-quicknav" id="hcQuickNav">
+            <div class="hc-quicknav-title">Các mục trên trang chủ</div>
+            <a class="hc-quicknav-item active" data-target="hcSecHero"><span class="hc-quicknav-num">1</span>Banner chính</a>
+            <a class="hc-quicknav-item" data-target="hcSecSplit"><span class="hc-quicknav-num">2</span>2 ảnh song song</a>
+            <a class="hc-quicknav-item" data-target="hcSecFeatured"><span class="hc-quicknav-num">3</span>Sản phẩm nổi bật</a>
+            <a class="hc-quicknav-item" data-target="hcSecCatTiles" style="display:none"><span class="hc-quicknav-num">4</span>Khung lễ hội (8 ô)</a>
+            <a class="hc-quicknav-item" data-target="hcSecPicks"><span class="hc-quicknav-num">5</span>Tuyển chọn cho bạn</a>
+            <a class="hc-quicknav-item" data-target="hcSecBrand"><span class="hc-quicknav-num">6</span>Câu chuyện thương hiệu</a>
+            <a class="hc-quicknav-item" data-target="hcSecCta"><span class="hc-quicknav-num">7</span>Dải kêu gọi hành động</a>
+          </nav>
+
+          <div class="hc-main">
+
+            <div class="hc-card" id="hcSecHero">
+              <div class="hc-card-head">
+                <span class="hc-num">1</span>
+                <div>
+                  <h4>Banner chính (Hero)</h4>
+                  <p class="hc-hint">Ảnh riêng cho điện thoại và máy tính — vì tỉ lệ khung hình khác nhau (điện thoại dọc, máy tính ngang).</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="hc-row">
+                  <div class="hc-img-field">
+                    <label>Ảnh trên máy tính</label>
+                    <div class="hc-preview-box" id="hcHeroDesktopPreview" onclick="document.getElementById('hcHeroDesktopFile').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcHeroDesktopFile" accept="image/*" style="display:none;" onchange="hcPickImage(event,'heroDesktop')">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh trên điện thoại</label>
+                    <div class="hc-preview-box" id="hcHeroMobilePreview" onclick="document.getElementById('hcHeroMobileFile').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcHeroMobileFile" accept="image/*" style="display:none;" onchange="hcPickImage(event,'heroMobile')">
+                  </div>
+                </div>
+                <div class="hc-field-divider">Nội dung chữ trên banner</div>
+                <div class="a-field"><label>Video banner (link file .mp4) — để trống thì banner chiếu phim ghép từ ảnh lookbook</label><input id="hcHeroVideo" placeholder="VD: https://.../dela-film.mp4 hoặc /images/dela-film.mp4"></div>
+                <div class="a-field"><label>Chữ nhỏ phía trên (eyebrow)</label><input id="hcHeroEyebrow" placeholder="VD: Bộ sưu tập Thu — Đông 2026"></div>
+                <div class="a-field"><label>Tiêu đề lớn — xuống dòng thì Enter bình thường</label><textarea id="hcHeroTitle" rows="2" placeholder="VD: Vẻ đẹp tối giản, tinh thần rõ ràng."></textarea></div>
+                <div class="hc-row hc-row-3">
+                  <div class="a-field"><label>Link 1</label><input id="hcHeroLink1" placeholder="Xem Đầm"></div>
+                  <div class="a-field"><label>Link 2</label><input id="hcHeroLink2" placeholder="Xem Set đồ"></div>
+                  <div class="a-field"><label>Link 3</label><input id="hcHeroLink3" placeholder="Khám phá thêm"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecSplit">
+              <div class="hc-card-head">
+                <span class="hc-num">2</span>
+                <div>
+                  <h4>2 ảnh song song</h4>
+                  <p class="hc-hint">Hiện ngay dưới banner chính — dùng để giới thiệu 2 bộ sưu tập nổi bật (VD: đồ ngắn / đồ dài).</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="hc-row">
+                  <div class="hc-img-field">
+                    <label>Ảnh 1</label>
+                    <div class="hc-preview-box" id="hcSplit1Preview" onclick="document.getElementById('hcSplit1File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcSplit1File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'split1')">
+                    <input id="hcSplit1Title" class="hc-text-input" placeholder="Chữ hiện trên ảnh">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 2</label>
+                    <div class="hc-preview-box" id="hcSplit2Preview" onclick="document.getElementById('hcSplit2File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcSplit2File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'split2')">
+                    <input id="hcSplit2Title" class="hc-text-input" placeholder="Chữ hiện trên ảnh">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecFeatured">
+              <div class="hc-card-head">
+                <span class="hc-num">3</span>
+                <div>
+                  <h4>Tiêu đề mục "Sản phẩm nổi bật"</h4>
+                  <p class="hc-hint">Sản phẩm hiển thị trong mục này được chọn ở màn Sản phẩm (tick "Ghim vào Sản phẩm nổi bật") — ở đây chỉ đổi tên tiêu đề mục.</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="a-field"><input id="hcFeaturedTitle" placeholder="Sản phẩm nổi bật"></div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecCatTiles" style="display:none">
+              <div class="hc-card-head">
+                <span class="hc-num">4</span>
+                <div>
+                  <h4>Khung "Mùa lễ hội" — 8 ô danh mục</h4>
+                  <p class="hc-hint">Khung viền vàng ngay dưới banner, 2 hàng × 4 ô. Ảnh dọc tỉ lệ 4:5 (VD 900×1125). Nên dùng ảnh cùng một tông nền (phông studio) để 8 ô nhìn đồng bộ. Để trống thì giữ ảnh mặc định.</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="a-field"><label>Tiêu đề khung</label><input id="hcCatTilesTitle" placeholder="Khám phá những thiết kế dành riêng cho mùa lễ hội"></div>
+                <div class="hc-row hc-row-4">
+                  <div class="hc-img-field">
+                    <label>Ảnh 1</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat1Preview" onclick="document.getElementById('hcCat1File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat1File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat1')">
+                    <input id="hcCat1Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 2</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat2Preview" onclick="document.getElementById('hcCat2File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat2File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat2')">
+                    <input id="hcCat2Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 3</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat3Preview" onclick="document.getElementById('hcCat3File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat3File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat3')">
+                    <input id="hcCat3Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 4</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat4Preview" onclick="document.getElementById('hcCat4File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat4File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat4')">
+                    <input id="hcCat4Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                </div>
+                <div class="hc-row hc-row-4" style="margin-top:14px;">
+                  <div class="hc-img-field">
+                    <label>Ảnh 5</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat5Preview" onclick="document.getElementById('hcCat5File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat5File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat5')">
+                    <input id="hcCat5Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 6</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat6Preview" onclick="document.getElementById('hcCat6File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat6File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat6')">
+                    <input id="hcCat6Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 7</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat7Preview" onclick="document.getElementById('hcCat7File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat7File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat7')">
+                    <input id="hcCat7Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                  <div class="hc-img-field">
+                    <label>Ảnh 8</label>
+                    <div class="hc-preview-box hc-preview-box-square" id="hcCat8Preview" onclick="document.getElementById('hcCat8File').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcCat8File" accept="image/*" style="display:none;" onchange="hcPickImage(event,'cat8')">
+                    <input id="hcCat8Label" class="hc-text-input" placeholder="Tên danh mục">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecPicks">
+              <div class="hc-card-head">
+                <span class="hc-num">5</span>
+                <div>
+                  <h4>Tiêu đề mục "Tuyển chọn cho bạn"</h4>
+                  <p class="hc-hint">Mục hiển thị sản phẩm theo tab Mới về / Bán chạy / Xu hướng — ở đây chỉ đổi tên tiêu đề mục.</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="a-field"><input id="hcPicksTitle" placeholder="Tuyển chọn cho bạn"></div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecBrand">
+              <div class="hc-card-head">
+                <span class="hc-num">6</span>
+                <div>
+                  <h4>Câu chuyện thương hiệu</h4>
+                  <p class="hc-hint">Đoạn giới thiệu về Déla kèm 1 ảnh — nên viết ngắn gọn, chân thực, tạo cảm tình với khách.</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="hc-row">
+                  <div class="hc-img-field" style="max-width:260px;">
+                    <label>Ảnh</label>
+                    <div class="hc-preview-box" id="hcBrandPreview" onclick="document.getElementById('hcBrandFile').click()">
+                      <img>
+                      <div class="hc-preview-box-empty">📷 Bấm để chọn ảnh</div>
+                      <div class="hc-preview-box-overlay">Đổi ảnh</div>
+                    </div>
+                    <input type="file" id="hcBrandFile" accept="image/*" style="display:none;" onchange="hcPickImage(event,'brand')">
+                  </div>
+                  <div style="flex:1; min-width:260px;">
+                    <div class="a-field"><label>Tiêu đề</label><input id="hcBrandTitle"></div>
+                    <div class="a-field" style="margin-bottom:0;"><label>Nội dung</label><textarea id="hcBrandBody" rows="6"></textarea></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecCta">
+              <div class="hc-card-head">
+                <span class="hc-num">7</span>
+                <div>
+                  <h4>Dải kêu gọi hành động (trước footer)</h4>
+                  <p class="hc-hint">Dòng chữ ngắn khuyến khích khách hành động, nằm ngay trước chân trang.</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="a-field"><label>Chữ nhỏ phía trên</label><input id="hcCtaEyebrow" placeholder="Tham gia cùng Déla"></div>
+                <div class="a-field"><label>Tiêu đề</label><input id="hcCtaTitle" placeholder="Đừng bỏ lỡ điều gì"></div>
+                <div class="a-field" style="margin-bottom:0;"><label>Nội dung</label><textarea id="hcCtaBody" rows="2"></textarea></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="a-drawer-bg" id="drawerBg" onclick="closeProductDrawer()"></div>
+<div class="a-drawer a-drawer-wide" id="productDrawer">
+  <div class="a-drawer-head pf-head">
+    <div>
+      <h3 id="formTitle">Thêm sản phẩm mới</h3>
+      <p class="pf-head-sub">Làm lần lượt 6 bước bên dưới — khung bên phải cho biết sản phẩm còn thiếu gì và trông ra sao trên web.</p>
+    </div>
+    <button class="a-close-x" onclick="closeProductDrawer()">✕</button>
+  </div>
+  <nav class="pf-steps" id="pfSteps">
+    <a data-step="1" onclick="pfGoto(1)"><b>1</b>Ảnh &amp; video</a>
+    <a data-step="2" onclick="pfGoto(2)"><b>2</b>Tên &amp; mã</a>
+    <a data-step="3" onclick="pfGoto(3)"><b>3</b>Giá &amp; kho</a>
+    <a data-step="4" onclick="pfGoto(4)"><b>4</b>Phân loại</a>
+    <a data-step="5" onclick="pfGoto(5)"><b>5</b>Mô tả</a>
+    <a data-step="6" onclick="pfGoto(6)"><b>6</b>Hiển thị</a>
+  </nav>
+  <div class="a-drawer-body pf-layout" id="pfBody">
+    <div class="pf-main">
+
+      <!-- BƯỚC 1 -->
+      <section class="pf-sec" id="pfSec1" data-step="1">
+        <div class="pf-sec-head"><span class="pf-num">1</span><div><h4>Ảnh &amp; video</h4><p>Ảnh là thứ khách xem đầu tiên — quyết định khách có bấm vào hay không.</p></div></div>
+        <div class="pf-tip"><b>💡 Mẹo:</b> Ảnh <b>đầu tiên</b> là ảnh bìa hiện ở danh sách sản phẩm. Nên có <b>4–8 ảnh dọc</b> (tỉ lệ 3:4), gồm ảnh mặc toàn thân, ảnh cận chất liệu và ảnh mặt sau. Kéo thả để đổi thứ tự (nếu có), bấm ✕ để bỏ ảnh.</div>
+        <div class="a-field">
+          <label>Ảnh sản phẩm — tối đa 10 ảnh * <span id="imgCountLabel" style="font-weight:400; color:var(--a-ink-soft);"></span></label>
+          <div class="a-img-drop" id="imgDrop" onclick="document.getElementById('imgFile').click()">
+            <div id="imgDropText">Bấm để chọn ảnh từ máy (chọn nhiều ảnh cùng lúc được)</div>
+            <input type="file" id="imgFile" accept="image/*" multiple style="display:none;" onchange="handleImgUpload(event)">
+          </div>
+          <div class="media-grid" id="imgGrid"></div>
+        </div>
+        <div class="a-field">
+          <label>Video sản phẩm — tối đa 5 video <span class="pf-opt">không bắt buộc, nhưng video 10–30 giây giúp chốt đơn tốt hơn</span> <span id="videoCountLabel" style="font-weight:400; color:var(--a-ink-soft);"></span></label>
+          <div class="a-img-drop" id="videoDrop" onclick="document.getElementById('videoFile').click()">
+            <div id="videoDropText">Bấm để tải video từ máy (mỗi video tối đa 50MB, chọn nhiều được)</div>
+            <input type="file" id="videoFile" accept="video/*" multiple style="display:none;" onchange="handleVideoUpload(event)">
+          </div>
+          <div class="media-grid" id="videoGrid"></div>
+          <label style="font-size:11.5px; color:var(--a-ink-soft); display:block; margin:10px 0 6px;">Hoặc dán thêm link video có sẵn (YouTube / .mp4), mỗi dòng 1 link:</label>
+          <textarea id="fVideoUrls" rows="2" placeholder="https://youtube.com/...
+https://.../video2.mp4" oninput="syncVideoUrlTextarea()"></textarea>
+        </div>
+      </section>
+
+      <!-- BƯỚC 2 -->
+      <section class="pf-sec" id="pfSec2" data-step="2">
+        <div class="pf-sec-head"><span class="pf-num">2</span><div><h4>Tên &amp; mã sản phẩm</h4><p>Mã giúp nhân viên tra đúng mẫu khi khách gọi/nhắn.</p></div></div>
+        <div class="pf-tip"><b>💡 Chuẩn của shop:</b> Mã đặt <b>giống hệt mã trên Pancake/câu trả lời nhanh</b> (VD: <code>V37</code>, <code>S26</code>, <code>T10</code>). Tên đặt theo mẫu <b>Tên tiếng Anh (Mã)</b>, VD: <i>Ivory Flowy Maxi Dress (V37)</i>. Bản giá riêng cho quảng cáo thêm đuôi <code>-CD</code>.</div>
+        <div class="a-field"><label>Mã sản phẩm <span class="pf-opt">nên có — hiện trong đơn hàng &amp; Google Sheet</span></label><input id="fCode" placeholder="VD: V38"></div>
+        <div class="a-field">
+          <div class="a-field-label-row"><label style="margin:0;">Tên sản phẩm (hiện trên web) *</label><button type="button" class="a-btn a-btn-mini" onclick="pfFixName()">✨ Thêm mã vào tên</button></div>
+          <input id="fName" placeholder="VD: Ivory Flowy Maxi Dress (V37)">
+        </div>
+        <div class="a-field"><label>Tên tiếng Anh <span class="pf-opt">khi khách chọn tiếng Anh — để trống sẽ dùng tên ở trên</span></label><input id="fNameEn" placeholder="e.g. Ivory Flowy Maxi Dress (V37)"></div>
+      </section>
+
+      <!-- BƯỚC 3 -->
+      <section class="pf-sec" id="pfSec3" data-step="3">
+        <div class="pf-sec-head"><span class="pf-num">3</span><div><h4>Giá &amp; tồn kho</h4><p>Giá hiển thị đúng như khách sẽ trả (chưa gồm phí ship).</p></div></div>
+        <div class="pf-tip"><b>💡 Mẹo:</b> Chỉ điền <b>Giá gốc</b> khi đang giảm giá — web tự gạch giá cũ và hiện nhãn % giảm. Không sale thì để trống.</div>
+        <div class="a-field-2col">
+          <div class="a-field"><label>Giá bán (₫) *</label><input id="fPrice" type="number" placeholder="685000" oninput="updatePricePreview()"></div>
+          <div class="a-field"><label>Giá gốc (nếu Sale)</label><input id="fOldPrice" type="number" placeholder="Để trống nếu không sale" oninput="updatePricePreview()"></div>
+        </div>
+        <div class="price-preview" id="pricePreviewBox" style="display:none;">
+          <div class="price-preview-row">
+            <span class="price-preview-old" id="previewOldPrice"></span>
+            <span class="price-preview-new" id="previewNewPrice"></span>
+            <span class="price-preview-badge" id="previewDiscountBadge"></span>
+          </div>
+          <p class="price-preview-err" id="pricePreviewErr"></p>
+        </div>
+        <div class="a-field" style="max-width:220px;"><label>Tồn kho</label><input id="fStock" type="number" value="10"></div>
+      </section>
+
+      <!-- BƯỚC 4 -->
+      <section class="pf-sec" id="pfSec4" data-step="4">
+        <div class="pf-sec-head"><span class="pf-num">4</span><div><h4>Phân loại, màu &amp; size</h4><p>Giúp khách lọc ra đúng sản phẩm trên trang Tổng hợp.</p></div></div>
+        <div class="pf-tip"><b>💡 Mẹo:</b> Set áo + chân váy thì tick cả <b>Set đồ, Áo, Chân váy</b>. Đồ dài tay, chất ấm thì thêm bộ sưu tập <b>Đồ đông</b>; đồ đi biển, mát thì thêm <b>Đồ hè</b>. Màu chọn đúng màu chính nhìn thấy trên ảnh.</div>
+        <div class="a-field">
+          <label>Danh mục * <span class="pf-opt">tick được nhiều</span></label>
+          <div class="a-checkrow" id="catChecks"></div>
+        </div>
+        <div class="a-field">
+          <label>Bộ sưu tập <span class="pf-opt">theo mùa/kiểu dáng</span></label>
+          <div class="a-checkrow" id="collectionChecks"></div>
+        </div>
+        <div class="a-field">
+          <label>Họa tiết</label>
+          <div class="a-checkrow" id="patternChecks"></div>
+        </div>
+        <div class="a-field">
+          <label>Màu sắc *</label>
+          <div class="a-checkrow" id="colorChecks"></div>
+        </div>
+        <div class="a-field">
+          <label>Kích cỡ có sẵn * <span class="pf-opt">bỏ tick = size không hiện trên web · tick "Hết hàng" = vẫn hiện nhưng khách không chọn được</span></label>
+          <div class="a-size-grid" id="sizeChecks"></div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 5 -->
+      <section class="pf-sec" id="pfSec5" data-step="5">
+        <div class="pf-sec-head"><span class="pf-num">5</span><div><h4>Mô tả &amp; chất liệu</h4><p>Copy từ câu trả lời nhanh trên Pancake là chuẩn nhất — đúng lời đang tư vấn khách.</p></div></div>
+        <div class="pf-tip"><b>💡 Khung mô tả chuẩn:</b> <b>✨ Thiết kế</b> (dáng, cổ, tay, điểm nhấn) → <b>👗 Phù hợp</b> (đi đâu, dịp gì). Set có giá lẻ thì ghi thêm dòng <b>💰 Giá set … — lẻ …</b>. Bấm nút <b>"Chèn khung mẫu"</b> để có sẵn bố cục.</div>
+        <div class="a-field">
+          <div class="a-field-label-row"><label style="margin:0;">Mô tả (Tiếng Việt) <span class="pf-opt">nên có</span></label><button type="button" class="a-btn a-btn-mini" onclick="pfTemplate('fDesc')">📝 Chèn khung mẫu</button></div>
+          <textarea id="fDesc" rows="5" placeholder="✨ Thiết kế: ...&#10;👗 Phù hợp: ..."></textarea>
+        </div>
+        <div class="a-field">
+          <div class="a-field-label-row"><label style="margin:0;">Chất liệu &amp; bảo quản <span class="pf-opt">nên có</span></label><button type="button" class="a-btn a-btn-mini" onclick="pfTemplate('fMaterial')">📝 Chèn khung mẫu</button></div>
+          <textarea id="fMaterial" rows="3" placeholder="🧵 Chất liệu: ..."></textarea>
+        </div>
+        <details class="pf-en">
+          <summary>🌐 Bản tiếng Anh <span class="pf-opt">không bắt buộc — để trống web sẽ hiện bản tiếng Việt</span></summary>
+          <div class="a-field" style="margin-top:12px;"><label>Description (English)</label><textarea id="fDescEn" rows="4" placeholder="✨ Design: ...&#10;👗 Occasions: ..."></textarea></div>
+          <div class="a-field"><label>Materials &amp; Care (English)</label><textarea id="fMaterialEn" rows="3" placeholder="🧵 Material: ..."></textarea></div>
+        </details>
+      </section>
+
+      <!-- BƯỚC 6 -->
+      <section class="pf-sec" id="pfSec6" data-step="6">
+        <div class="pf-sec-head"><span class="pf-num">6</span><div><h4>Nhãn &amp; vị trí hiển thị</h4><p>Quyết định sản phẩm xuất hiện ở đâu trên web.</p></div></div>
+        <div class="pf-switches">
+          <label class="pf-switch"><input type="checkbox" id="fIsNew"><span class="pf-sw"></span><span><b>Nhãn "Mới"</b><small>Hàng mới về — hiện nhãn New trên ảnh</small></span></label>
+          <label class="pf-switch"><input type="checkbox" id="fPreOrder"><span class="pf-sw"></span><span><b>Nhãn "Pre-order"</b><small>Hàng đặt trước, chưa có sẵn để giao ngay</small></span></label>
+          <label class="pf-switch"><input type="checkbox" id="fHidden"><span class="pf-sw"></span><span><b>Ẩn khỏi danh sách</b><small>Chỉ vào được bằng link riêng — dùng cho bản giá quảng cáo (-CD)</small></span></label>
+          <div class="pf-switch-box">
+            <label class="pf-switch"><input type="checkbox" id="fFeatured" onchange="toggleOrderField('fFeatured','fFeaturedOrderRow')"><span class="pf-sw"></span><span><b>Ghim "Sản phẩm nổi bật"</b><small>Hiện ở mục nổi bật trên trang chủ</small></span></label>
+            <div id="fFeaturedOrderRow" style="display:none;" class="pf-order-row">
+              <label>Thứ tự (số nhỏ hiện trước)</label><input type="number" id="fFeaturedOrder" value="0">
+            </div>
+          </div>
+          <div class="pf-switch-box">
+            <label class="pf-switch"><input type="checkbox" id="fBestSeller" onchange="toggleOrderField('fBestSeller','fBestSellerOrderRow')"><span class="pf-sw"></span><span><b>Ghim "Được nhiều người mua"</b><small>Không ghim sản phẩm nào thì mục này tự chọn</small></span></label>
+            <div id="fBestSellerOrderRow" style="display:none;" class="pf-order-row">
+              <label>Thứ tự (số nhỏ hiện trước)</label><input type="number" id="fBestSellerOrder" value="0">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="a-status-line" id="saveStatus"></p>
+    </div>
+
+    <!-- CỘT PHẢI: XEM TRƯỚC + KIỂM TRA -->
+    <aside class="pf-side">
+      <div class="pf-card pf-preview">
+        <div class="pf-card-title">Xem trước trên web</div>
+        <div class="pf-prev-img" id="pfPrevImg"><span>Chưa có ảnh</span></div>
+        <div class="pf-prev-body">
+          <div class="pf-prev-badges" id="pfPrevBadges"></div>
+          <div class="pf-prev-name" id="pfPrevName">Tên sản phẩm</div>
+          <div class="pf-prev-price" id="pfPrevPrice">—</div>
+          <div class="pf-prev-colors" id="pfPrevColors"></div>
+        </div>
+      </div>
+      <div class="pf-card">
+        <div class="pf-score">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="pf-ring-bg"/><circle cx="22" cy="22" r="18" class="pf-ring" id="pfRing"/></svg>
+          <div><div class="pf-score-num" id="pfScoreNum">0%</div><div class="pf-score-label" id="pfScoreLabel">Bắt đầu nhé!</div></div>
+        </div>
+        <ul class="pf-check" id="pfChecklist"></ul>
+      </div>
+    </aside>
+  </div>
+  <div class="a-drawer-foot pf-foot">
+    <span class="pf-foot-hint" id="pfFootHint">Mục có dấu * là bắt buộc</span>
+    <button class="a-btn" onclick="closeProductDrawer()">Hủy</button>
+    <button class="a-btn a-btn-primary" onclick="saveProduct()" id="saveBtn">+ Đăng sản phẩm lên web</button>
+  </div>
+</div>
+
+<div class="a-drawer-bg" id="reviewDrawerBg" onclick="closeReviewDrawer()"></div>
+<div class="a-drawer" id="reviewDrawer">
+  <div class="a-drawer-head">
+    <h3 id="reviewDrawerTitle">Thêm đánh giá khách hàng</h3>
+    <button class="a-close-x" onclick="closeReviewDrawer()">✕</button>
+  </div>
+  <div class="a-drawer-body">
+    <div class="a-field">
+      <label>Sản phẩm *</label>
+      <select id="rvProduct"></select>
+    </div>
+    <div class="a-field">
+      <label>Ảnh đại diện người đánh giá (không bắt buộc)</label>
+      <div class="a-img-drop" id="rvAvatarDrop" onclick="document.getElementById('rvAvatarFile').click()">
+        <div id="rvAvatarDropText">Bấm để chọn ảnh — để trống sẽ dùng chữ cái đầu tên</div>
+        <input type="file" id="rvAvatarFile" accept="image/*" style="display:none;" onchange="handleRvAvatarUpload(event)">
+      </div>
+      <div class="media-grid" id="rvAvatarGrid"></div>
+    </div>
+    <div class="a-field">
+      <div class="a-field-label-row"><label style="margin:0;">Tên người đánh giá *</label><button type="button" class="a-btn a-btn-mini" onclick="rvSuggestName()">🎲 Chọn ngẫu nhiên</button></div>
+      <input id="rvName" placeholder="VD: Nam_khánh">
+    </div>
+    <div class="a-field">
+      <label>Đánh giá sao</label>
+      <div class="a-star-picker" id="rvStarPicker"></div>
+    </div>
+    <div class="a-field"><label>Phân loại hàng đã mua</label><input id="rvVariant" placeholder="VD: Đen, Size L"></div>
+    <div class="a-field">
+      <div class="a-field-label-row"><label style="margin:0;">Nội dung đánh giá</label><button type="button" class="a-btn a-btn-mini" onclick="rvSuggestText()">🎲 Chọn ngẫu nhiên</button></div>
+      <textarea id="rvText" rows="3" placeholder="VD: Bộ này đẹp hơn mình nghĩ, chất vải mát và nhẹ..."></textarea>
+    </div>
+    <div class="a-field">
+      <label>Ảnh khách chụp — tối đa 6 ảnh <span id="rvImgCountLabel" style="font-weight:400; color:var(--a-ink-soft);"></span></label>
+      <div class="a-img-drop" id="rvImgDrop" onclick="document.getElementById('rvImgFile').click()">
+        <div id="rvImgDropText">Bấm để chọn ảnh — nhiều hơn 1 ảnh sẽ tự động chạy lần lượt</div>
+        <input type="file" id="rvImgFile" accept="image/*" multiple style="display:none;" onchange="handleRvImgUpload(event)">
+      </div>
+      <div class="media-grid" id="rvImgGrid"></div>
+    </div>
+    <div class="a-field">
+      <div class="a-field-label-row"><label style="margin:0;">Phản hồi của người bán (không bắt buộc)</label><button type="button" class="a-btn a-btn-mini" onclick="rvSuggestReply()">🎲 Chọn ngẫu nhiên</button></div>
+      <textarea id="rvReply" rows="2" placeholder="VD: Cảm ơn anh/chị đã đồng hành cùng shop..."></textarea>
+    </div>
+    <div class="a-field"><label>Số lượt thích hiển thị (không bắt buộc)</label><input id="rvLikes" type="number" placeholder="VD: 39"></div>
+    <p class="a-status-line" id="rvStatus"></p>
+  </div>
+  <div class="a-drawer-foot">
+    <button class="a-btn" style="flex:1;" onclick="closeReviewDrawer()">Hủy</button>
+    <button class="a-btn a-btn-primary" style="flex:2;" onclick="saveReview()" id="rvSaveBtn">+ Thêm đánh giá</button>
+  </div>
+</div>
+
+<div class="a-toast-wrap" id="toastWrap"></div>
+
+<script>
+const CATS = [
+  {id:'dam', name:'Đầm'}, {id:'ao', name:'Áo'}, {id:'quan', name:'Quần'}, {id:'vay', name:'Chân váy'},
+  {id:'set', name:'Set đồ'}, {id:'khoac', name:'Áo khoác'}, {id:'denim', name:'Denim'}, {id:'len', name:'Áo len'}
+];
+const COLLECTIONS = [
+  {id:'ngan', name:'Đồ ngắn'}, {id:'dai', name:'Đồ dài'}, {id:'he', name:'Đồ hè'}, {id:'dong', name:'Đồ đông'}
+];
+const PATTERNS = [
+  {id:'tron', name:'Trơn'}, {id:'hoanho', name:'Hoa nhí'}, {id:'dabao', name:'Da báo'},
+  {id:'kesoc', name:'Kẻ sọc'}, {id:'caro', name:'Caro'}, {id:'chambi', name:'Chấm bi'}
+];
+const COLORS = [
+  {id:'den', name:'Đen', hex:'#1c1c1c'}, {id:'trang', name:'Trắng', hex:'#f5f3ee'},
+  {id:'be', name:'Be', hex:'#cbb99a'}, {id:'nau', name:'Nâu', hex:'#6b4a37'},
+  {id:'xanh', name:'Xanh rêu', hex:'#5f6b4f'}, {id:'do', name:'Đỏ đô', hex:'#7c2d3b'},
+  {id:'xanhbien', name:'Xanh biển', hex:'#2f5d8a'}, {id:'xanhcay', name:'Xanh cây', hex:'#3f7d43'},
+  {id:'xam', name:'Xám', hex:'#8a8a86'}, {id:'dotuoi', name:'Đỏ', hex:'#c23b2f'},
+  {id:'hong', name:'Hồng', hex:'#e3a0ae'}, {id:'vang', name:'Vàng', hex:'#e0b84a'},
+  {id:'tim', name:'Tím', hex:'#7a5d8f'}, {id:'cam', name:'Cam', hex:'#d97a3f'}
+];
+const SIZES = ['S','M','L','XL'];
+
+let editingId = null;
+let pendingReviewSourceId = null; // id sản phẩm gốc cần liên kết đánh giá — chỉ có giá trị khi vừa "Nhân bản", reset về null ở mọi trường hợp khác
+const MAX_IMAGES = 10;
+const MAX_VIDEOS = 5;
+const MAX_VIDEO_MB = 50;
+let imageItems = [];   // {source:'existing'|'file', url, file, previewSrc}
+let videoItems = [];   // {source:'existing'|'file'|'url', url, file, previewSrc}
+let liveProducts = [];
+let liveOrders = [];
+
+function fmtVND(n){ return Number(n||0).toLocaleString('vi-VN')+'₫'; }
+
+/* ============ XEM TRƯỚC GIÁ SALE — tự tính % giảm giá theo thời gian thực ============ */
+function updatePricePreview(){
+  const price = +document.getElementById('fPrice').value || 0;
+  const oldPrice = +document.getElementById('fOldPrice').value || 0;
+  const box = document.getElementById('pricePreviewBox');
+  const errEl = document.getElementById('pricePreviewErr');
+
+  if(!oldPrice){ box.style.display = 'none'; errEl.textContent = ''; return; }
+
+  box.style.display = 'block';
+  if(!price){
+    errEl.textContent = 'Nhập giá bán để xem trước mức giảm giá';
+    document.getElementById('previewOldPrice').textContent = '';
+    document.getElementById('previewNewPrice').textContent = '';
+    document.getElementById('previewDiscountBadge').textContent = '';
+    return;
+  }
+  if(oldPrice <= price){
+    errEl.textContent = '⚠️ Giá gốc phải LỚN HƠN giá bán thì mới tính được khuyến mãi';
+    document.getElementById('previewOldPrice').textContent = '';
+    document.getElementById('previewNewPrice').textContent = fmtVND(price);
+    document.getElementById('previewDiscountBadge').textContent = '';
+    return;
+  }
+  const pct = Math.round((1 - price/oldPrice) * 100);
+  document.getElementById('previewOldPrice').textContent = fmtVND(oldPrice);
+  document.getElementById('previewNewPrice').textContent = fmtVND(price);
+  document.getElementById('previewDiscountBadge').textContent = `-${pct}%`;
+  errEl.textContent = '';
+}
+
+// Giao diện mới: js/toast.js + css/toast.css (theme tím của admin, tự đoán thành công/lỗi/đơn mới…)
+function showToast(msg, opt){
+  if(window.DelaToast) return DelaToast(msg, Object.assign({theme:'admin'}, opt||{}));
+  const t = document.createElement('div');
+  t.className='a-toast'; t.textContent = msg;
+  document.getElementById('toastWrap').appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 2600);
+}
+function catName(id){ const c = CATS.find(c=>c.id===id); return c?c.name:id; }
+
+function tryLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  document.getElementById('loginError').textContent = '';
+  API.login(email, pass).then(()=>{
+    checkAuthState();
+  }).catch(err=>{
+    document.getElementById('loginError').textContent = 'Sai email hoặc mật khẩu.';
+  });
+}
+function doLogout(){ API.logout().then(()=>{ document.getElementById('lockScreen').style.display = 'flex'; }); }
+
+let productPollInterval = null, orderPollInterval = null;
+// Báo màn hình chờ (js/loader.js) đã có dữ liệu → kéo màn lên (chỉ cần 1 lần)
+function adminReady(){ document.dispatchEvent(new Event('dela:data')); }
+function checkAuthState(){
+  API.me().catch(()=>({loggedIn:false})).then(({loggedIn, email})=>{
+    if(loggedIn){
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('loggedInAs').textContent = email;
+      document.getElementById('userAvatar').textContent = (email||'?').charAt(0).toUpperCase();
+      initForm();
+      Promise.allSettled([watchLiveProducts(), watchLiveOrders()]).then(adminReady);
+      clearInterval(productPollInterval); clearInterval(orderPollInterval);
+      productPollInterval = setInterval(watchLiveProducts, 15000);
+      orderPollInterval = setInterval(watchLiveOrders, 15000);
+    } else {
+      document.getElementById('lockScreen').style.display = 'flex';
+      adminReady();
+    }
+  });
+}
+checkAuthState();
+
+const VIEW_TITLES = {dashboard:'Tổng quan', products:'Sản phẩm', orders:'Đơn hàng', reviews:'Đánh giá', homepage:'Trang chủ'};
+function switchView(view){
+  document.querySelectorAll('.a-nav-item').forEach(el=> el.classList.toggle('active', el.dataset.view===view));
+  document.querySelectorAll('.a-view').forEach(el=> el.classList.toggle('active', el.id==='view-'+view));
+  document.getElementById('pageTitle').textContent = VIEW_TITLES[view];
+  document.getElementById('sidebar').classList.remove('open');
+  aPlayViewAnim(view);
+  if(view==='orders' || view==='dashboard') setTimeout(clearUnseenOrders, 1500);
+  if(view==='reviews') renderReviewList();
+  if(view==='homepage') loadHomepageContent();
+}
+
+function openProductDrawer(){
+  document.getElementById('drawerBg').classList.add('show');
+  document.getElementById('productDrawer').classList.add('show');
+  const b = document.getElementById('pfBody'); if(b) b.scrollTop = 0;
+  document.querySelectorAll('#pfSteps a').forEach(x=>x.classList.toggle('active', x.dataset.step==='1'));
+  pfUpdate();
+}
+function closeProductDrawer(){
+  document.getElementById('drawerBg').classList.remove('show');
+  document.getElementById('productDrawer').classList.remove('show');
+  resetForm();
+}
+
+function toggleOrderField(checkboxId, rowId){
+  document.getElementById(rowId).style.display = document.getElementById(checkboxId).checked ? 'block' : 'none';
+}
+
+function initForm(){
+  document.getElementById('catChecks').innerHTML = CATS.map(c=>`
+    <label class="a-checkpill"><input type="checkbox" value="${c.id}" class="catCheck">${c.name}</label>
+  `).join('');
+  document.getElementById('collectionChecks').innerHTML = COLLECTIONS.map(c=>`
+    <label class="a-checkpill"><input type="checkbox" value="${c.id}" class="collectionCheck">${c.name}</label>
+  `).join('');
+  document.getElementById('patternChecks').innerHTML = PATTERNS.map(c=>`
+    <label class="a-checkpill"><input type="checkbox" value="${c.id}" class="patternCheck">${c.name}</label>
+  `).join('');
+  document.getElementById('colorChecks').innerHTML = COLORS.map(c=>`
+    <label class="a-checkpill"><input type="checkbox" value="${c.id}" class="colorCheck"><span class="a-swatch-dot" style="background:${c.hex};"></span>${c.name}</label>
+  `).join('');
+  document.getElementById('sizeChecks').innerHTML = SIZES.map(s=>`
+    <div class="a-size-item">
+      <label class="a-checkpill"><input type="checkbox" value="${s}" class="sizeCheck" checked onchange="syncSoldOutForSize('${s}')">${s}</label>
+      <label class="a-checkpill a-checkpill-danger" id="soldOutWrap_${s}"><input type="checkbox" value="${s}" class="soldOutCheck">Hết hàng</label>
+    </div>
+  `).join('');
+}
+
+/* Bỏ tick 1 size ("kích cỡ có sẵn") thì size đó coi như không bán — khoá luôn ô "Hết hàng"
+   tương ứng lại (không cho tick vì vô nghĩa: size đã không bán thì không cần đánh dấu hết
+   hàng nữa) để 2 nhóm tick không còn dẫm chân/xung đột ý nghĩa với nhau như trước. */
+function syncSoldOutForSize(s){
+  const sizeCb = document.querySelector(`.sizeCheck[value="${s}"]`);
+  const wrap = document.getElementById('soldOutWrap_'+s);
+  if(!sizeCb || !wrap) return;
+  const soldOutCb = wrap.querySelector('.soldOutCheck');
+  if(sizeCb.checked){
+    soldOutCb.disabled = false;
+    wrap.classList.remove('a-checkpill-disabled');
+  } else {
+    soldOutCb.checked = false;
+    soldOutCb.disabled = true;
+    wrap.classList.add('a-checkpill-disabled');
+  }
+}
+
+/* ============ ẢNH SẢN PHẨM (tối đa 10 ảnh) ============ */
+function handleImgUpload(e){
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if(!files.length) return;
+  const remaining = MAX_IMAGES - imageItems.length;
+  if(remaining <= 0){ showToast(`Đã đạt tối đa ${MAX_IMAGES} ảnh`); return; }
+  const toAdd = files.slice(0, remaining);
+  if(files.length > remaining) showToast(`Chỉ thêm được ${remaining} ảnh nữa (tối đa ${MAX_IMAGES})`);
+  toAdd.forEach(file=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      imageItems.push({source:'file', file, previewSrc:reader.result});
+      renderImgGrid();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function removeImgItem(idx){ imageItems.splice(idx,1); renderImgGrid(); }
+function renderImgGrid(){
+  document.getElementById('imgCountLabel').textContent = `(${imageItems.length}/${MAX_IMAGES})`;
+  document.getElementById('imgGrid').innerHTML = imageItems.map((it,i)=>`
+    <div class="media-item">
+      <img src="${it.previewSrc || it.url}">
+      ${i===0?'<div class="cover-tag">Ảnh bìa</div>':''}
+      <button class="remove-x" onclick="removeImgItem(${i})">✕</button>
+    </div>
+  `).join('');
+  document.getElementById('imgDropText').textContent = imageItems.length
+    ? 'Bấm để thêm ảnh khác'
+    : 'Bấm để chọn ảnh từ máy (chọn nhiều ảnh cùng lúc được)';
+}
+
+/* ============ VIDEO SẢN PHẨM (tối đa 5 video: file tải lên + link dán) ============ */
+function handleVideoUpload(e){
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if(!files.length) return;
+  const remaining = MAX_VIDEOS - videoItems.length;
+  if(remaining <= 0){ showToast(`Đã đạt tối đa ${MAX_VIDEOS} video`); return; }
+  let added = 0;
+  for(const file of files){
+    if(added >= remaining) break;
+    const sizeMB = file.size / (1024*1024);
+    if(sizeMB > MAX_VIDEO_MB){ showToast(`Video "${file.name}" quá lớn (${sizeMB.toFixed(1)}MB) — bỏ qua`); continue; }
+    videoItems.push({source:'file', file, previewSrc:URL.createObjectURL(file)});
+    added++;
+  }
+  if(files.length > remaining) showToast(`Chỉ thêm được ${remaining} video nữa (tối đa ${MAX_VIDEOS})`);
+  renderVideoGrid();
+}
+function removeVideoItem(idx){ videoItems.splice(idx,1); renderVideoGrid(); }
+function syncVideoUrlTextarea(){
+  // Xóa các mục 'url' cũ rồi thêm lại theo nội dung textarea hiện tại (giữ nguyên thứ tự file/existing)
+  videoItems = videoItems.filter(it=>it.source!=='url');
+  const lines = document.getElementById('fVideoUrls').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const remaining = MAX_VIDEOS - videoItems.length;
+  lines.slice(0, remaining).forEach(url=> videoItems.push({source:'url', url}));
+  renderVideoGrid(true);
+}
+function renderVideoGrid(skipTextareaSync){
+  document.getElementById('videoCountLabel').textContent = `(${videoItems.length}/${MAX_VIDEOS})`;
+  document.getElementById('videoGrid').innerHTML = videoItems.map((it,i)=>{
+    if(it.source==='url'){
+      return `<div class="media-item"><div class="play-badge" style="position:static; height:100%; background:var(--a-accent-soft); color:var(--a-ink-soft); font-size:11px; text-align:center; padding:8px; word-break:break-all;">🔗 Link</div><button class="remove-x" onclick="removeVideoItem(${i})">✕</button></div>`;
+    }
+    return `<div class="media-item"><video src="${it.previewSrc || it.url}" muted></video><div class="play-badge">▶</div><button class="remove-x" onclick="removeVideoItem(${i})">✕</button></div>`;
+  }).join('');
+  document.getElementById('videoDropText').textContent = videoItems.filter(i=>i.source!=='url').length
+    ? 'Bấm để thêm video khác'
+    : `Bấm để tải video từ máy (mỗi video tối đa ${MAX_VIDEO_MB}MB, chọn nhiều được)`;
+  if(!skipTextareaSync){
+    document.getElementById('fVideoUrls').value = videoItems.filter(it=>it.source==='url').map(it=>it.url).join('\n');
+  }
+}
+async function saveProduct(){
+  const name = document.getElementById('fName').value.trim();
+  const price = +document.getElementById('fPrice').value;
+  const oldPrice0 = +document.getElementById('fOldPrice').value || 0;
+  if(!name){ showToast('Vui lòng nhập tên sản phẩm'); return; }
+  if(!price){ showToast('Vui lòng nhập giá bán'); return; }
+  if(oldPrice0 && oldPrice0 <= price){ showToast('Giá gốc phải lớn hơn giá bán để tính khuyến mãi'); return; }
+  if(imageItems.length===0){ showToast('Vui lòng chọn ít nhất 1 ảnh sản phẩm'); return; }
+
+  const colors = Array.from(document.querySelectorAll('.colorCheck:checked')).map(c=>c.value);
+  const sizes = Array.from(document.querySelectorAll('.sizeCheck:checked')).map(c=>c.value);
+  const cats = Array.from(document.querySelectorAll('.catCheck:checked')).map(c=>c.value);
+  const collections = Array.from(document.querySelectorAll('.collectionCheck:checked')).map(c=>c.value);
+  const patterns = Array.from(document.querySelectorAll('.patternCheck:checked')).map(c=>c.value);
+  const soldOut = Array.from(document.querySelectorAll('.soldOutCheck:checked')).map(c=>c.value);
+  if(colors.length===0){ showToast('Chọn ít nhất 1 màu sắc'); return; }
+  if(sizes.length===0){ showToast('Chọn ít nhất 1 kích cỡ'); return; }
+  if(cats.length===0){ showToast('Chọn ít nhất 1 danh mục'); return; }
+
+  const saveBtn = document.getElementById('saveBtn');
+  const status = document.getElementById('saveStatus');
+  const originalBtnText = saveBtn.textContent;
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = `<span class="a-spinner"></span> Đang xử lý...`;
+
+  try{
+    // ============ TẢI TẤT CẢ ẢNH MỚI LÊN R2 (ảnh cũ giữ nguyên URL) ============
+    const images = [];
+    for(let i=0; i<imageItems.length; i++){
+      const it = imageItems[i];
+      if(it.source==='existing'){ images.push(it.url); continue; }
+      status.textContent = `Đang tải ảnh ${i+1}/${imageItems.length}...`;
+      const res = await API.uploadFile(it.file);
+      images.push(res.url);
+    }
+
+    // ============ TẢI TẤT CẢ VIDEO MỚI LÊN R2 (video cũ/link YouTube giữ nguyên) ============
+    const videos = [];
+    for(let i=0; i<videoItems.length; i++){
+      const it = videoItems[i];
+      if(it.source==='existing' || it.source==='url'){ videos.push(it.url); continue; }
+      const res = await API.uploadFile(it.file, pct=>{
+        status.textContent = `Đang tải video ${i+1}/${videoItems.length}... ${pct}%`;
+      });
+      videos.push(res.url);
+    }
+
+    const oldPrice = +document.getElementById('fOldPrice').value || null;
+    const product = {
+      id: editingId || undefined,
+      code: document.getElementById('fCode').value.trim() || null,
+      name,
+      nameEn: document.getElementById('fNameEn').value.trim() || null,
+      desc: document.getElementById('fDesc').value.trim() || null,
+      descEn: document.getElementById('fDescEn').value.trim() || null,
+      material: document.getElementById('fMaterial').value.trim() || null,
+      materialEn: document.getElementById('fMaterialEn').value.trim() || null,
+      images,
+      videos,
+      cats,
+      collections,
+      patterns,
+      price, oldPrice,
+      badge: oldPrice ? 'sale' : (document.getElementById('fIsNew').checked ? 'new' : ''),
+      colors, sizes, soldOut,
+      stock: +document.getElementById('fStock').value || 0,
+      rating: 5.0, reviews: 0,
+      best:false, trend:false,
+      isNew: document.getElementById('fIsNew').checked,
+      isPreOrder: document.getElementById('fPreOrder').checked,
+      isHidden: document.getElementById('fHidden').checked,
+      reviewSourceId: pendingReviewSourceId,
+      featured: document.getElementById('fFeatured').checked,
+      featuredOrder: +document.getElementById('fFeaturedOrder').value || 0,
+      bestSeller: document.getElementById('fBestSeller').checked,
+      bestSellerOrder: +document.getElementById('fBestSellerOrder').value || 0
+    };
+
+    status.textContent = 'Đang lưu sản phẩm...';
+    await API.saveProduct(product);
+
+    showToast(editingId ? 'Đã cập nhật — thay đổi hiện ngay trên web' : 'Đã đăng sản phẩm — hiện ngay trên web cho mọi khách hàng');
+    closeProductDrawer();
+    watchLiveProducts();
+  }catch(err){
+    console.error(err);
+    showToast('Lỗi: ' + err.message);
+  }finally{
+    saveBtn.disabled = false;
+    saveBtn.textContent = originalBtnText;
+    status.textContent = '';
+  }
+}
+
+function resetForm(){
+  editingId = null;
+  pendingReviewSourceId = null;
+  imageItems = [];
+  videoItems = [];
+  document.getElementById('formTitle').textContent = 'Thêm sản phẩm mới';
+  document.getElementById('saveBtn').textContent = '+ Đăng sản phẩm lên web';
+  document.getElementById('fCode').value = '';
+  document.getElementById('fName').value = '';
+  document.getElementById('fNameEn').value = '';
+  document.getElementById('fDesc').value = '';
+  document.getElementById('fDescEn').value = '';
+  document.getElementById('fMaterial').value = '';
+  document.getElementById('fMaterialEn').value = '';
+  document.getElementById('fPrice').value = '';
+  document.getElementById('fOldPrice').value = '';
+  updatePricePreview();
+  document.getElementById('fStock').value = 10;
+  document.getElementById('fIsNew').checked = false;
+  document.getElementById('fPreOrder').checked = false;
+  document.getElementById('fHidden').checked = false;
+  document.getElementById('fFeatured').checked = false;
+  document.getElementById('fFeaturedOrder').value = 0;
+  document.getElementById('fBestSeller').checked = false;
+  document.getElementById('fBestSellerOrder').value = 0;
+  toggleOrderField('fFeatured','fFeaturedOrderRow');
+  toggleOrderField('fBestSeller','fBestSellerOrderRow');
+  renderImgGrid();
+  renderVideoGrid();
+  document.querySelectorAll('.colorCheck').forEach(c=>c.checked=false);
+  document.querySelectorAll('.sizeCheck').forEach(c=>c.checked=true);
+  document.querySelectorAll('.soldOutCheck').forEach(c=>{ c.checked=false; c.disabled=false; });
+  document.querySelectorAll('#sizeChecks .a-checkpill-danger').forEach(w=>w.classList.remove('a-checkpill-disabled'));
+  document.querySelectorAll('.catCheck').forEach(c=>c.checked=false);
+  document.querySelectorAll('.collectionCheck').forEach(c=>c.checked=false);
+  document.querySelectorAll('.patternCheck').forEach(c=>c.checked=false);
+}
+
+function editProduct(id){
+  const p = liveProducts.find(x=>x.id===id);
+  if(!p) return;
+  editingId = id;
+  pendingReviewSourceId = null; // sửa sản phẩm có sẵn — không liên quan gì tới việc Nhân bản
+  const imgList = (p.images && p.images.length) ? p.images : (p.img ? [p.img] : []);
+  imageItems = imgList.map(url=>({source:'existing', url}));
+  const vidList = (p.videos && p.videos.length) ? p.videos : (p.videoUrl ? [p.videoUrl] : []);
+  videoItems = vidList.map(url=>({source: (url.indexOf('/media/')>-1 ? 'existing' : 'url'), url}));
+  document.getElementById('formTitle').textContent = 'Sửa sản phẩm';
+  document.getElementById('saveBtn').textContent = '✓ Lưu thay đổi';
+  document.getElementById('fCode').value = p.code || '';
+  document.getElementById('fName').value = p.name || '';
+  document.getElementById('fNameEn').value = p.nameEn || '';
+  document.getElementById('fDesc').value = p.desc || '';
+  document.getElementById('fDescEn').value = p.descEn || '';
+  document.getElementById('fMaterial').value = p.material || '';
+  document.getElementById('fMaterialEn').value = p.materialEn || '';
+  document.querySelectorAll('.catCheck').forEach(c=> c.checked = (p.cats && p.cats.length ? p.cats : [p.cat]).includes(c.value));
+  document.querySelectorAll('.collectionCheck').forEach(c=> c.checked = (p.collections||[]).includes(c.value));
+  document.querySelectorAll('.patternCheck').forEach(c=> c.checked = (p.patterns||[]).includes(c.value));
+  document.getElementById('fPrice').value = p.price;
+  document.getElementById('fOldPrice').value = p.oldPrice || '';
+  updatePricePreview();
+  document.getElementById('fStock').value = p.stock;
+  document.getElementById('fIsNew').checked = !!p.isNew;
+  document.getElementById('fPreOrder').checked = !!p.isPreOrder;
+  document.getElementById('fHidden').checked = !!p.isHidden;
+  document.getElementById('fFeatured').checked = !!p.featured;
+  document.getElementById('fFeaturedOrder').value = p.featuredOrder || 0;
+  document.getElementById('fBestSeller').checked = !!p.bestSeller;
+  document.getElementById('fBestSellerOrder').value = p.bestSellerOrder || 0;
+  toggleOrderField('fFeatured','fFeaturedOrderRow');
+  toggleOrderField('fBestSeller','fBestSellerOrderRow');
+  renderImgGrid();
+  renderVideoGrid();
+  document.querySelectorAll('.colorCheck').forEach(c=> c.checked = (p.colors||[]).includes(c.value));
+  document.querySelectorAll('.sizeCheck').forEach(c=> c.checked = (p.sizes||[]).includes(c.value));
+  SIZES.forEach(s=>{
+    syncSoldOutForSize(s); // khoá/mở ô "Hết hàng" đúng theo size có bán hay không, trước khi gán giá trị
+    const soldOutCb = document.querySelector(`.soldOutCheck[value="${s}"]`);
+    if(soldOutCb && !soldOutCb.disabled) soldOutCb.checked = (p.soldOut||[]).includes(s);
+  });
+  openProductDrawer();
+}
+
+/* Nhân bản 1 sản phẩm — sao chép TOÀN BỘ dữ liệu (tên, mô tả, chất liệu, ảnh, video, màu,
+   size...) sang 1 sản phẩm MỚI, để đỡ phải ngồi nhập lại từ đầu khi cần 1 phiên bản giá khác
+   cho quảng cáo Chuyển đổi. Tự động: (1) thêm "(Bản sao)" vào tên cho dễ phân biệt trong danh
+   sách, (2) TỰ TICK SẴN "Ẩn khỏi trang Tổng hợp sản phẩm" — đúng mục đích thường dùng nhất của
+   tính năng này (landing riêng, giá khác, không muốn lẫn vào catalog công khai). Chưa lưu ngay
+   — mở sẵn form để bạn xem lại/chỉnh giá trước khi bấm Lưu, tránh tạo nhầm sản phẩm rác nếu
+   đổi ý giữa chừng. */
+function duplicateProduct(id){
+  const p = liveProducts.find(x=>x.id===id);
+  if(!p) return;
+  editingId = null; // QUAN TRỌNG: để null → bấm Lưu sẽ tạo SẢN PHẨM MỚI, không đè lên bản gốc
+  // Tự động liên kết đánh giá với sản phẩm gốc — cùng 1 món hàng thật, bán giá khác nhau, nên
+  // thêm đánh giá ở bên nào cũng tự hiện ở cả 2 bên, admin không cần thêm tay 2 lần.
+  pendingReviewSourceId = p.id;
+  const imgList = (p.images && p.images.length) ? p.images : (p.img ? [p.img] : []);
+  imageItems = imgList.map(url=>({source:'existing', url}));
+  const vidList = (p.videos && p.videos.length) ? p.videos : (p.videoUrl ? [p.videoUrl] : []);
+  videoItems = vidList.map(url=>({source: (url.indexOf('/media/')>-1 ? 'existing' : 'url'), url}));
+  document.getElementById('formTitle').textContent = 'Nhân bản sản phẩm — kiểm tra lại giá trước khi lưu';
+  document.getElementById('saveBtn').textContent = '+ Đăng bản sao lên web';
+  document.getElementById('fCode').value = p.code ? (p.code + '-CD') : ''; // gợi ý mã mới, tránh trùng SKU với bản gốc — sửa lại nếu muốn
+  document.getElementById('fName').value = (p.name || '') + ' (Bản sao)';
+  document.getElementById('fNameEn').value = p.nameEn ? (p.nameEn + ' (Copy)') : '';
+  document.getElementById('fDesc').value = p.desc || '';
+  document.getElementById('fDescEn').value = p.descEn || '';
+  document.getElementById('fMaterial').value = p.material || '';
+  document.getElementById('fMaterialEn').value = p.materialEn || '';
+  document.querySelectorAll('.catCheck').forEach(c=> c.checked = (p.cats && p.cats.length ? p.cats : [p.cat]).includes(c.value));
+  document.querySelectorAll('.collectionCheck').forEach(c=> c.checked = (p.collections||[]).includes(c.value));
+  document.querySelectorAll('.patternCheck').forEach(c=> c.checked = (p.patterns||[]).includes(c.value));
+  document.getElementById('fPrice').value = p.price;
+  document.getElementById('fOldPrice').value = p.oldPrice || '';
+  updatePricePreview();
+  document.getElementById('fStock').value = p.stock;
+  document.getElementById('fIsNew').checked = !!p.isNew;
+  document.getElementById('fPreOrder').checked = !!p.isPreOrder;
+  document.getElementById('fHidden').checked = true; // tự tick sẵn — đúng mục đích thường dùng nhất
+  // Không sao chép cờ "Nổi bật"/"Bán chạy" của bản gốc — bản sao (thường dùng riêng cho
+  // quảng cáo) không nên tự nhiên xuất hiện ở các mục nổi bật/bán chạy trên trang chủ.
+  document.getElementById('fFeatured').checked = false;
+  document.getElementById('fFeaturedOrder').value = 0;
+  document.getElementById('fBestSeller').checked = false;
+  document.getElementById('fBestSellerOrder').value = 0;
+  toggleOrderField('fFeatured','fFeaturedOrderRow');
+  toggleOrderField('fBestSeller','fBestSellerOrderRow');
+  renderImgGrid();
+  renderVideoGrid();
+  document.querySelectorAll('.colorCheck').forEach(c=> c.checked = (p.colors||[]).includes(c.value));
+  document.querySelectorAll('.sizeCheck').forEach(c=> c.checked = (p.sizes||[]).includes(c.value));
+  SIZES.forEach(s=>{
+    syncSoldOutForSize(s);
+    const soldOutCb = document.querySelector(`.soldOutCheck[value="${s}"]`);
+    if(soldOutCb && !soldOutCb.disabled) soldOutCb.checked = (p.soldOut||[]).includes(s);
+  });
+  openProductDrawer();
+  showToast('Đã sao chép dữ liệu — chỉnh lại giá rồi bấm "Đăng bản sao lên web"');
+}
+
+/* Sao chép link riêng của 1 sản phẩm — dán vào ô "URL trang web" khi tạo quảng cáo Facebook/
+   TikTok/Google cho đúng sản phẩm đó, để khách bấm quảng cáo vào thẳng đúng sản phẩm thay vì
+   ra trang chủ chung chung. location.origin tự lấy đúng domain thật đang chạy (không hardcode). */
+function copyProductLink(id){
+  const url = `${location.origin}/?sp=${id}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url)
+      .then(()=> showToast('Đã sao chép link sản phẩm — dán vào Ads Manager'))
+      .catch(()=> prompt('Sao chép link sản phẩm này:', url));
+  } else {
+    prompt('Sao chép link sản phẩm này:', url);
+  }
+}
+
+async function deleteProduct(id){
+  if(!(await aConfirm('Sản phẩm sẽ biến mất khỏi web ngay lập tức. Nếu chỉ muốn tạm giấu, hãy dùng "Ẩn khỏi danh sách" ở bước 6 thay vì xoá.', {title:'Gỡ sản phẩm này khỏi web?', okText:'Gỡ khỏi web'}))) return;
+  try{
+    await API.deleteProduct(id);
+    showToast('Đã gỡ sản phẩm khỏi web');
+    watchLiveProducts();
+  }catch(err){ showToast('Lỗi: '+err.message); }
+}
+
+function watchLiveProducts(){
+  return API.getProducts().then(list=>{
+    liveProducts = list;
+    renderProductTable();
+    updateDashboardStats();
+    populateReviewProductDropdowns();
+  }).catch(err=>{ console.error(err); showToast('Không tải được danh sách sản phẩm: '+err.message); });
+}
+async function moveProductToEdge(id, toTop){
+  const idx = liveProducts.findIndex(p=>p.id===id);
+  if(idx<0) return;
+  // Đảm bảo mọi sản phẩm có sortOrder LIÊN TỤC theo đúng thứ tự hiện tại trước khi thao tác
+  // (phòng trường hợp dữ liệu cũ chưa từng dùng nút sắp xếp, các sortOrder có thể đang trùng
+  // nhau ở mức 0) — rồi mới cắt sản phẩm được chọn ra, đưa hẳn lên ĐẦU hoặc xuống CUỐI danh
+  // sách trong 1 lần bấm duy nhất — không cần bấm nhiều lần từng nấc một như trước.
+  liveProducts.forEach((p,i)=>{ p.sortOrder = i; });
+  const [item] = liveProducts.splice(idx, 1);
+  if(toTop) liveProducts.unshift(item); else liveProducts.push(item);
+  liveProducts.forEach((p,i)=>{ p.sortOrder = i; });
+  renderProductTable(); // phản hồi ngay trên giao diện, không cần chờ lưu xong
+  try{
+    await Promise.all(liveProducts.map(p=>API.saveProduct(p)));
+  }catch(err){
+    console.error(err);
+    showToast('Lỗi khi lưu thứ tự, vui lòng thử lại: ' + err.message);
+  }
+}
+
+function renderProductTable(){
+  const q = (document.getElementById('productSearch')?.value || '').trim().toLowerCase();
+  const list = q ? liveProducts.filter(p=> (p.name||'').toLowerCase().includes(q) || (p.code||'').toLowerCase().includes(q)) : liveProducts;
+  const el = document.getElementById('prodTable');
+  if(liveProducts.length===0){
+    el.innerHTML = `<tr><td class="a-empty">Chưa có sản phẩm nào. Bấm "+ Thêm sản phẩm" để bắt đầu.</td></tr>`;
+    return;
+  }
+  if(list.length===0){
+    el.innerHTML = `<tr><td class="a-empty">Không tìm thấy sản phẩm khớp "${q}".</td></tr>`;
+    return;
+  }
+  el.innerHTML = `<thead><tr><th style="width:70px;">Thứ tự</th><th></th><th>Sản phẩm</th><th>Mã SP</th><th>Danh mục</th><th>Bộ sưu tập</th><th>Giá</th><th>Tồn kho</th><th>Màu / Size</th><th></th></tr></thead>
+  <tbody>${list.map((p,idx)=>`
+    <tr>
+      <td>
+        ${!q ? `
+        <div class="a-order-btns">
+          <span class="a-order-index" style="display:block; text-align:center; font-weight:600; font-size:12px; color:var(--a-ink-soft); margin-bottom:3px;">#${idx+1}</span>
+          <button class="a-icon-btn" title="Đưa lên đầu danh sách" onclick="moveProductToEdge('${p.id}', true)" ${idx===0?'disabled':''}>▲</button>
+          <button class="a-icon-btn" title="Đưa xuống cuối danh sách" onclick="moveProductToEdge('${p.id}', false)" ${idx===list.length-1?'disabled':''}>▼</button>
+        </div>` : `<span style="font-size:11px; color:var(--a-ink-soft);">—</span>`}
+      </td>
+      <td><img class="a-thumb" src="${p.img}"></td>
+      <td>
+        <div style="font-weight:500;">${p.name}</div>
+        <div style="display:flex; gap:6px; margin-top:4px;">
+          ${p.badge==='new'?'<span class="a-pill a-pill-success">Mới</span>':''}
+          ${p.isPreOrder?'<span class="a-pill a-pill-neutral">Pre-order</span>':''}
+          ${p.isHidden?'<span class="a-pill a-pill-warn">Đã ẩn — chỉ vào qua link riêng</span>':''}
+          ${p.badge==='sale'?`<span class="a-pill a-pill-warn">Sale -${Math.round((1-p.price/p.oldPrice)*100)}%</span>`:''}
+          ${p.stock<=4?'<span class="a-pill a-pill-danger">Sắp hết hàng</span>':''}
+        </div>
+      </td>
+      <td>${p.code ? `<span class="a-pill a-pill-neutral">${p.code}</span>` : '<span style="color:var(--a-ink-soft); font-size:12px;">— chưa có —</span>'}</td>
+      <td>${(p.cats && p.cats.length ? p.cats : [p.cat]).map(catName).join(', ')}</td>
+      <td>${(p.collections && p.collections.length) ? p.collections.map(id=>(COLLECTIONS.find(c=>c.id===id)||{}).name||id).join(', ') : '<span style="color:var(--a-ink-soft); font-size:12px;">—</span>'}</td>
+      <td>${fmtVND(p.price)}${p.oldPrice?`<br><span class="a-price-old">${fmtVND(p.oldPrice)}</span>`:''}</td>
+      <td>${p.stock}</td>
+      <td>${(p.colors||[]).length} màu · ${(p.sizes||[]).join(', ')}</td>
+      <td>
+        <div class="a-row-actions">
+          <button class="a-icon-btn" title="Sao chép link sản phẩm (dùng cho quảng cáo)" onclick="copyProductLink('${p.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 007.07 0l2.83-2.83a5 5 0 00-7.07-7.07L11.5 4.5M14 11a5 5 0 00-7.07 0L4.1 13.83a5 5 0 007.07 7.07L12.5 19.5"/></svg>
+          </button>
+          <button class="a-icon-btn" title="Nhân bản sản phẩm (VD: tạo bản giá khác cho quảng cáo Chuyển đổi)" onclick="duplicateProduct('${p.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+          <button class="a-icon-btn" title="Sửa" onclick="editProduct('${p.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          </button>
+          <button class="a-icon-btn danger" title="Xóa" onclick="deleteProduct('${p.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6h16z"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('')}</tbody>`;
+}
+
+function watchLiveOrders(){
+  return API.getOrders().then(list=>{
+    detectNewOrders(list);
+    liveOrders = list;
+    renderOrderTable();
+    renderDashRecentOrders();
+    updateDashboardStats();
+  }).catch(err=>{ console.error(err); showToast('Không tải được đơn hàng: '+err.message); });
+}
+// Đơn lưu id nội bộ (UUID) của sản phẩm — hiện mã sản phẩm dễ đọc (V37, S26...) nếu tìm thấy
+function pidToCode(pid){
+  const p = liveProducts.find(x=>x.id===pid);
+  return p && p.code ? p.code : pid;
+}
+/* ============ THEO DÕI XỬ LÝ ĐƠN HÀNG ============
+   Luồng đơn COD: Chờ gọi → (Không nghe máy, đếm số lần gọi) → Đã xác nhận → Đang giao → Đã nhận hàng
+   cùng 2 nhánh Hoàn hàng / Huỷ. Lưu qua PATCH /api/orders (cần migration-add-order-status.sql).
+   - Nút tích nhanh trên từng dòng theo bước kế tiếp + ô chọn trạng thái đầy đủ
+   - Tab lọc theo trạng thái có số đếm, ô tìm kiếm, chọn nhiều đơn để đổi cùng lúc
+   - Cửa sổ chi tiết: ghi chú nội bộ, mẫu ghi chú bấm nhanh, lịch sử xử lý */
+const ORDER_STATUS = {
+  new:       {label:'Chờ gọi',        tone:'orange', icon:'☎'},
+  noanswer:  {label:'Không nghe máy', tone:'rose',   icon:'📵'},
+  confirmed: {label:'Đã xác nhận',    tone:'violet', icon:'✓'},
+  shipping:  {label:'Đang giao',      tone:'blue',   icon:'🚚'},
+  done:      {label:'Đã nhận hàng',   tone:'teal',   icon:'✔'},
+  returned:  {label:'Hoàn hàng',      tone:'slate',  icon:'↩'},
+  cancelled: {label:'Huỷ',            tone:'grey',   icon:'✕'}
+};
+// Nút tích nhanh: bước tiếp theo hợp lý của từng trạng thái
+const ORDER_NEXT = {
+  new:       [['confirmed','✓ Đã gọi · Chốt'], ['noanswer','📵 Không nghe']],
+  noanswer:  [['confirmed','✓ Chốt đơn'], ['noanswer','📵 Gọi lại không nghe']],
+  confirmed: [['shipping','🚚 Đã gửi hàng']],
+  shipping:  [['done','✔ Khách đã nhận'], ['returned','↩ Hoàn']],
+  done: [], returned: [], cancelled: []
+};
+const ORDER_QUICK_NOTES = ['Khách hẹn gọi lại sau', 'Khách đổi size/màu', 'Đã gửi qua GHTK', 'Đã gửi qua Viettel Post', 'Khách bom hàng', 'Khách đổi ý không lấy'];
+let orderFilter = 'all';
+const selectedOrders = new Set();
+let lastOrderSig = '';
+
+const escHTML = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const orderStatusOf = o => ORDER_STATUS[o.status] ? o.status : 'new';
+const isTodoOrder = o => ['new','noanswer'].includes(orderStatusOf(o));
+const zaloHref = ph => 'https://zalo.me/' + String(ph||'').replace(/[^\d]/g,'').replace(/^84/,'0');
+
+function statusPill(st, extra=''){
+  const m = ORDER_STATUS[st];
+  return `<span class="os-pill t-${m.tone}">${m.label}${extra}</span>`;
+}
+
+function orderRowHTML(o){
+  const st = orderStatusOf(o);
+  const time = o.createdAt ? new Date(o.createdAt) : null;
+  const items = (o.items||[]).map(i=>`${i.pid?`<span class="a-pill a-pill-neutral" style="margin-right:5px;">${escHTML(pidToCode(i.pid))}</span>`:''}${escHTML(i.name)} (${escHTML(i.color)}/${escHTML(i.size)}) ×${escHTML(i.qty)}`).join('<br>');
+  const utmTip = ['utmSource','utmMedium','utmCampaign','utmContent','utmTerm','fbclid','gclid','landingPage']
+    .filter(k=>o[k]).map(k=>`${k}: ${o[k]}`).join('\n');
+  const sourceLabel = o.utmSource
+    ? escHTML(`${o.utmSource}${o.utmContent ? ' / '+o.utmContent : ''}`)
+    : '<span style="color:var(--a-ink-soft);">Trực tiếp</span>';
+  // Đơn chờ gọi quá 2 giờ: viền đỏ cảnh báo
+  const late = isTodoOrder(o) && time && (Date.now()-time.getTime() > 2*3600e3);
+  const calls = o.callCount ? `<small class="os-calls">Đã gọi ${o.callCount} lần không nghe</small>` : '';
+  const next = (ORDER_NEXT[st]||[]).map(([to,label])=>`<button class="os-quick t-${ORDER_STATUS[to].tone}" onclick="setOrderStatus('${o.id}','${to}')">${label}</button>`).join('');
+  const options = Object.entries(ORDER_STATUS).map(([k,m])=>`<option value="${k}"${k===st?' selected':''}>${m.label}</option>`).join('');
+  const cls = [freshOrderIds.has(o.id)?'a-row-new':'', late?'os-late':'', selectedOrders.has(o.id)?'os-picked':'', ['done','returned','cancelled'].includes(st)?'os-closed':''].join(' ');
+  return `<tr class="${cls}" data-id="${escHTML(o.id)}">
+    <td class="os-chk"><input type="checkbox" ${selectedOrders.has(o.id)?'checked':''} onchange="toggleOrderPick('${o.id}', this.checked)" aria-label="Chọn đơn"></td>
+    <td><div style="font-weight:600;">${freshOrderIds.has(o.id)?'<span class="a-new-tag">MỚI</span> ':''}${escHTML(o.orderNo||o.id)}</div>
+      <small class="os-sub">${time?time.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'—'}</small>
+      <small class="os-sub${late?' os-late-txt':''}">${late?'⚠ chờ ':''}${timeAgo(time)}</small></td>
+    <td class="os-items">${items}</td>
+    <td class="os-cust"><b>${escHTML(o.name||'')}</b>
+      <span class="os-phone"><a href="tel:${escHTML(o.phone||'')}">${escHTML(o.phone||'')}</a><a class="os-zalo" href="${zaloHref(o.phone)}" target="_blank" rel="noopener" title="Nhắn Zalo">Zalo</a></span>
+      <small class="os-sub">${escHTML(o.address||'')}</small>
+      ${o.note?`<small class="os-cnote">Khách ghi: ${escHTML(o.note)}</small>`:''}</td>
+    <td style="font-weight:600; white-space:nowrap;">${fmtVND(o.subtotal)}</td>
+    <td${utmTip?` title="${escHTML(utmTip)}"`:''}>${sourceLabel}</td>
+    <td class="os-status">
+      <select class="os-select t-${ORDER_STATUS[st].tone}" onchange="setOrderStatus('${o.id}', this.value, this)" aria-label="Trạng thái đơn">${options}</select>
+      ${calls}
+      ${next?`<div class="os-quicks">${next}</div>`:''}
+      ${o.staffNote?`<small class="os-note" title="${escHTML(o.staffNote)}">📝 ${escHTML(o.staffNote)}</small>`:''}
+    </td>
+    <td class="os-act">
+      <button class="os-icon" onclick="openOrderDetail('${o.id}')" title="Ghi chú & lịch sử">📝</button>
+      <button class="a-btn-icon-del" onclick="deleteOrderRow('${o.id}')" title="Xoá đơn hàng">🗑</button>
+    </td>
+  </tr>`;
+}
+
+async function deleteOrderRow(id){
+  if(!(await aConfirm('Đơn hàng sẽ bị xoá vĩnh viễn, không thể khôi phục.', {title:'Xoá đơn hàng này?', okText:'Xoá đơn'}))) return;
+  try{
+    await API.deleteOrder(id);
+    showToast('Đã xoá đơn hàng');
+    selectedOrders.delete(id);
+    watchLiveOrders();
+  }catch(err){
+    showToast('Lỗi: '+err.message);
+  }
+}
+
+function setOrderFilter(f){
+  orderFilter = f;
+  if(typeof switchView === 'function' && !document.querySelector('#view-orders.active')) switchView('orders');
+  renderOrderTable(true);
+}
+
+function filteredOrders(){
+  const q = (document.getElementById('orderSearch')?.value || '').trim().toLowerCase();
+  return liveOrders.filter(o=>{
+    const st = orderStatusOf(o);
+    if(orderFilter==='todo' && !isTodoOrder(o)) return false;
+    if(orderFilter!=='all' && orderFilter!=='todo' && st!==orderFilter) return false;
+    if(q && ![o.orderNo,o.id,o.name,o.phone,o.address].some(v=>String(v||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+// force = true: vẽ lại dù dữ liệu không đổi (đổi tab, gõ tìm kiếm, vừa cập nhật)
+function renderOrderTable(force){
+  // Lần hỏi server định kỳ (15 giây) mà dữ liệu y hệt thì không vẽ lại — giữ nguyên ô đang chọn/đang mở
+  const sig = JSON.stringify(liveOrders.map(o=>[o.id,o.status,o.callCount,o.staffNote,freshOrderIds.has(o.id)]));
+  const fromPoll = force === undefined && !document.activeElement?.matches?.('#orderSearch');
+  if(fromPoll && sig === lastOrderSig && document.getElementById('orderTable').innerHTML) return;
+  lastOrderSig = sig;
+
+  // Thẻ số liệu
+  const count = {all: liveOrders.length, todo: 0};
+  Object.keys(ORDER_STATUS).forEach(k=>count[k]=0);
+  liveOrders.forEach(o=>{ const st=orderStatusOf(o); count[st]++; if(isTodoOrder(o)) count.todo++; });
+  document.getElementById('orderStatCount').textContent = liveOrders.length;
+  const revenue = liveOrders.filter(o=>!['returned','cancelled'].includes(orderStatusOf(o))).reduce((s,o)=>s+(o.subtotal||0),0);
+  document.getElementById('orderStatRevenue').textContent = fmtVND(revenue);
+  document.getElementById('orderStatTodo').textContent = count.todo;
+  const closed = count.done + count.returned;
+  document.getElementById('orderStatRate').textContent = closed ? Math.round(count.done*100/closed)+'%' : '—';
+
+  // Tab trạng thái
+  const tabs = [['all','Tất cả'],['todo','Cần gọi'], ...Object.entries(ORDER_STATUS).map(([k,m])=>[k,m.label])];
+  document.getElementById('orderTabs').innerHTML = tabs.map(([k,label])=>{
+    const tone = ORDER_STATUS[k] ? ORDER_STATUS[k].tone : (k==='todo'?'orange':'');
+    return `<button class="os-tab${orderFilter===k?' on':''}${k==='todo'&&count.todo?' hot':''}" onclick="setOrderFilter('${k}')">${tone?`<i class="os-dot t-${tone}"></i>`:''}${label}<em>${count[k]}</em></button>`;
+  }).join('');
+  document.getElementById('orderBulkStatus').innerHTML = Object.entries(ORDER_STATUS).map(([k,m])=>`<option value="${k}">Chuyển sang: ${m.label}</option>`).join('');
+
+  const el = document.getElementById('orderTable');
+  const list = filteredOrders();
+  if(liveOrders.length===0){ el.innerHTML = `<tr><td class="a-empty">Chưa có đơn hàng nào.</td></tr>`; refreshOrderBulk(); return; }
+  if(list.length===0){ el.innerHTML = `<tr><td class="a-empty">Không có đơn nào ở mục này.</td></tr>`; refreshOrderBulk(); return; }
+  const allPicked = list.every(o=>selectedOrders.has(o.id));
+  el.innerHTML = `<thead><tr><th class="os-chk"><input type="checkbox" ${allPicked?'checked':''} onchange="pickAllOrders(this.checked)" aria-label="Chọn tất cả"></th><th>Mã đơn</th><th>Sản phẩm</th><th>Khách hàng</th><th>Tổng tiền</th><th>Nguồn</th><th>Trạng thái</th><th></th></tr></thead>
+  <tbody>${list.map(o=>orderRowHTML(o)).join('')}</tbody>`;
+  refreshOrderBulk();
+}
+
+// Ghi kết quả server trả về vào liveOrders rồi vẽ lại
+function mergeOrderUpdates(updated){
+  updated.forEach(u=>{
+    const o = liveOrders.find(x=>x.id===u.id); if(!o) return;
+    o.status = u.status; o.callCount = u.callCount; o.history = u.history;
+    if(u.statusAt) o.statusAt = u.statusAt;
+    if(u.staffNote) o.staffNote = u.staffNote;
+  });
+  renderOrderTable(true);
+  if(typeof renderDashRecentOrders === 'function') renderDashRecentOrders();
+}
+
+async function setOrderStatus(id, status, selectEl){
+  const o = liveOrders.find(x=>x.id===id); if(!o) return;
+  const m = ORDER_STATUS[status];
+  if(['cancelled','returned'].includes(status) &&
+     !(await aConfirm(`Chuyển đơn ${o.orderNo||''} của ${o.name||'khách'} sang "${m.label}"?`, {title:`${m.label} đơn này?`, okText:m.label}))){
+    if(selectEl) selectEl.value = orderStatusOf(o);
+    return;
+  }
+  const row = document.querySelector(`#orderTable tr[data-id="${CSS.escape(id)}"]`);
+  row?.classList.add('os-saving');
+  try{
+    const r = await API.updateOrders([id], status);
+    mergeOrderUpdates(r.updated||[]);
+    const after = document.querySelector(`#orderTable tr[data-id="${CSS.escape(id)}"]`);
+    after?.classList.add('os-flash');
+    showToast(status==='noanswer' ? `📵 Đã ghi: ${o.name||'khách'} không nghe máy (lần ${o.callCount})` : `${m.icon} ${o.orderNo||''} → ${m.label}`);
+  }catch(err){
+    row?.classList.remove('os-saving');
+    if(selectEl) selectEl.value = orderStatusOf(o);
+    showToast('Lỗi: '+err.message);
+  }
+}
+
+// ---- Chọn nhiều đơn ----
+function toggleOrderPick(id, on){ on ? selectedOrders.add(id) : selectedOrders.delete(id); document.querySelector(`#orderTable tr[data-id="${CSS.escape(id)}"]`)?.classList.toggle('os-picked', on); refreshOrderBulk(); }
+function pickAllOrders(on){ filteredOrders().forEach(o=> on ? selectedOrders.add(o.id) : selectedOrders.delete(o.id)); renderOrderTable(true); }
+function clearOrderSelection(){ selectedOrders.clear(); renderOrderTable(true); }
+function refreshOrderBulk(){
+  // Bỏ các đơn đã bị xoá khỏi danh sách chọn
+  [...selectedOrders].forEach(id=>{ if(!liveOrders.some(o=>o.id===id)) selectedOrders.delete(id); });
+  const bar = document.getElementById('orderBulk');
+  bar.hidden = selectedOrders.size===0;
+  document.getElementById('orderBulkN').textContent = selectedOrders.size;
+}
+async function applyBulkOrderStatus(){
+  const status = document.getElementById('orderBulkStatus').value;
+  const ids = [...selectedOrders];
+  if(!ids.length) return;
+  const m = ORDER_STATUS[status];
+  if(!(await aConfirm(`Chuyển ${ids.length} đơn đã chọn sang "${m.label}"?`, {title:'Đổi trạng thái hàng loạt', okText:'Áp dụng', danger:['cancelled','returned'].includes(status)}))) return;
+  try{
+    const r = await API.updateOrders(ids, status);
+    selectedOrders.clear();
+    mergeOrderUpdates(r.updated||[]);
+    showToast(`Đã chuyển ${(r.updated||[]).length} đơn sang "${m.label}"`);
+  }catch(err){ showToast('Lỗi: '+err.message); }
+}
+
+// ---- Cửa sổ chi tiết: ghi chú + lịch sử ----
+function openOrderDetail(id){
+  const o = liveOrders.find(x=>x.id===id); if(!o) return;
+  const st = orderStatusOf(o);
+  const fmt = t => t ? new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+  const hist = [...(o.history||[])].reverse().map(h=>`<li class="${h.s?'t-'+(ORDER_STATUS[h.s]||{}).tone:'t-note'}"><i></i><div>
+      <p>${h.s ? `${h.from&&h.from!==h.s?statusPill(h.from)+' → ':''}${statusPill(h.s)}` : '📝 Thêm ghi chú'}</p>
+      ${h.note?`<blockquote>${escHTML(h.note)}</blockquote>`:''}
+      <small>${fmt(h.at)} · ${timeAgo(new Date(h.at))}</small></div></li>`).join('');
+  const wrap = document.createElement('div');
+  wrap.className = 'os-modal-bg';
+  wrap.innerHTML = `<div class="os-modal" role="dialog" aria-label="Chi tiết đơn hàng">
+    <button class="os-x" aria-label="Đóng">✕</button>
+    <div class="os-m-head"><div><h3>Đơn ${escHTML(o.orderNo||o.id)}</h3><small>${fmt(o.createdAt)} · ${fmtVND(o.subtotal)}</small></div>${statusPill(st)}</div>
+    <div class="os-m-cust"><div><b>${escHTML(o.name||'')}</b><span>${escHTML(o.phone||'')}</span><small>${escHTML(o.address||'')}</small></div>
+      <div class="os-m-cta"><a class="a-btn a-btn-primary" href="tel:${escHTML(o.phone||'')}">📞 Gọi</a><a class="a-btn" href="${zaloHref(o.phone)}" target="_blank" rel="noopener">Zalo</a></div></div>
+    <label class="os-m-lbl">Trạng thái</label>
+    <div class="os-m-status">${Object.entries(ORDER_STATUS).map(([k,m])=>`<label class="t-${m.tone}"><input type="radio" name="osSt" value="${k}"${k===st?' checked':''}><span>${m.label}</span></label>`).join('')}</div>
+    <label class="os-m-lbl" for="osNote">Ghi chú <small>(khách không thấy)</small></label>
+    <div class="os-m-quick">${ORDER_QUICK_NOTES.map(t=>`<button type="button">${t}</button>`).join('')}</div>
+    <textarea id="osNote" rows="3" maxlength="1000" placeholder="VD: Khách hẹn 5h chiều gọi lại, mã vận đơn GHTK S123…"></textarea>
+    <button class="a-btn a-btn-primary os-m-save">Lưu cập nhật</button>
+    <label class="os-m-lbl">Lịch sử</label>
+    <ol class="os-hist">${hist}<li class="t-start"><i></i><div><p>🛍 Khách đặt đơn trên website</p><small>${fmt(o.createdAt)} · ${timeAgo(o.createdAt?new Date(o.createdAt):null)}</small></div></li></ol>
+  </div>`;
+  const close = ()=>{ wrap.classList.remove('show'); setTimeout(()=>wrap.remove(), 200); document.removeEventListener('keydown', onKey); };
+  const onKey = e=>{ if(e.key==='Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  wrap.addEventListener('click', e=>{ if(e.target===wrap) close(); });
+  wrap.querySelector('.os-x').onclick = close;
+  const note = wrap.querySelector('#osNote');
+  wrap.querySelectorAll('.os-m-quick button').forEach(b=> b.onclick = ()=>{ note.value = note.value.trim() ? note.value.trim()+'. '+b.textContent : b.textContent; note.focus(); });
+  wrap.querySelector('.os-m-save').onclick = async (e)=>{
+    const to = wrap.querySelector('input[name=osSt]:checked')?.value;
+    const text = note.value.trim();
+    const changed = to && to !== st;
+    if(!changed && !text){ showToast('Chọn trạng thái khác hoặc nhập ghi chú'); return; }
+    if(changed && ['cancelled','returned'].includes(to) && !(await aConfirm(`Chuyển đơn sang "${ORDER_STATUS[to].label}"?`, {title:'Xác nhận', okText:ORDER_STATUS[to].label}))) return;
+    e.target.disabled = true;
+    try{
+      const r = await API.updateOrders([id], changed ? to : '', text);
+      mergeOrderUpdates(r.updated||[]);
+      showToast('Đã lưu cập nhật đơn hàng');
+      close();
+    }catch(err){ showToast('Lỗi: '+err.message); e.target.disabled = false; }
+  };
+  document.body.appendChild(wrap);
+  requestAnimationFrame(()=>wrap.classList.add('show'));
+}
+
+function timeAgo(date){
+  if(!date) return '—';
+  const diffSec = Math.floor((Date.now() - date.getTime())/1000);
+  if(diffSec < 60) return 'Vừa xong';
+  if(diffSec < 3600) return Math.floor(diffSec/60)+' phút trước';
+  if(diffSec < 86400) return Math.floor(diffSec/3600)+' giờ trước';
+  if(diffSec < 2592000) return Math.floor(diffSec/86400)+' ngày trước';
+  return date.toLocaleDateString('vi-VN');
+}
+function renderDashRecentOrders(){
+  const el = document.getElementById('dashRecentOrdersList');
+  const sub = document.getElementById('recentOrdersSub');
+  if(liveOrders.length===0){
+    sub.textContent = 'Chưa có đơn hàng nào';
+    el.innerHTML = `<div class="a-empty">Đơn hàng khách đặt sẽ hiện ở đây theo thời gian thực.</div>`;
+    return;
+  }
+  const recent = liveOrders.slice(0,5);
+  sub.textContent = `${recent.length} đơn gần đây nhất trong tổng số ${liveOrders.length} đơn`;
+  el.innerHTML = recent.map(o=>{
+    const date = o.createdAt ? new Date(o.createdAt) : null;
+    const initial = (o.name||'?').trim().charAt(0).toUpperCase();
+    const itemCount = (o.items||[]).reduce((s,i)=>s+(i.qty||1),0);
+    return `<div class="a-activity-row">
+      <div class="a-activity-avatar">${initial}</div>
+      <div class="a-activity-body">
+        <div class="a-activity-title">${o.name||'Khách hàng'} · ${o.orderNo||o.id}</div>
+        <div class="a-activity-meta">${itemCount} sản phẩm · ${o.phone||''}</div>
+      </div>
+      <div class="a-activity-right">
+        <div class="a-activity-amount">${fmtVND(o.subtotal)}</div>
+        <div class="a-activity-time">${timeAgo(date)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updateDashboardStats(){
+  aCountUp(document.getElementById('dashProductCount'), String(liveProducts.length));
+  aCountUp(document.getElementById('dashOrderCount'), String(liveOrders.length));
+  const revenue = liveOrders.reduce((s,o)=>s+(o.subtotal||0),0);
+  aCountUp(document.getElementById('dashRevenue'), fmtVND(revenue));
+  const avg = liveOrders.length ? Math.round(revenue/liveOrders.length) : 0;
+  aCountUp(document.getElementById('dashAvgOrder'), fmtVND(avg));
+  renderDashExtras();
+}
+/* ============ BIỂU ĐỒ TRANG TỔNG QUAN ============
+   Toàn bộ số liệu tính trực tiếp từ liveOrders/liveProducts (dữ liệu thật trong D1) —
+   không có số mẫu. Biểu đồ dùng Chart.js; nếu thư viện chưa tải được (mất mạng CDN) thì
+   chỉ bỏ qua phần biểu đồ, các thẻ số liệu và danh sách vẫn hoạt động bình thường. */
+const DASH_COLORS = { violet:'#9A55FF', cyan:'#3EA6F2', orange:'#FE9C7A', rose:'#FE7096', green:'#1BCFB4', slate:'#94A3B8' };
+const dashCharts = {};
+function dashChart(id, config){
+  if(typeof Chart === 'undefined') return;
+  const el = document.getElementById(id); if(!el) return;
+  if(dashCharts[id]){ dashCharts[id].data = config.data; dashCharts[id].update('none'); return; }
+  dashCharts[id] = new Chart(el, config);
+}
+function shortVND(v){
+  if(v >= 1e9) return (v/1e9).toFixed(1).replace('.0','')+' tỷ';
+  if(v >= 1e6) return (v/1e6).toFixed(1).replace('.0','')+'tr';
+  if(v >= 1e3) return Math.round(v/1e3)+'k';
+  return String(v);
+}
+function orderSourceName(o){
+  const s = (o.utmSource||'').toLowerCase();
+  if(!s) return o.fbclid ? 'Facebook' : (o.gclid ? 'Google' : 'Trực tiếp');
+  if(/fb|facebook|meta|ig|instagram/.test(s)) return 'Facebook';
+  if(/tiktok|tt/.test(s)) return 'TikTok';
+  if(/google|gg|adwords/.test(s)) return 'Google';
+  if(/zalo/.test(s)) return 'Zalo';
+  return o.utmSource;
+}
+function renderDashExtras(){
+  const now = new Date();
+  const dayKey = d => d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const orders = liveOrders.filter(o=>o.createdAt).map(o=>({...o, _d:new Date(o.createdAt)}));
+
+  // --- Phụ đề thẻ số liệu ---
+  const visible = liveProducts.filter(p=>!p.isHidden).length;
+  document.getElementById('dashProductSub').textContent = `${visible} hiển thị · ${liveProducts.length-visible} ẩn`;
+  const todayOrders = orders.filter(o=>dayKey(o._d)===dayKey(now));
+  document.getElementById('dashOrderSub').textContent = `${todayOrders.length} đơn hôm nay`;
+  const monthRev = orders.filter(o=>o._d.getMonth()===now.getMonth() && o._d.getFullYear()===now.getFullYear()).reduce((s,o)=>s+(o.subtotal||0),0);
+  document.getElementById('dashRevenueSub').textContent = `${fmtVND(monthRev)} trong tháng này`;
+
+  // --- Nguồn đơn hàng: bảng xếp hạng (dễ đọc hơn biểu đồ tròn) ---
+  const SRC_META = {
+    'Facebook':{c:'#4F7DF3', bg:'#E8EEFE', i:'f'}, 'TikTok':{c:'#23232F', bg:'#ECECF1', i:'♪'},
+    'Google':{c:'#EA4C3B', bg:'#FDEBE9', i:'G'}, 'Zalo':{c:'#0A84FF', bg:'#E5F1FF', i:'Z'},
+    'Trực tiếp':{c:'#9A55FF', bg:'#F1E9FF', i:'↗'}
+  };
+  const bySrc = {};
+  orders.forEach(o=>{ const k=orderSourceName(o); bySrc[k]=bySrc[k]||{n:0,rev:0}; bySrc[k].n++; bySrc[k].rev+=(o.subtotal||0); });
+  const srcEntries = Object.entries(bySrc).sort((a,b)=>b[1].n-a[1].n);
+  const total = orders.length || 1;
+  const maxN = srcEntries.length ? srcEntries[0][1].n : 1;
+  document.getElementById('dashSourceTop').innerHTML = srcEntries.length
+    ? `<span>Kênh mang về nhiều đơn nhất</span><b>${srcEntries[0][0]}</b><em>${Math.round(srcEntries[0][1].n*100/total)}% tổng đơn</em>`
+    : '<span>Chưa có đơn hàng nào</span>';
+  document.getElementById('dashSources').innerHTML = srcEntries.length ? srcEntries.map(([name,v],i)=>{
+    const m = SRC_META[name] || {c:'#FE7096', bg:'#FFEAF0', i:name.charAt(0).toUpperCase()};
+    const pct = Math.round(v.n*100/total);
+    return `<div class="a-src-row" style="--d:${i*80}ms">
+      <span class="a-src-ic" style="background:${m.bg}; color:${m.c}">${m.i}</span>
+      <div class="a-src-mid">
+        <div class="a-src-line"><b>${name}</b><span>${v.n} đơn · ${pct}%</span></div>
+        <div class="a-src-bar"><i style="width:${Math.max(4,Math.round(v.n*100/maxN))}%; background:${m.c}"></i></div>
+      </div>
+      <div class="a-src-rev">${shortVND(v.rev)}<small>doanh thu</small></div>
+    </div>`;
+  }).join('') : '<div class="a-empty">Đơn đầu tiên sẽ hiện ở đây.</div>';
+  document.getElementById('chartSourceFoot').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Nhận diện nguồn qua link quảng cáo có gắn UTM · ${orders.length} đơn`;
+
+  // --- 14 ngày qua (đường: số đơn + doanh thu) ---
+  const days = [];
+  for(let i=13;i>=0;i--){ const d=new Date(now); d.setHours(0,0,0,0); d.setDate(d.getDate()-i); days.push(d); }
+  const cnt = days.map(d=>orders.filter(o=>dayKey(o._d)===dayKey(d)).length);
+  const rev = days.map(d=>orders.filter(o=>dayKey(o._d)===dayKey(d)).reduce((s,o)=>s+(o.subtotal||0),0));
+  dashChart('chartDaily', {
+    type:'line',
+    data:{ labels: days.map(d=>d.getDate()+'/'+(d.getMonth()+1)), datasets:[
+      { label:'Doanh thu', data:rev, yAxisID:'y', borderColor:DASH_COLORS.violet, backgroundColor:'rgba(154,85,255,.14)', fill:true, tension:.4, pointRadius:0, pointHoverRadius:4, borderWidth:2 },
+      { label:'Số đơn', data:cnt, yAxisID:'y1', borderColor:DASH_COLORS.rose, backgroundColor:'rgba(254,112,150,.10)', fill:true, tension:.4, pointRadius:0, pointHoverRadius:4, borderWidth:2 }
+    ]},
+    options:{ maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
+      plugins:{ legend:{ position:'bottom', labels:{ usePointStyle:true, boxWidth:8, font:{size:11.5} } },
+        tooltip:{ callbacks:{ label:c=> c.dataset.yAxisID==='y' ? ` Doanh thu: ${fmtVND(c.raw)}` : ` Số đơn: ${c.raw}` } } },
+      scales:{ x:{ grid:{display:false}, ticks:{font:{size:11}} },
+        y:{ position:'left', beginAtZero:true, grid:{color:'#EEF0F4'}, ticks:{ callback:v=>shortVND(v), font:{size:11} } },
+        y1:{ position:'right', beginAtZero:true, grid:{display:false}, ticks:{ precision:0, font:{size:11} } } } }
+  });
+  const sum14 = cnt.reduce((a,b)=>a+b,0);
+  document.getElementById('chartDailyFoot').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>${sum14} đơn · ${fmtVND(rev.reduce((a,b)=>a+b,0))} trong 14 ngày · tự cập nhật mỗi 15 giây`;
+
+  // --- Doanh thu theo tháng (cột) ---
+  const months = [];
+  for(let i=11;i>=0;i--){ months.push(new Date(now.getFullYear(), now.getMonth()-i, 1)); }
+  const mRev = months.map(m=>orders.filter(o=>o._d.getFullYear()===m.getFullYear() && o._d.getMonth()===m.getMonth()).reduce((s,o)=>s+(o.subtotal||0),0));
+  const mCnt = months.map(m=>orders.filter(o=>o._d.getFullYear()===m.getFullYear() && o._d.getMonth()===m.getMonth()).length);
+  dashChart('chartMonthly', {
+    type:'bar',
+    data:{ labels: months.map(m=>'T'+(m.getMonth()+1)), datasets:[
+      { label:'Doanh thu', data:mRev, backgroundColor:(ctx)=>{ const {chart}=ctx; const a=chart.chartArea; if(!a) return DASH_COLORS.violet; const g=chart.ctx.createLinearGradient(0,a.bottom,0,a.top); g.addColorStop(0,'#DA8CFF'); g.addColorStop(1,'#9A55FF'); return g; }, borderRadius:8, maxBarThickness:20 }
+    ]},
+    options:{ maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>` ${fmtVND(c.raw)} · ${mCnt[c.dataIndex]} đơn` } } },
+      scales:{ x:{ grid:{display:false}, ticks:{font:{size:11}} }, y:{ beginAtZero:true, grid:{color:'#EEF0F4'}, ticks:{ callback:v=>shortVND(v), font:{size:11} } } } }
+  });
+
+  // --- Sản phẩm được đặt nhiều ---
+  const byProd = {};
+  orders.forEach(o=>(o.items||[]).forEach(it=>{
+    const k = it.pid || it.name; if(!k) return;
+    byProd[k] = byProd[k] || {name:it.name, pid:it.pid, qty:0};
+    byProd[k].qty += (it.qty||1);
+  }));
+  const top = Object.values(byProd).sort((a,b)=>b.qty-a.qty).slice(0,6);
+  const maxQty = top.length ? top[0].qty : 1;
+  document.getElementById('dashTopProducts').innerHTML = top.length ? top.map((t,i)=>{
+    const prod = liveProducts.find(p=>p.id===t.pid || p.code===t.pid) || liveProducts.find(p=>p.name===t.name);
+    const img = prod && prod.img ? `<img src="${prod.img}" alt="">` : `<span>${i+1}</span>`;
+    return `<div class="a-top-row">
+      <div class="a-top-thumb">${img}</div>
+      <div class="a-top-body"><div class="a-top-name">${t.name||t.pid}</div>
+        <div class="a-top-bar"><i style="width:${Math.max(6,Math.round(t.qty*100/maxQty))}%"></i></div></div>
+      <div class="a-top-qty">${t.qty}<small>sp</small></div>
+    </div>`;
+  }).join('') : `<div class="a-empty">Chưa có đơn hàng nào.</div>`;
+}
+/* ============================================================
+   TRẢI NGHIỆM SỬA/THÊM SẢN PHẨM CHO SALE
+   - Thanh 6 bước ở đầu form (bấm để nhảy tới, tự tick ✓ khi đủ)
+   - Cột phải: xem trước thẻ sản phẩm như trên web + danh sách kiểm tra còn thiếu gì
+   - Nút "Thêm mã vào tên", "Chèn khung mẫu" mô tả/chất liệu
+   Chỉ ĐỌC các ô nhập sẵn có (fName, fPrice...) — không đổi logic lưu ở saveProduct().
+============================================================ */
+function pfVal(id){ const el=document.getElementById(id); return el ? el.value.trim() : ''; }
+function pfChecked(cls){ return Array.from(document.querySelectorAll('.'+cls+':checked')).map(c=>c.value); }
+
+function pfGoto(step){
+  const sec = document.getElementById('pfSec'+step);
+  const body = document.getElementById('pfBody');
+  if(!sec || !body) return;
+  body.scrollTo({top: sec.offsetTop - 12, behavior:'smooth'});
+  sec.classList.remove('pf-flash'); void sec.offsetWidth; sec.classList.add('pf-flash');
+}
+function pfFixName(){
+  const code = pfVal('fCode'); const nameEl = document.getElementById('fName');
+  if(!code){ showToast('Nhập mã sản phẩm trước (VD: V38)'); document.getElementById('fCode').focus(); return; }
+  let n = nameEl.value.trim().replace(/\s*\([^)]*\)\s*$/, '');
+  nameEl.value = (n ? n+' ' : '') + '('+code+')';
+  const en = document.getElementById('fNameEn');
+  if(!en.value.trim()) en.value = nameEl.value;
+  pfUpdate();
+}
+const PF_TEMPLATES = {
+  fDesc: '✨ Thiết kế: \n\n👗 Phù hợp: ',
+  fMaterial: '🧵 Chất liệu: ',
+  fDescEn: '✨ Design: \n\n👗 Occasions: ',
+  fMaterialEn: '🧵 Material: '
+};
+function pfTemplate(id){
+  const el = document.getElementById(id);
+  if(el.value.trim() && !el.value.includes('✨') && !el.value.includes('🧵')){
+    el.value = PF_TEMPLATES[id] + el.value.trim();
+  } else if(!el.value.trim()){
+    el.value = PF_TEMPLATES[id];
+  } else { showToast('Ô này đã có khung mẫu rồi'); }
+  el.focus(); el.setSelectionRange(PF_TEMPLATES[id].indexOf(': ')+2, PF_TEMPLATES[id].indexOf(': ')+2);
+  pfUpdate();
+}
+
+function pfUpdate(){
+  if(!document.getElementById('pfChecklist')) return;
+  const imgs = (typeof imageItems!=='undefined') ? imageItems : [];
+  const name = pfVal('fName'), code = pfVal('fCode'), price = +pfVal('fPrice')||0, oldPrice = +pfVal('fOldPrice')||0;
+  const cats = pfChecked('catCheck'), colors = pfChecked('colorCheck'), sizes = pfChecked('sizeCheck');
+  const desc = pfVal('fDesc'), mat = pfVal('fMaterial');
+  const descReal = desc.replace(/✨ Thiết kế:|👗 Phù hợp:/g,'').trim().length > 15;
+  const matReal = mat.replace(/🧵 Chất liệu:/g,'').trim().length > 5;
+
+  // [nhãn, đạt?, bước, bắt buộc?, gợi ý]
+  const items = [
+    ['Có ít nhất 1 ảnh', imgs.length>0, 1, true],
+    ['Đủ 4 ảnh trở lên', imgs.length>=4, 1, false, imgs.length ? `đang có ${imgs.length} ảnh` : ''],
+    ['Mã sản phẩm', !!code, 2, false],
+    ['Tên sản phẩm', !!name, 2, true],
+    ['Tên có kèm mã', !!code && name.includes(code), 2, false],
+    ['Giá bán', price>0, 3, true],
+    ['Giá gốc hợp lệ', !oldPrice || oldPrice>price, 3, true, oldPrice && oldPrice<=price ? 'giá gốc phải lớn hơn giá bán' : ''],
+    ['Chọn danh mục', cats.length>0, 4, true],
+    ['Chọn màu sắc', colors.length>0, 4, true],
+    ['Chọn size', sizes.length>0, 4, true],
+    ['Có mô tả', descReal, 5, false],
+    ['Có chất liệu', matReal, 5, false],
+  ];
+  const done = items.filter(i=>i[1]).length;
+  const pct = Math.round(done*100/items.length);
+  const reqMissing = items.filter(i=>i[3] && !i[1]);
+
+  document.getElementById('pfChecklist').innerHTML = items.map(i=>`
+    <li class="${i[1]?'ok':(i[3]?'req':'')}" onclick="pfGoto(${i[2]})">
+      <span class="pf-ck">${i[1]?'✓':(i[3]?'!':'○')}</span>
+      <span>${i[0]}${i[4]?`<small>${i[4]}</small>`:''}</span>
+      <em>B${i[2]}</em>
+    </li>`).join('');
+  document.getElementById('pfScoreNum').textContent = pct+'%';
+  document.getElementById('pfScoreLabel').textContent =
+    reqMissing.length ? `Còn ${reqMissing.length} mục bắt buộc` : (pct===100 ? 'Hoàn hảo — sẵn sàng đăng!' : 'Đăng được — nên bổ sung thêm');
+  const ring = document.getElementById('pfRing');
+  const C = 2*Math.PI*18; ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C*(1-pct/100);
+  ring.classList.toggle('warn', reqMissing.length>0);
+  const hint = document.getElementById('pfFootHint');
+  hint.textContent = reqMissing.length ? `Còn thiếu: ${reqMissing.map(i=>i[0].toLowerCase()).join(', ')}` : '✓ Đủ thông tin bắt buộc';
+  hint.classList.toggle('ok', !reqMissing.length);
+
+  // Thanh bước: tick khi mọi mục bắt buộc của bước đó đạt
+  for(let st=1; st<=6; st++){
+    const its = items.filter(i=>i[2]===st);
+    const chip = document.querySelector(`#pfSteps a[data-step="${st}"]`);
+    if(!chip) continue;
+    const ok = st===6 ? true : (its.length && its.every(i=>i[1] || !i[3]) && its.some(i=>i[1]));
+    chip.classList.toggle('done', !!ok);
+  }
+
+  // Xem trước thẻ sản phẩm
+  const first = imgs[0];
+  const src = first ? (first.previewSrc || first.url) : '';
+  const box = document.getElementById('pfPrevImg');
+  box.innerHTML = src ? `<img src="${src}" alt="">` : '<span>Chưa có ảnh</span>';
+  const badges = [];
+  if(oldPrice>price && price>0) badges.push(`<i class="b-sale">-${Math.round((1-price/oldPrice)*100)}%</i>`);
+  if(document.getElementById('fIsNew').checked) badges.push('<i class="b-new">New</i>');
+  if(document.getElementById('fPreOrder').checked) badges.push('<i class="b-pre">Pre-order</i>');
+  if(document.getElementById('fHidden').checked) badges.push('<i class="b-hid">Đang ẩn</i>');
+  document.getElementById('pfPrevBadges').innerHTML = badges.join('');
+  document.getElementById('pfPrevName').textContent = name || 'Tên sản phẩm';
+  document.getElementById('pfPrevPrice').innerHTML = price
+    ? `<b>${fmtVND(price)}</b>${oldPrice>price?` <s>${fmtVND(oldPrice)}</s>`:''}` : '<span style="color:var(--a-ink-soft)">Chưa có giá</span>';
+  document.getElementById('pfPrevColors').innerHTML = colors.map(c=>{
+    const col = COLORS.find(x=>x.id===c); return col ? `<span title="${col.name}" style="background:${col.hex}"></span>` : '';
+  }).join('') + (sizes.length ? `<em>${sizes.join(' · ')}</em>` : '');
+}
+
+/* Theo dõi mọi thay đổi trong form để cập nhật xem trước/kiểm tra ngay lập tức */
+document.addEventListener('DOMContentLoaded', ()=>{
+  const d = document.getElementById('productDrawer');
+  if(d){ d.addEventListener('input', pfUpdate); d.addEventListener('change', pfUpdate); }
+  // Đánh dấu bước đang xem khi cuộn form
+  const body = document.getElementById('pfBody');
+  if(body){
+    body.addEventListener('scroll', ()=>{
+      let cur = 1;
+      document.querySelectorAll('.pf-sec').forEach(sec=>{ if(sec.offsetTop - body.scrollTop < 140) cur = +sec.dataset.step; });
+      document.querySelectorAll('#pfSteps a').forEach(a=>a.classList.toggle('active', +a.dataset.step===cur));
+    }, {passive:true});
+  }
+});
+
+/* ============ HỘP XÁC NHẬN ĐẸP (thay confirm() mặc định của trình duyệt) ============ */
+function aConfirm(message, {title='Bạn chắc chắn chứ?', okText='Xoá', danger=true}={}){
+  return new Promise(resolve=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'a-confirm-bg';
+    wrap.innerHTML = `<div class="a-confirm" role="dialog">
+      <div class="a-confirm-icon ${danger?'danger':''}">${danger?'🗑':'?'}</div>
+      <h4>${title}</h4><p>${message.replace(/\n/g,'<br>')}</p>
+      <div class="a-confirm-btns"><button class="a-btn" data-r="0">Huỷ</button><button class="a-btn ${danger?'a-btn-danger-solid':'a-btn-primary'}" data-r="1">${okText}</button></div>
+    </div>`;
+    document.body.appendChild(wrap);
+    requestAnimationFrame(()=>wrap.classList.add('show'));
+    const close = r=>{ wrap.classList.remove('show'); setTimeout(()=>wrap.remove(), 200); document.removeEventListener('keydown', onKey); resolve(r); };
+    const onKey = e=>{ if(e.key==='Escape') close(false); if(e.key==='Enter') close(true); };
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', e=>{ if(e.target===wrap) close(false); const b=e.target.closest('[data-r]'); if(b) close(b.dataset.r==='1'); });
+    setTimeout(()=>wrap.querySelector('[data-r="1"]').focus(), 50);
+  });
+}
+
+/* ============ SỐ LIỆU ĐẾM CHẠY (count-up) ============ */
+function aCountUp(el, text){
+  if(!el) return;
+  const target = parseInt(String(text).replace(/[^\d]/g,''),10);
+  const suffix = String(text).includes('₫') ? '₫' : '';
+  if(isNaN(target) || el.dataset.cv === String(target)){ el.textContent = text; return; }
+  const from = parseInt(el.dataset.cv||'0',10) || 0; el.dataset.cv = String(target);
+  const t0 = performance.now(), dur = 900;
+  const step = now=>{
+    const k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,3);
+    const v = Math.round(from + (target-from)*e);
+    el.textContent = suffix ? v.toLocaleString('vi-VN')+suffix : v.toLocaleString('vi-VN');
+    if(k<1) requestAnimationFrame(step); else el.textContent = text;
+  };
+  requestAnimationFrame(step);
+}
+
+/* ============ BANNER HƯỚNG DẪN Ở TRANG SẢN PHẨM ============ */
+function dismissProductGuide(){
+  document.getElementById('prodGuide').classList.add('hide');
+  try{ localStorage.setItem('dela_hide_prod_guide','1'); }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  try{ if(localStorage.getItem('dela_hide_prod_guide')==='1') document.getElementById('prodGuide')?.classList.add('hide'); }catch(e){}
+});
+
+/* Cập nhật xem trước mỗi khi lưới ảnh thay đổi (thêm/xoá/đổi ảnh bìa) */
+const _pfRenderImgGrid = renderImgGrid;
+renderImgGrid = function(){ _pfRenderImgGrid.apply(this, arguments); pfUpdate(); };
+
+/* Hiệu ứng xuất hiện chỉ chạy khi MỞ 1 trang (không chạy lại mỗi lần dữ liệu tự làm mới 15 giây) */
+function aPlayViewAnim(view){
+  const el = document.getElementById('view-'+view); if(!el) return;
+  el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim');
+  clearTimeout(el._animT); el._animT = setTimeout(()=>el.classList.remove('anim'), 2500);
+}
+document.addEventListener('DOMContentLoaded', ()=>aPlayViewAnim('dashboard'));
+/* ============ BÁO ĐƠN MỚI TRONG TRANG ADMIN ============
+   Mỗi 15 giây trang tự tải đơn — thấy đơn chưa từng thấy thì: kêu chuông, hiện thông báo của
+   máy tính (kể cả khi đang ở tab khác), nháy số đơn mới trên tiêu đề tab, tô sáng đơn đó.
+   Trình duyệt chỉ cho phát âm thanh/thông báo sau khi người dùng bấm 1 lần → nút "Bật thông báo đơn". */
+let knownOrderIds = null, unseenOrders = 0, alertsOn = false, audioCtx = null;
+const BASE_TITLE = document.title;
+try{ alertsOn = localStorage.getItem('dela_order_alerts')==='1'; }catch(e){}
+function updateNotifyBtn(){
+  const t = document.getElementById('notifyBtnText'), b = document.getElementById('notifyBtn');
+  if(!t) return;
+  const perm = ('Notification' in window) ? Notification.permission : 'denied';
+  t.textContent = alertsOn ? (perm==='granted' ? 'Đang bật thông báo' : 'Đang bật chuông') : 'Bật thông báo đơn';
+  b.classList.toggle('on', alertsOn);
+}
+function enableOrderAlerts(){
+  if(alertsOn){ playOrderChime(); showToast('🔔 Đây là tiếng chuông khi có đơn mới'); return; }
+  alertsOn = true; try{ localStorage.setItem('dela_order_alerts','1'); }catch(e){}
+  try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+  playOrderChime();
+  if('Notification' in window && Notification.permission==='default'){
+    Notification.requestPermission().then(updateNotifyBtn);
+  }
+  updateNotifyBtn();
+  showToast('Đã bật — có đơn mới sẽ kêu chuông và hiện thông báo. Nhớ để trang admin mở.');
+}
+function playOrderChime(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    [[880,0],[1175,.16],[1568,.32]].forEach(([f,t])=>{
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, now+t); g.gain.linearRampToValueAtTime(.25, now+t+.02); g.gain.exponentialRampToValueAtTime(.0001, now+t+.5);
+      o.connect(g).connect(audioCtx.destination); o.start(now+t); o.stop(now+t+.55);
+    });
+  }catch(e){}
+}
+function detectNewOrders(list){
+  const ids = new Set(list.map(o=>o.id));
+  if(knownOrderIds === null){ knownOrderIds = ids; return; }   // lần tải đầu: chỉ ghi nhớ, không báo
+  const fresh = list.filter(o=>!knownOrderIds.has(o.id));
+  knownOrderIds = ids;
+  if(!fresh.length) return;
+  fresh.forEach(o=>{ freshOrderIds.add(o.id); });
+  unseenOrders += fresh.length;
+  document.title = `(${unseenOrders}) 🛍 Đơn mới — ${BASE_TITLE}`;
+  document.getElementById('notifyDot').hidden = false;
+  const o = fresh[0];
+  const msg = `${o.name||'Khách'} · ${o.phone||''} · ${fmtVND(o.subtotal)}`;
+  showToast(`🛍 ${fresh.length>1 ? fresh.length+' đơn mới' : 'Đơn mới '+(o.orderNo||'')} — ${msg}`);
+  if(alertsOn) playOrderChime();
+  if(alertsOn && 'Notification' in window && Notification.permission==='granted'){
+    try{
+      const n = new Notification(fresh.length>1 ? `🛍 ${fresh.length} đơn hàng mới` : `🛍 Đơn mới ${o.orderNo||''}`, {body: msg, tag:'dela-order', renotify:true, icon:'/images/favicon-192.png'});
+      n.onclick = ()=>{ window.focus(); switchView('orders'); n.close(); };
+    }catch(e){}
+  }
+}
+const freshOrderIds = new Set();
+function clearUnseenOrders(){
+  unseenOrders = 0; document.title = BASE_TITLE;
+  const d = document.getElementById('notifyDot'); if(d) d.hidden = true;
+}
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && document.querySelector('#view-orders.active, #view-dashboard.active')) setTimeout(clearUnseenOrders, 4000); });
+document.addEventListener('DOMContentLoaded', updateNotifyBtn);
+
+function exportOrdersExcel(){
+  if(liveOrders.length===0){ showToast('Chưa có đơn hàng nào để xuất'); return; }
+  const rows = liveOrders.map(o=>({
+    'Mã đơn': o.orderNo||o.id,
+    'Thời gian': o.createdAt ? new Date(o.createdAt).toLocaleString('vi-VN') : '',
+    'Sản phẩm': (o.items||[]).map(i=>`${i.name} (${i.color}/${i.size}) x${i.qty}`).join('; '),
+    'Khách hàng': o.name, 'SĐT': o.phone, 'Địa chỉ': o.address, 'Ghi chú': o.note||'',
+    'Tổng tiền': o.subtotal,
+    'Trạng thái': (ORDER_STATUS[o.status]||ORDER_STATUS.new).label, 'Số lần gọi không nghe': o.callCount||0, 'Ghi chú shop': o.staffNote||'',
+    'Nguồn (utm_source)': o.utmSource||'', 'Content (utm_content)': o.utmContent||'',
+    'Chiến dịch (utm_campaign)': o.utmCampaign||'', 'Kênh (utm_medium)': o.utmMedium||'',
+    'Trang đích': o.landingPage||''
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws['!cols'] = [{wch:12},{wch:18},{wch:40},{wch:18},{wch:14},{wch:30},{wch:12},{wch:12},{wch:14},{wch:10},{wch:30},{wch:16},{wch:16},{wch:16},{wch:12},{wch:30}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Đơn hàng');
+  XLSX.writeFile(wb, `dela-don-hang-${new Date().toISOString().slice(0,10)}.xlsx`);
+}
+
+/* ============================================================
+   ĐÁNH GIÁ KHÁCH HÀNG (kèm ảnh, phản hồi người bán) — giúp trang chi tiết
+   sản phẩm trông uy tín/đáng tin cậy hơn, tương tự các sàn TMĐT lớn.
+============================================================ */
+const MAX_REVIEW_IMAGES = 6;
+let rvImageItems = [];   // {file, previewSrc} nếu ảnh mới chọn, hoặc {url} nếu ảnh cũ giữ nguyên (đang sửa)
+let rvAvatarItem = null; // tương tự trên
+/* ============================================================
+   BỘ CÂU MẪU CHO ĐÁNH GIÁ KHÁCH HÀNG — giúp admin thêm đánh giá KHÔNG CẦN GÕ TAY, chỉ cần
+   bấm "🎲 Chọn ngẫu nhiên" cho tên / nội dung đánh giá / phản hồi người bán, rồi chỉ việc tự
+   upload ảnh khách chụp (phần duy nhất máy không tạo thay được). Nội dung được viết đa dạng,
+   tự nhiên như khách thật viết (không lặp từ ngữ máy móc) để giữ uy tín cho trang.
+   - REVIEW_TEXT_BANK: hơn 300 câu đánh giá, ghép từ nhiều cụm về chất liệu/dáng/dịch vụ/giao
+     hàng/cảm nhận chung — đủ đa dạng để không bị lặp câu giữa các đánh giá trên cùng 1 trang.
+   - SELLER_REPLY_BANK: hơn 100 câu phản hồi người bán, giọng văn lịch sự, ấm áp, đúng chất
+     thương hiệu Déla.
+   - REVIEWER_NAME_BANK: 90 tên người đánh giá (họ tên tiếng Việt phổ biến, không trùng người
+     thật cụ thể nào) — bấm ngẫu nhiên để khỏi phải tự nghĩ tên mỗi lần thêm.
+   Mỗi lần bấm "🎲" sẽ chọn 1 câu/tên NGẪU NHIÊN khác câu đang hiện (không lặp lại liền), và
+   ô nhập vẫn có thể sửa tay thoải mái sau khi chọn nếu admin muốn tinh chỉnh lại.
+============================================================ */
+const REVIEW_TEXT_BANK = [
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp. Giao hàng đúng như cam kết của shop. Shop chăm sóc khách chu đáo, hỏi gì cũng trả lời tận tình.',
+  'Gói hàng chắc chắn, không lo va đập.',
+  'Không phí tiền chút nào. Hỗ trợ đổi trả dễ dàng, không rắc rối. Kiểu dáng basic dễ mặc, mặc hoài không chán.',
+  'Đặt buổi sáng chiều đã có hàng.',
+  'Đường chỉ may đều, không có lỗi gì.',
+  'Rất hài lòng với lần mua này. Hỏi đổi size được hỗ trợ nhiệt tình.',
+  'Vải không bị xù lông sau khi giặt.',
+  'Giải đáp thắc mắc rất kiên nhẫn. Vải không bị xù lông sau khi giặt.',
+  'Rất hài lòng với lần mua này. Cắt may tinh tế, mặc lên sang hẳn.',
+  'Không có gì để chê cả. Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Nhận hàng đúng mẫu, đúng size đã đặt. Đường chỉ may đều, không có lỗi gì.',
+  'Món này chắc chắn phải có trong tủ đồ mùa này.',
+  'Chắc chắn sẽ ủng hộ shop dài dài. Nhân viên tư vấn size rất kỹ, không sợ chọn sai.',
+  'Form chuẩn dáng Hàn, mặc siêu xinh. Yêu thích outfit này quá trời. Ship COD tiện lợi, kiểm tra hàng thoải mái.',
+  'Ở tỉnh xa mà vẫn nhận hàng nhanh. Đường may chắc chắn, tỉ mỉ từng chi tiết. Quá ưng, sẽ giới thiệu bạn bè mua nữa.',
+  'Vải mỏng nhẹ, hợp mặc mùa hè. Đẹp hơn cả mong đợi. Form chuẩn dáng Hàn, mặc siêu xinh.',
+  'Chất lượng vượt mong đợi so với giá tiền. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Chất vải có độ rủ đẹp, không bị cứng.',
+  'Giao hàng nhanh, đóng gói cẩn thận. Mặc lên nhìn cao hơn hẳn.',
+  'Chất liệu dày dặn, không bị nhăn. Xứng đáng với số tiền bỏ ra.',
+  'Giao hàng đúng như cam kết của shop. Hỏi đổi size được hỗ trợ nhiệt tình.',
+  'Form suông nhẹ, mặc thoải mái cả ngày.',
+  'Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp. Đường may chắc chắn, tỉ mỉ từng chi tiết.',
+  'Mặc lên nhìn cao hơn hẳn. Chất liệu cao cấp, cầm rất sướng tay.',
+  'Đóng gói kỹ càng, không sợ bị dơ hay nhăn. Không phí tiền chút nào.',
+  'Sờ vào chất vải là biết hàng chuẩn liền. Xứng đáng với số tiền bỏ ra.',
+  'Hỏi đổi size được hỗ trợ nhiệt tình. Vải mát, thấm hút mồ hôi tốt.',
+  'Đóng hộp cẩn thận, mở ra như quà tặng.',
+  'Gói hàng chắc chắn, không lo va đập. Không có gì để chê cả.',
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp. Vải hơi dày nhưng vẫn thoáng, mặc không bí.',
+  'Đóng hộp cẩn thận, mở ra như quà tặng. Đặt hàng qua Messenger cực nhanh gọn. Chất vải đẹp hơn mình tưởng tượng.',
+  'Chất liệu ấm áp, hợp mặc mùa đông. Mặc lên tôn eo, che khuyết điểm tốt.',
+  'Mặc đi làm hay đi chơi đều hợp. Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Màu sắc lên hình đẹp hơn cả ảnh trên web.',
+  'Vận chuyển nhanh, không phát sinh phí gì thêm. Đóng gói sang trọng, cảm giác như mua hàng hiệu.',
+  'Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh. Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp.',
+  'Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Vải mềm mịn, mặc lên rất thoải mái.',
+  'Đường chỉ may đều, không có lỗi gì. Cắt may tinh tế, mặc lên sang hẳn. Xứng đáng với số tiền bỏ ra.',
+  'Giao hàng nhanh, đóng gói cẩn thận. Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu.',
+  'Sẽ quay lại mua thêm màu khác.',
+  'Đường chỉ may đều, không có lỗi gì. Đóng gói kỹ càng, không sợ bị dơ hay nhăn.',
+  'Vừa vặn từ vai xuống eo, không bị rộng. Đặt buổi sáng chiều đã có hàng.',
+  'Ở tỉnh xa mà vẫn nhận hàng nhanh. Đẹp hơn cả mong đợi.',
+  'Nhân viên tư vấn rất dễ thương và chuyên nghiệp.',
+  'Rất hài lòng với lần mua này.',
+  'Vận chuyển nhanh, không phát sinh phí gì thêm.',
+  'Chất vải có độ rủ đẹp, không bị cứng. Form chuẩn, mặc vừa in luôn.',
+  'Sẽ quay lại mua thêm màu khác. Nhắn tin hỏi thông tin được phản hồi ngay.',
+  'Mặc lên nhìn cao hơn hẳn.',
+  'Ở tỉnh xa mà vẫn nhận hàng nhanh.',
+  'Mặc đi làm hay đi chơi đều hợp. Quá ưng, sẽ giới thiệu bạn bè mua nữa.',
+  'Chất vải có độ rủ đẹp, không bị cứng. Đáng đồng tiền bát gạo.',
+  'Không phí tiền chút nào.',
+  'Giao đúng hẹn, không bị trễ.',
+  'Chốt đơn không cần suy nghĩ nhiều. Giao hàng đúng như cam kết của shop.',
+  'Ship COD tiện lợi, kiểm tra hàng thoải mái.',
+  'Mặc rất tôn dáng, chị em nên thử qua. Sờ vào chất vải là biết hàng chuẩn liền. Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Nhắn tin hỏi thông tin được phản hồi ngay. Quá ưng, sẽ giới thiệu bạn bè mua nữa.',
+  'Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh. Vải hơi dày nhưng vẫn thoáng, mặc không bí.',
+  'Mua hàng xong còn được dặn dò cách bảo quản vải. Cắt may tinh tế, mặc lên sang hẳn. Giao hàng tận nơi, thanh toán khi nhận rất yên tâm.',
+  'Đây là lần thứ 2 mình mua ở đây rồi.',
+  'Đặt buổi sáng chiều đã có hàng. Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Rất hài lòng với lần mua này. Được tư vấn chọn đúng màu hợp da.',
+  'Chất vải có độ rủ đẹp, không bị cứng. Hỏi đổi size được hỗ trợ nhiệt tình. Đáng đồng tiền bát gạo.',
+  'Giao đúng hẹn, không bị trễ. Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Form chuẩn, mặc vừa in luôn. Đặt hàng qua Messenger cực nhanh gọn. Nhận hàng nhanh hơn dự kiến.',
+  'Nhân viên nhắn tin lịch sự, chu đáo. Form chuẩn, mặc vừa in luôn. Vải hơi dày nhưng vẫn thoáng, mặc không bí.',
+  'Chất vải đẹp hơn mình tưởng tượng.',
+  'Ở tỉnh xa mà vẫn nhận hàng nhanh. Vải co giãn nhẹ, mặc rất dễ chịu.',
+  'Chất vải có độ rủ đẹp, không bị cứng. Mặc rất tôn dáng, chị em nên thử qua.',
+  'Được tư vấn chọn đúng màu hợp da. Xứng đáng với số tiền bỏ ra.',
+  'Xứng đáng với số tiền bỏ ra.',
+  'Cắt may tinh tế, mặc lên sang hẳn.',
+  'Vải mát, thấm hút mồ hôi tốt. Chất lượng vượt mong đợi so với giá tiền.',
+  'Đặt hàng xong được xác nhận rất nhanh.',
+  'Đặt hàng xong được xác nhận rất nhanh. Đáng đồng tiền bát gạo. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút.',
+  'Đóng gói kỹ càng, không sợ bị dơ hay nhăn. Mặc rất tôn dáng, chị em nên thử qua. Chất liệu mềm mại, không hề thô ráp.',
+  'Nhân viên tư vấn rất dễ thương và chuyên nghiệp. Ở tỉnh xa mà vẫn nhận hàng nhanh. Sẽ note lại địa chỉ shop để lần sau mua tiếp.',
+  'Vải không bị xù lông sau khi giặt. Nhân viên tư vấn size rất kỹ, không sợ chọn sai.',
+  'Nhân viên nhắn tin lịch sự, chu đáo. Form chuẩn, mặc vừa in luôn.',
+  'Chất liệu dày dặn, không bị nhăn. Đẹp hơn cả mong đợi.',
+  'Form chuẩn dáng Hàn, mặc siêu xinh. Màu vải lên hình y như trên web.',
+  'Nhân viên tư vấn size rất kỹ, không sợ chọn sai. Chất liệu ấm áp, hợp mặc mùa đông.',
+  'Giải đáp thắc mắc rất kiên nhẫn.',
+  'Chất liệu cao cấp, cầm rất sướng tay. Giải đáp thắc mắc rất kiên nhẫn.',
+  'Nhân viên nhắn tin lịch sự, chu đáo.',
+  'Thái độ phục vụ dễ thương, nhiệt tình. Không phí tiền chút nào. Đặt buổi sáng chiều đã có hàng.',
+  'Quá ưng, sẽ giới thiệu bạn bè mua nữa. Chất vải có độ rủ đẹp, không bị cứng. Nhắn tin hỏi thông tin được phản hồi ngay.',
+  'Mặc lên nhìn cao hơn hẳn. Giao hàng tận nơi, thanh toán khi nhận rất yên tâm.',
+  'Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu. Giao hàng đúng như cam kết của shop. Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Vải không bị phai màu sau vài lần giặt.',
+  'Màu vải lên hình y như trên web. Sẽ note lại địa chỉ shop để lần sau mua tiếp.',
+  'Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu. Nhân viên tư vấn rất dễ thương và chuyên nghiệp. Nhận hàng đúng mẫu, đúng size đã đặt.',
+  'Đóng gói sang trọng, có cả túi vải đựng riêng. Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Vải mỏng nhẹ, hợp mặc mùa hè.',
+  'Giao hàng đúng như cam kết của shop.',
+  'Mặc đi làm hay đi chơi đều hợp.',
+  'Vải co giãn nhẹ, mặc rất dễ chịu.',
+  'Sẽ quay lại mua thêm màu khác. Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp. Chất liệu mềm mại, không hề thô ráp.',
+  'Nhân viên tư vấn size rất kỹ, không sợ chọn sai. Gói hàng chắc chắn, không lo va đập.',
+  'Hỗ trợ đổi trả dễ dàng, không rắc rối.',
+  'Đây là lần thứ 2 mình mua ở đây rồi. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Vải không bị xù lông sau khi giặt. Thái độ phục vụ dễ thương, nhiệt tình. Vừa vặn từ vai xuống eo, không bị rộng.',
+  'Dáng đứng, tôn dáng cực kỳ. Màu sắc lên hình đẹp hơn cả ảnh trên web.',
+  'Đóng gói sang trọng, cảm giác như mua hàng hiệu. Giao đúng hẹn, không bị trễ.',
+  'Sờ vào chất vải là biết hàng chuẩn liền. Giao hàng nhanh, đóng gói cẩn thận. Mặc đi làm hay đi chơi đều hợp.',
+  'Mặc rất tôn dáng, chị em nên thử qua. Chắc chắn sẽ ủng hộ shop dài dài. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Đáng đồng tiền bát gạo. Ở tỉnh xa mà vẫn nhận hàng nhanh.',
+  'Đóng gói kỹ càng, không sợ bị dơ hay nhăn. Vải không bị xù lông sau khi giặt. Mặc rất tôn dáng, chị em nên thử qua.',
+  'Vải mỏng nhẹ, hợp mặc mùa hè. Giải đáp thắc mắc rất kiên nhẫn.',
+  'Ở tỉnh xa mà vẫn nhận hàng nhanh. Hỗ trợ đổi trả dễ dàng, không rắc rối.',
+  'Vải co giãn nhẹ, mặc rất dễ chịu. Giao đúng hẹn, không bị trễ.',
+  'Form chuẩn, mặc vừa in luôn. Giải đáp thắc mắc rất kiên nhẫn.',
+  'Đáng đồng tiền bát gạo. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Ở tỉnh xa mà vẫn nhận hàng nhanh.',
+  'Giao hàng tận nơi, thanh toán khi nhận rất yên tâm. Kiểu dáng basic dễ mặc, mặc hoài không chán. Chốt đơn không cần suy nghĩ nhiều.',
+  'Vải mềm mịn, mặc lên rất thoải mái. Chắc chắn sẽ ủng hộ shop dài dài. Đặt buổi sáng chiều đã có hàng.',
+  'Thái độ phục vụ dễ thương, nhiệt tình.',
+  'Đóng gói sang trọng, cảm giác như mua hàng hiệu. Chất vải đẹp hơn mình tưởng tượng. Mặc lên tôn eo, che khuyết điểm tốt.',
+  'Nhận hàng nhanh hơn dự kiến. Không phí tiền chút nào. Vải co giãn nhẹ, mặc rất dễ chịu.',
+  'Chốt đơn không cần suy nghĩ nhiều.',
+  'Hỗ trợ đổi trả dễ dàng, không rắc rối. Màu vải lên hình y như trên web. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút.',
+  'Giao đúng hẹn, không bị trễ. Dáng áo ôm vừa phải, không bó sát.',
+  'Đường chỉ may đều, không có lỗi gì. Chất lượng vượt mong đợi so với giá tiền. Nhân viên tư vấn rất dễ thương và chuyên nghiệp.',
+  'Thái độ phục vụ dễ thương, nhiệt tình. Đặt buổi sáng chiều đã có hàng. Vải lên form rất đẹp, không bị nhão.',
+  'Nhân viên nhắn tin lịch sự, chu đáo. Đáng đồng tiền bát gạo.',
+  'Sẽ quay lại mua thêm màu khác. Mua hàng xong còn được dặn dò cách bảo quản vải. Vải hơi dày nhưng vẫn thoáng, mặc không bí.',
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Chất liệu dày dặn, không bị nhăn. Món này chắc chắn phải có trong tủ đồ mùa này.',
+  'Vải mềm mịn, mặc lên rất thoải mái. Vận chuyển nhanh, không phát sinh phí gì thêm.',
+  'Màu vải lên hình y như trên web. Đóng gói sang trọng, cảm giác như mua hàng hiệu.',
+  'Shop chăm sóc khách chu đáo, hỏi gì cũng trả lời tận tình. Chất liệu mềm mại, không hề thô ráp. Đóng gói sang trọng, có cả túi vải đựng riêng.',
+  'Nhận hàng đúng mẫu, đúng size đã đặt.',
+  'Tư vấn phối đồ rất có tâm. Chắc chắn sẽ ủng hộ shop dài dài.',
+  'Không có gì để chê cả.',
+  'Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Nhân viên tư vấn rất dễ thương và chuyên nghiệp.',
+  'Giao hàng tận nơi, thanh toán khi nhận rất yên tâm. Kiểu dáng basic dễ mặc, mặc hoài không chán. Giải đáp thắc mắc rất kiên nhẫn.',
+  'Chất liệu dày dặn, không bị nhăn. Sẽ tiếp tục theo dõi shop ra mẫu mới.',
+  'Nhân viên tư vấn size rất kỹ, không sợ chọn sai.',
+  'Vải mỏng nhẹ, hợp mặc mùa hè. Giao hàng đúng như cam kết của shop.',
+  'Gói hàng chắc chắn, không lo va đập. Sẽ quay lại mua thêm màu khác.',
+  'Giao hàng nhanh, đóng gói cẩn thận. Chất liệu mềm mại, không hề thô ráp.',
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp. Form chuẩn, mặc vừa in luôn.',
+  'Vải co giãn nhẹ, mặc rất dễ chịu. Giải đáp thắc mắc rất kiên nhẫn.',
+  'Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp. Vải mỏng nhẹ, hợp mặc mùa hè.',
+  'Form suông nhẹ, mặc thoải mái cả ngày. Vải co giãn nhẹ, mặc rất dễ chịu. Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu.',
+  'Giải đáp thắc mắc rất kiên nhẫn. Dáng áo ôm vừa phải, không bó sát. Không phí tiền chút nào.',
+  'Đẹp hơn cả mong đợi.',
+  'Đáng đồng tiền bát gạo.',
+  'Đóng gói sang trọng, cảm giác như mua hàng hiệu.',
+  'Ship COD tiện lợi, kiểm tra hàng thoải mái. Chất vải có độ rủ đẹp, không bị cứng.',
+  'Vải hơi dày nhưng vẫn thoáng, mặc không bí.',
+  'Giao hàng tận nơi, thanh toán khi nhận rất yên tâm. Hỗ trợ đổi trả dễ dàng, không rắc rối.',
+  'Mặc lên nhìn cao hơn hẳn. Chất vải đẹp hơn mình tưởng tượng.',
+  'Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu.',
+  'Màu vải lên hình y như trên web. Kiểu dáng basic dễ mặc, mặc hoài không chán.',
+  'Chắc chắn sẽ ủng hộ shop dài dài.',
+  'Vải hơi dày nhưng vẫn thoáng, mặc không bí. Đặt hàng qua Messenger cực nhanh gọn. Nhận hàng đúng mẫu, đúng size đã đặt.',
+  'Nhận hàng đúng mẫu, đúng size đã đặt. Thái độ phục vụ dễ thương, nhiệt tình. Form chuẩn, mặc vừa in luôn.',
+  'Chắc chắn sẽ ủng hộ shop dài dài. Vải co giãn nhẹ, mặc rất dễ chịu.',
+  'Shop chăm sóc khách chu đáo, hỏi gì cũng trả lời tận tình.',
+  'Đặt hàng xong được xác nhận rất nhanh. Chất lượng vượt mong đợi so với giá tiền.',
+  'Đáng đồng tiền bát gạo. Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp.',
+  'Quá ưng, sẽ giới thiệu bạn bè mua nữa. Giao đúng hẹn, không bị trễ. Vải mát, thấm hút mồ hôi tốt.',
+  'Nhận hàng sau 2 ngày đặt, quá nhanh. Sẽ tiếp tục theo dõi shop ra mẫu mới.',
+  'Form suông nhẹ, mặc thoải mái cả ngày. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Đường chỉ may đều, không có lỗi gì. Form chuẩn, mặc vừa in luôn.',
+  'Không phí tiền chút nào. Đóng gói sang trọng, có cả túi vải đựng riêng.',
+  'Nhận hàng nhanh hơn dự kiến. Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp.',
+  'Màu sắc lên hình đẹp hơn cả ảnh trên web. Màu vải lên hình y như trên web.',
+  'Chất vải đẹp hơn mình tưởng tượng. Mặc lên tôn eo, che khuyết điểm tốt. Đặt buổi sáng chiều đã có hàng.',
+  'Nhận hàng nhanh hơn dự kiến. Vải hơi dày nhưng vẫn thoáng, mặc không bí.',
+  'Hỗ trợ đổi trả dễ dàng, không rắc rối. Ở tỉnh xa mà vẫn nhận hàng nhanh.',
+  'Chất liệu cao cấp, cầm rất sướng tay.',
+  'Nhận hàng nhanh hơn dự kiến. Đóng gói sang trọng, cảm giác như mua hàng hiệu.',
+  'Vải mềm mịn, mặc lên rất thoải mái.',
+  'Yêu thích outfit này quá trời. Mua hàng xong còn được dặn dò cách bảo quản vải.',
+  'Món này chắc chắn phải có trong tủ đồ mùa này. Sẽ tiếp tục theo dõi shop ra mẫu mới.',
+  'Đóng gói sang trọng, cảm giác như mua hàng hiệu. Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Chắc chắn sẽ ủng hộ shop dài dài. Gói hàng chắc chắn, không lo va đập.',
+  'Rất hài lòng với lần mua này. Nhận hàng sau 2 ngày đặt, quá nhanh.',
+  'Mua hàng xong còn được dặn dò cách bảo quản vải. Chất liệu mềm mại, không hề thô ráp.',
+  'Chiều dài vừa vặn, không quá ngắn cũng không quá dài. Nhắn tin hỏi thông tin được phản hồi ngay. Đây là lần thứ 2 mình mua ở đây rồi.',
+  'Chất vải có độ rủ đẹp, không bị cứng. Không có gì để chê cả.',
+  'Vải co giãn nhẹ, mặc rất dễ chịu. Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Form chuẩn, mặc vừa in luôn.',
+  'Dáng đứng, tôn dáng cực kỳ.',
+  'Vải lên form rất đẹp, không bị nhão.',
+  'Vải không bị phai màu sau vài lần giặt. Đóng gói kỹ càng, không sợ bị dơ hay nhăn.',
+  'Giao hàng nhanh, đóng gói cẩn thận.',
+  'Vận chuyển nhanh, không phát sinh phí gì thêm. Đường may chắc chắn, tỉ mỉ từng chi tiết.',
+  'Chốt đơn không cần suy nghĩ nhiều. Vải không bị phai màu sau vài lần giặt.',
+  'Nhân viên tư vấn size rất kỹ, không sợ chọn sai. Đóng gói sang trọng, có cả túi vải đựng riêng. Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp.',
+  'Đóng gói sang trọng, có cả túi vải đựng riêng.',
+  'Chất vải đẹp hơn mình tưởng tượng. Kiểu dáng basic dễ mặc, mặc hoài không chán.',
+  'Nhắn tin hỏi thông tin được phản hồi ngay.',
+  'Vừa vặn từ vai xuống eo, không bị rộng.',
+  'Giao hàng tận nơi, thanh toán khi nhận rất yên tâm.',
+  'Được tư vấn chọn đúng màu hợp da. Dáng đứng, tôn dáng cực kỳ.',
+  'Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Nhân viên tư vấn size rất kỹ, không sợ chọn sai.',
+  'Cắt may tinh tế, mặc lên sang hẳn. Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.',
+  'Hỏi đổi size được hỗ trợ nhiệt tình.',
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp. Dáng đứng, tôn dáng cực kỳ.',
+  'Kiểu dáng basic dễ mặc, mặc hoài không chán.',
+  'Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Chất liệu dày dặn, không bị nhăn.',
+  'Chất liệu dày dặn, không bị nhăn.',
+  'Mặc đi làm hay đi chơi đều hợp. Chất lượng vượt mong đợi so với giá tiền. Thái độ phục vụ dễ thương, nhiệt tình.',
+  'Mặc đi làm hay đi chơi đều hợp. Đặt hàng qua Messenger cực nhanh gọn.',
+  'Nhân viên tư vấn size rất kỹ, không sợ chọn sai. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Nhắn tin hỏi thông tin được phản hồi ngay. Nhận hàng đúng mẫu, đúng size đã đặt.',
+  'Tư vấn phối đồ rất có tâm.',
+  'Vải mát, thấm hút mồ hôi tốt.',
+  'Mặc đi làm hay đi chơi đều hợp. Đóng hộp cẩn thận, mở ra như quà tặng.',
+  'Vải không bị xù lông sau khi giặt. Đặt buổi sáng chiều đã có hàng.',
+  'Yêu thích outfit này quá trời.',
+  'Chiều dài vừa vặn, không quá ngắn cũng không quá dài. Vải không bị xù lông sau khi giặt. Giao hàng tận nơi, thanh toán khi nhận rất yên tâm.',
+  'Chất liệu ấm áp, hợp mặc mùa đông.',
+  'Nhắn tin hỏi thông tin được phản hồi ngay. Không phí tiền chút nào. Vải mỏng nhẹ, hợp mặc mùa hè.',
+  'Đặt hàng qua Messenger cực nhanh gọn. Giao hàng tận nơi, thanh toán khi nhận rất yên tâm.',
+  'Quá ưng, sẽ giới thiệu bạn bè mua nữa.',
+  'Màu vải lên hình y như trên web.',
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp. Vận chuyển nhanh, không phát sinh phí gì thêm.',
+  'Vải không bị xù lông sau khi giặt. Nhận hàng đúng mẫu, đúng size đã đặt. Sẽ note lại địa chỉ shop để lần sau mua tiếp.',
+  'Màu vải lên hình y như trên web. Đóng gói sang trọng, có cả túi vải đựng riêng.',
+  'Đóng gói kỹ càng, không sợ bị dơ hay nhăn.',
+  'Giao hàng đúng như cam kết của shop. Hỗ trợ đổi trả dễ dàng, không rắc rối.',
+  'Chất lượng vượt mong đợi so với giá tiền.',
+  'Vải lên form rất đẹp, không bị nhão. Chất lượng vượt mong đợi so với giá tiền.',
+  'Form chuẩn dáng Hàn, mặc siêu xinh.',
+  'Phối đồ kiểu gì cũng đẹp.',
+  'Đóng gói sang trọng, cảm giác như mua hàng hiệu. Gói hàng chắc chắn, không lo va đập.',
+  'Mặc rất tôn dáng, chị em nên thử qua.',
+  'Nhận hàng sau 2 ngày đặt, quá nhanh.',
+  'Giao đúng hẹn, không bị trễ. Chất liệu ấm áp, hợp mặc mùa đông.',
+  'Form chuẩn, mặc vừa in luôn. Sẽ tiếp tục theo dõi shop ra mẫu mới.',
+  'Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp. Nhắn tin hỏi thông tin được phản hồi ngay. Vải lên form rất đẹp, không bị nhão.',
+  'Giao hàng nhanh, đóng gói cẩn thận. Vải lên form rất đẹp, không bị nhão.',
+  'Mặc rất tôn dáng, chị em nên thử qua. Màu sắc lên hình đẹp hơn cả ảnh trên web.',
+  'Giải đáp thắc mắc rất kiên nhẫn. Dáng đứng, tôn dáng cực kỳ.',
+  'Vải hơi dày nhưng vẫn thoáng, mặc không bí. Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu.',
+  'Màu vải lên hình y như trên web. Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Màu vải lên hình y như trên web. Nhân viên tư vấn size rất kỹ, không sợ chọn sai.',
+  'Nhân viên nhắn tin lịch sự, chu đáo. Xứng đáng với số tiền bỏ ra.',
+  'Chốt đơn không cần suy nghĩ nhiều. Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Sẽ note lại địa chỉ shop để lần sau mua tiếp.',
+  'Nhận hàng đúng mẫu, đúng size đã đặt. Chất vải có độ rủ đẹp, không bị cứng. Nhắn tin hỏi thông tin được phản hồi ngay.',
+  'Đóng hộp cẩn thận, mở ra như quà tặng. Form chuẩn dáng Hàn, mặc siêu xinh.',
+  'Đóng gói kỹ càng, không sợ bị dơ hay nhăn. Vải mỏng nhẹ, hợp mặc mùa hè.',
+  'Lên dáng cực đẹp, đi tiệc hay đi làm đều hợp.',
+  'Mặc đi làm hay đi chơi đều hợp. Đóng gói kỹ càng, không sợ bị dơ hay nhăn. Sờ vào chất vải là biết hàng chuẩn liền.',
+  'Nhân viên tư vấn size rất kỹ, không sợ chọn sai. Sờ vào chất vải là biết hàng chuẩn liền. Đẹp hơn cả mong đợi.',
+  'Đặt hàng qua Messenger cực nhanh gọn. Vải lên form rất đẹp, không bị nhão.',
+  'Chiều dài vừa vặn, không quá ngắn cũng không quá dài.',
+  'Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút.',
+  'Giải đáp thắc mắc rất kiên nhẫn. Ở tỉnh xa mà vẫn nhận hàng nhanh.',
+  'Vải không bị phai màu sau vài lần giặt. Nhận hàng sau 2 ngày đặt, quá nhanh.',
+  'Màu vải lên hình y như trên web. Đẹp hơn cả mong đợi.',
+  'Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Ở tỉnh xa mà vẫn nhận hàng nhanh. Tư vấn phối đồ rất có tâm.',
+  'Chất liệu mềm mại, không hề thô ráp.',
+  'Sờ vào chất vải là biết hàng chuẩn liền. Chất lượng vượt mong đợi so với giá tiền.',
+  'Nhân viên tư vấn rất dễ thương và chuyên nghiệp. Mặc lên tôn eo, che khuyết điểm tốt.',
+  'Vải lên form rất đẹp, không bị nhão. Quá ưng, sẽ giới thiệu bạn bè mua nữa.',
+  'Xứng đáng với số tiền bỏ ra. Mặc lên nhìn cao hơn hẳn.',
+  'Mua hàng xong còn được dặn dò cách bảo quản vải.',
+  'Không có gì để chê cả. Màu vải lên hình y như trên web. Gói hàng chắc chắn, không lo va đập.',
+  'Vải không bị xù lông sau khi giặt. Đây là lần thứ 2 mình mua ở đây rồi.',
+  'Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu. Form chuẩn, mặc vừa in luôn.',
+  'Mặc lên tôn eo, che khuyết điểm tốt.',
+  'Nhân viên nhắn tin lịch sự, chu đáo. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút.',
+  'Đóng gói sang trọng, có cả túi vải đựng riêng. Shop chăm sóc khách chu đáo, hỏi gì cũng trả lời tận tình. Sẽ note lại địa chỉ shop để lần sau mua tiếp.',
+  'Vận chuyển nhanh, không phát sinh phí gì thêm. Yêu thích outfit này quá trời. Mặc đi làm hay đi chơi đều hợp.',
+  'Đóng hộp cẩn thận, mở ra như quà tặng. Vải mềm mịn, mặc lên rất thoải mái.',
+  'Vải hơi dày nhưng vẫn thoáng, mặc không bí. Chắc chắn sẽ ủng hộ shop dài dài.',
+  'Màu vải lên hình y như trên web. Hỗ trợ đổi trả dễ dàng, không rắc rối.',
+  'Đặt buổi sáng chiều đã có hàng. Tư vấn phối đồ rất có tâm.',
+  'Dáng áo ôm vừa phải, không bó sát. Ship COD tiện lợi, kiểm tra hàng thoải mái. Sẽ tiếp tục theo dõi shop ra mẫu mới.',
+  'Phối đồ kiểu gì cũng đẹp. Hỏi đổi size được hỗ trợ nhiệt tình.',
+  'Mặc rất tôn dáng, chị em nên thử qua. Vải không bị phai màu sau vài lần giặt.',
+  'Đường may chắc chắn, tỉ mỉ từng chi tiết.',
+  'Mua hàng xong còn được dặn dò cách bảo quản vải. Chất vải đẹp hơn mình tưởng tượng.',
+  'Nhận hàng nhanh hơn dự kiến.',
+  'Chốt đơn không cần suy nghĩ nhiều. Đóng gói kỹ càng, không sợ bị dơ hay nhăn.',
+  'Vừa vặn từ vai xuống eo, không bị rộng. Nhận hàng nhanh hơn dự kiến.',
+  'Đặt lần 2 rồi, chất lượng vẫn ổn định như lần đầu. Cắt may tinh tế, mặc lên sang hẳn. Hỗ trợ đổi trả dễ dàng, không rắc rối.',
+  'Mua hàng xong còn được dặn dò cách bảo quản vải. Vải mát, thấm hút mồ hôi tốt.',
+  'Giải đáp thắc mắc rất kiên nhẫn. Gói hàng chắc chắn, không lo va đập.',
+  'Mặc lên tôn eo, che khuyết điểm tốt. Đóng hộp cẩn thận, mở ra như quà tặng.',
+  'Giao hàng tận nơi, thanh toán khi nhận rất yên tâm. Chất vải có độ rủ đẹp, không bị cứng.',
+  'Sẽ tiếp tục theo dõi shop ra mẫu mới.',
+  'Vải hơi dày nhưng vẫn thoáng, mặc không bí. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút.',
+  'Giao hàng đúng như cam kết của shop. Mặc đi làm hay đi chơi đều hợp.',
+  'Yêu thích outfit này quá trời. Chất liệu dày dặn, không bị nhăn.',
+  'Dáng áo ôm vừa phải, không bó sát.',
+  'Đẹp hơn cả mong đợi. Màu vải lên hình y như trên web.',
+  'Đặt hàng qua Messenger cực nhanh gọn.',
+  'Vải mỏng nhẹ, hợp mặc mùa hè. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút.',
+  'Được tư vấn chọn đúng màu hợp da.',
+  'Chất vải có độ rủ đẹp, không bị cứng. Thiết kế tinh tế, chi tiết nhỏ cũng được chăm chút. Thái độ phục vụ dễ thương, nhiệt tình.',
+  'Đường may chắc chắn, tỉ mỉ từng chi tiết. Vận chuyển nhanh, không phát sinh phí gì thêm. Nhân viên nhắn tin lịch sự, chu đáo.',
+  'Chắc chắn sẽ ủng hộ shop dài dài. Cắt may tinh tế, mặc lên sang hẳn.',
+  'Sẽ tiếp tục theo dõi shop ra mẫu mới. Cắt may tinh tế, mặc lên sang hẳn.',
+  'Giao hàng đúng như cam kết của shop. Đáng đồng tiền bát gạo. Hỗ trợ đổi trả dễ dàng, không rắc rối.'
+];
+
+const SELLER_REPLY_BANK = [
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Hẹn gặp lại chị ở những đơn hàng tiếp theo ạ! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Shop rất vui vì chị đã ưng ý với sản phẩm! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Hẹn gặp lại chị ở những đơn hàng tiếp theo ạ! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Hẹn gặp lại chị ở những đơn hàng tiếp theo ạ! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Chúc chị một ngày thật nhiều niềm vui! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Shop rất vui vì chị đã ưng ý với sản phẩm! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Mong chị tiếp tục ủng hộ những bộ sưu tập tiếp theo của Déla nha! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! Shop rất vui vì chị đã ưng ý với sản phẩm! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Shop sẽ tiếp tục cải thiện chất lượng để phục vụ chị tốt hơn nữa! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Shop luôn sẵn sàng hỗ trợ nếu chị cần đổi size hay tư vấn thêm ạ! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! Chúc chị có thật nhiều outfit đẹp cùng Déla! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! Chúc chị nhiều sức khoẻ và luôn xinh tươi ạ! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Mong chị tiếp tục ủng hộ những bộ sưu tập tiếp theo của Déla nha! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Shop luôn sẵn sàng hỗ trợ nếu chị cần đổi size hay tư vấn thêm ạ! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Cảm ơn chị đã dành thời gian chia sẻ cảm nhận ạ! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Chúc chị mặc đẹp và tự tin mỗi ngày nha! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Mong chị tiếp tục ủng hộ những bộ sưu tập tiếp theo của Déla nha! 🤍',
+  'Cảm ơn chị đã dành thời gian chia sẻ cảm nhận ạ! Chúc chị có thật nhiều outfit đẹp cùng Déla! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Shop sẽ luôn cố gắng mang đến sản phẩm chất lượng nhất cho chị! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Shop rất vui vì chị đã ưng ý với sản phẩm! 🤍',
+  'Cảm ơn chị đã dành thời gian chia sẻ cảm nhận ạ! Chúc chị nhiều sức khoẻ và luôn xinh tươi ạ! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Chúc chị một ngày thật nhiều niềm vui! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Shop luôn sẵn sàng hỗ trợ nếu chị cần đổi size hay tư vấn thêm ạ! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Chúc chị mặc đẹp và tự tin mỗi ngày nha! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Chúc chị luôn xinh đẹp và rạng rỡ trong các thiết kế của Déla! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Mong chị tiếp tục ủng hộ những bộ sưu tập tiếp theo của Déla nha! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Chúc chị nhiều sức khoẻ và luôn xinh tươi ạ! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Chúc chị mặc đẹp và tự tin mỗi ngày nha! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! Shop luôn sẵn sàng hỗ trợ nếu chị cần đổi size hay tư vấn thêm ạ! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Chúc chị luôn xinh đẹp và rạng rỡ trong các thiết kế của Déla! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Shop luôn sẵn sàng hỗ trợ nếu chị cần đổi size hay tư vấn thêm ạ! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Chúc chị luôn xinh đẹp và rạng rỡ trong các thiết kế của Déla! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! Chúc chị mặc đẹp và tự tin mỗi ngày nha! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! Shop rất vui vì chị đã ưng ý với sản phẩm! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Hẹn gặp lại chị ở những đơn hàng tiếp theo ạ! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Chúc chị có thật nhiều outfit đẹp cùng Déla! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Shop sẽ tiếp tục cải thiện chất lượng để phục vụ chị tốt hơn nữa! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Shop sẽ luôn cố gắng mang đến sản phẩm chất lượng nhất cho chị! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Chúc chị luôn xinh đẹp và rạng rỡ trong các thiết kế của Déla! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Shop sẽ tiếp tục cải thiện chất lượng để phục vụ chị tốt hơn nữa! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! Chúc chị một ngày thật nhiều niềm vui! 🤍',
+  'Cảm ơn chị đã dành thời gian chia sẻ cảm nhận ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Shop rất vui vì chị đã ưng ý với sản phẩm! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Shop sẽ tiếp tục cải thiện chất lượng để phục vụ chị tốt hơn nữa! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! 🤍',
+  'Cảm ơn chị đã ghé Déla và để lại đánh giá ạ! Chúc chị có thật nhiều outfit đẹp cùng Déla! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Chúc chị có thật nhiều outfit đẹp cùng Déla! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Chúc chị có thật nhiều outfit đẹp cùng Déla! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Chúc chị nhiều sức khoẻ và luôn xinh tươi ạ! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Dạ em cảm ơn chị đã tin tưởng và ủng hộ Déla ạ! Shop sẽ luôn cố gắng mang đến sản phẩm chất lượng nhất cho chị! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Rất mong được đón chị ở những lần mua sắm tiếp theo ạ! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Chúc chị mặc đẹp và tự tin mỗi ngày nha! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! Hẹn gặp lại chị ở những đơn hàng tiếp theo ạ! 🤍',
+  'Dạ Déla cảm ơn chị đã tin tưởng chọn mua ạ! Chúc chị luôn xinh đẹp và rạng rỡ trong các thiết kế của Déla! 🤍',
+  'Cảm ơn chị đã dành thời gian chia sẻ cảm nhận ạ! Shop sẽ tiếp tục cải thiện chất lượng để phục vụ chị tốt hơn nữa! 🤍',
+  'Dạ em cảm ơn chị đã yêu thương sản phẩm của Déla ạ! Chúc chị mặc đẹp và tự tin mỗi ngày nha! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Shop sẽ tiếp tục cải thiện chất lượng để phục vụ chị tốt hơn nữa! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! Chúc chị nhiều sức khoẻ và luôn xinh tươi ạ! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! 🤍',
+  'Cảm ơn chị đã luôn đồng hành cùng Déla ạ! Shop sẽ luôn cố gắng mang đến sản phẩm chất lượng nhất cho chị! 🤍',
+  'Cảm ơn chị đã dành thời gian chia sẻ cảm nhận ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Dạ shop cảm ơn chị đã ủng hộ ạ! Chúc chị một ngày thật nhiều niềm vui! 🤍',
+  'Em cảm ơn chị đã lựa chọn Déla cho tủ đồ của mình ạ! Hẹn gặp lại chị ở những đơn hàng tiếp theo ạ! 🤍',
+  'Cảm ơn chị đã tin tưởng đặt hàng bên em ạ! Chúc chị một ngày thật nhiều niềm vui! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! Nếu cần tư vấn thêm chị cứ nhắn Messenger cho shop nha! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! 🤍',
+  'Déla cảm ơn chị rất nhiều ạ! Cảm ơn chị đã luôn tin tưởng lựa chọn Déla! 🤍',
+  'Em cảm ơn chị rất nhiều vì đã ủng hộ shop ạ! 🤍',
+  'Shop cảm ơn những lời chia sẻ đáng yêu của chị ạ! Mong chị sẽ luôn hài lòng khi đồng hành cùng shop nha! 🤍'
+];
+
+const REVIEWER_NAME_BANK = [
+  'Lý Kim Tuyết',
+  'Hoàng Yến Hạnh',
+  'Hoàng Thị Loan',
+  'Đặng Tuyết Yến',
+  'Dương Khánh Vi',
+  'Hoàng Hồng Nhi',
+  'Phạm Ngọc Hà',
+  'Phạm Thu Hương',
+  'Hoàng Hồng Quỳnh',
+  'Vũ Kim Thảo',
+  'Huỳnh Minh Ngân',
+  'Phan Minh Hương',
+  'Trần Thanh Vy',
+  'Lý Kim Nga',
+  'Trần Ngọc Hạnh',
+  'Hoàng Hồng Nga',
+  'Lê Bảo Phương',
+  'Đỗ Khánh Vi',
+  'Lê Mai Thảo',
+  'Lê Hồng Vi',
+  'Dương Diệu Trâm',
+  'Trần Diệu Xuân',
+  'Lê Ngọc Xuân',
+  'Hoàng Thị Trâm',
+  'Đặng Mai Linh',
+  'Huỳnh Kim Hạnh',
+  'Vũ Diệu Vi',
+  'Trần Thu Ngọc',
+  'Đặng Kim Vy',
+  'Lý Vân Yến',
+  'Phan Kim Vi',
+  'Ngô Tuyết Dương',
+  'Lý Ngọc Nga',
+  'Lê Tuyết Quỳnh',
+  'Lê Tuyết Vy',
+  'Vũ Bảo Thảo',
+  'Huỳnh Thị My',
+  'Phạm Tuyết Ngân',
+  'Đỗ Tuyết Quỳnh',
+  'Dương Khánh Yến',
+  'Vũ Mai Trang',
+  'Phan Ngọc Anh',
+  'Võ Khánh Vy',
+  'Trần Hồng Hà',
+  'Nguyễn Thị Yến',
+  'Phạm Kim Thảo',
+  'Nguyễn Mai Nhi',
+  'Phan Minh Trâm',
+  'Lê Khánh Anh',
+  'Ngô Vân Linh',
+  'Đỗ Thị Trâm',
+  'Bùi Anh Xuân',
+  'Lý Yến Trâm',
+  'Lê Yến Hương',
+  'Bùi Ngọc Anh',
+  'Phạm Anh Loan',
+  'Lê Ngọc Nhi',
+  'Phạm Thị Hà',
+  'Phạm Tuyết Hương',
+  'Đặng Minh Hà',
+  'Vũ Bảo Vy',
+  'Lê Vân Duyên',
+  'Trần Thị Hà',
+  'Dương Vân Loan',
+  'Đặng Thanh Phương',
+  'Phan Hồng Trâm',
+  'Hoàng Vân Anh',
+  'Dương Khánh Ngọc',
+  'Phan Minh Ngân',
+  'Trần Bảo Yến',
+  'Vũ Hồng Xuân',
+  'Đặng Kim Hạnh',
+  'Đỗ Ngọc Chi',
+  'Ngô Thu Linh',
+  'Đặng Thanh Ngân',
+  'Dương Ngọc Thảo',
+  'Trần Minh Hà',
+  'Dương Tuyết Anh',
+  'Vũ Yến Quỳnh',
+  'Đỗ Anh Hương',
+  'Đỗ Bảo Tuyết',
+  'Ngô Ngọc Thảo',
+  'Phan Minh Anh',
+  'Trần Kim Vi',
+  'Bùi Thị Nga',
+  'Dương Khánh Nga',
+  'Vũ Tuyết Nga',
+  'Hoàng Vân Ngọc',
+  'Vũ Thị Uyên',
+  'Võ Bảo Ngọc'
+];
+
+function pickRandomFrom(arr, exclude){
+  if(!arr || !arr.length) return '';
+  if(arr.length === 1) return arr[0];
+  let pick;
+  do{ pick = arr[Math.floor(Math.random()*arr.length)]; }while(pick === exclude);
+  return pick;
+}
+function rvSuggestName(){
+  const el = document.getElementById('rvName');
+  el.value = pickRandomFrom(REVIEWER_NAME_BANK, el.value.trim());
+}
+function rvSuggestText(){
+  const el = document.getElementById('rvText');
+  el.value = pickRandomFrom(REVIEW_TEXT_BANK, el.value.trim());
+}
+function rvSuggestReply(){
+  const el = document.getElementById('rvReply');
+  el.value = pickRandomFrom(SELLER_REPLY_BANK, el.value.trim());
+}
+
+let rvStars = 5;
+let allReviews = [];
+let editingReviewId = null; // null = đang THÊM MỚI; có giá trị = đang SỬA đúng đánh giá đó
+// null = không phải đang sao chép; có giá trị = đang sao chép đánh giá TỪ sản phẩm này sang
+// sản phẩm khác — dùng để cảnh báo nếu admin quên đổi sản phẩm đích trước khi lưu (xem
+// copyReviewToProduct() và saveReview() bên dưới).
+let copySourceProductId = null;
+
+function populateReviewProductDropdowns(){
+  const opts = liveProducts.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  const filterSel = document.getElementById('reviewProductFilter');
+  const formSel = document.getElementById('rvProduct');
+  if(filterSel){
+    const prevVal = filterSel.value;
+    filterSel.innerHTML = `<option value="">— Tất cả sản phẩm —</option>` + opts;
+    if(prevVal) filterSel.value = prevVal;
+  }
+  if(formSel){
+    // QUAN TRỌNG: hàm này được gọi lại mỗi 15 giây (watchLiveProducts — tự đồng bộ sản phẩm
+    // real-time), nên nếu không giữ lại lựa chọn hiện tại, sản phẩm bạn vừa tự tay chọn trong
+    // form đánh giá đang mở sẽ bị "nhảy" về sản phẩm đầu tiên trong danh sách ngay khi vòng
+    // lặp này chạy lại — đây chính là lỗi đã gặp phải.
+    const prevFormVal = formSel.value;
+    formSel.innerHTML = opts;
+    if(prevFormVal) formSel.value = prevFormVal;
+  }
+}
+
+function renderStarPicker(){
+  const el = document.getElementById('rvStarPicker');
+  el.innerHTML = [1,2,3,4,5].map(n=>`
+    <span class="a-star ${n<=rvStars?'on':''}" onclick="setRvStars(${n})">★</span>
+  `).join('');
+}
+function setRvStars(n){ rvStars = n; renderStarPicker(); }
+
+function handleRvAvatarUpload(e){
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    rvAvatarItem = {file, previewSrc:reader.result};
+    renderRvAvatarGrid();
+  };
+  reader.readAsDataURL(file);
+}
+function removeRvAvatar(){ rvAvatarItem = null; renderRvAvatarGrid(); }
+function renderRvAvatarGrid(){
+  const src = rvAvatarItem ? (rvAvatarItem.previewSrc || rvAvatarItem.url) : null;
+  document.getElementById('rvAvatarGrid').innerHTML = src ? `
+    <div class="media-item">
+      <img src="${src}">
+      <button class="remove-x" onclick="removeRvAvatar()">✕</button>
+    </div>` : '';
+}
+
+function handleRvImgUpload(e){
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if(!files.length) return;
+  const remaining = MAX_REVIEW_IMAGES - rvImageItems.length;
+  if(remaining <= 0){ showToast(`Đã đạt tối đa ${MAX_REVIEW_IMAGES} ảnh`); return; }
+  const toAdd = files.slice(0, remaining);
+  if(files.length > remaining) showToast(`Chỉ thêm được ${remaining} ảnh nữa (tối đa ${MAX_REVIEW_IMAGES})`);
+  toAdd.forEach(file=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      rvImageItems.push({file, previewSrc:reader.result});
+      renderRvImgGrid();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function removeRvImgItem(idx){ rvImageItems.splice(idx,1); renderRvImgGrid(); }
+function renderRvImgGrid(){
+  document.getElementById('rvImgCountLabel').textContent = `(${rvImageItems.length}/${MAX_REVIEW_IMAGES})`;
+  document.getElementById('rvImgGrid').innerHTML = rvImageItems.map((it,i)=>`
+    <div class="media-item">
+      <img src="${it.previewSrc || it.url}">
+      <button class="remove-x" onclick="removeRvImgItem(${i})">✕</button>
+    </div>
+  `).join('');
+  document.getElementById('rvImgDropText').textContent = rvImageItems.length
+    ? 'Bấm để thêm ảnh khác'
+    : 'Bấm để chọn ảnh — nhiều hơn 1 ảnh sẽ tự động chạy lần lượt';
+}
+
+function openReviewDrawer(){
+  editingReviewId = null;
+  copySourceProductId = null;
+  rvImageItems = []; rvAvatarItem = null; rvStars = 5;
+  document.getElementById('rvName').value = '';
+  document.getElementById('rvVariant').value = '';
+  document.getElementById('rvText').value = '';
+  document.getElementById('rvReply').value = '';
+  document.getElementById('rvLikes').value = '';
+  renderStarPicker(); renderRvImgGrid(); renderRvAvatarGrid();
+  const preselect = document.getElementById('reviewProductFilter').value;
+  if(preselect) document.getElementById('rvProduct').value = preselect;
+  document.getElementById('reviewDrawerTitle').textContent = 'Thêm đánh giá khách hàng';
+  document.getElementById('rvSaveBtn').textContent = '+ Thêm đánh giá';
+  document.getElementById('reviewDrawerBg').classList.add('show');
+  document.getElementById('reviewDrawer').classList.add('show');
+}
+/* Sửa 1 đánh giá đã có sẵn — mở đúng drawer đó, đổ sẵn toàn bộ dữ liệu cũ vào form (kể cả
+   ảnh cũ, giữ nguyên không upload lại trừ khi admin tự xoá/thêm ảnh mới). */
+function editReview(id){
+  const r = allReviews.find(x=>String(x.id)===String(id));
+  if(!r) return;
+  editingReviewId = id;
+  copySourceProductId = null;
+  rvImageItems = (r.images || []).map(url=>({url}));
+  rvAvatarItem = r.avatar ? {url: r.avatar} : null;
+  rvStars = r.stars || 5;
+  populateReviewProductDropdowns();
+  document.getElementById('rvProduct').value = r.productId;
+  document.getElementById('rvName').value = r.name || '';
+  document.getElementById('rvVariant').value = r.variant || '';
+  document.getElementById('rvText').value = r.text || '';
+  document.getElementById('rvReply').value = r.sellerReply || '';
+  document.getElementById('rvLikes').value = r.likes || '';
+  renderStarPicker(); renderRvImgGrid(); renderRvAvatarGrid();
+  document.getElementById('reviewDrawerTitle').textContent = 'Sửa đánh giá khách hàng';
+  document.getElementById('rvSaveBtn').textContent = 'Lưu thay đổi';
+  document.getElementById('reviewDrawerBg').classList.add('show');
+  document.getElementById('reviewDrawer').classList.add('show');
+}
+function closeReviewDrawer(){
+  document.getElementById('reviewDrawerBg').classList.remove('show');
+  document.getElementById('reviewDrawer').classList.remove('show');
+}
+
+/* ============ SAO CHÉP 1 ĐÁNH GIÁ SANG SẢN PHẨM KHÁC ============
+   Dùng khi cùng 1 khách/1 lời khen thật sự phù hợp với nhiều sản phẩm tương tự (VD: cùng
+   mẫu bán 2 màu, hoặc bộ đồ gồm nhiều món hay được khen chung) — thay vì phải gõ lại tên,
+   nội dung, tải lại ảnh từ đầu, admin chỉ cần bấm "Sao chép" rồi đổi sản phẩm đích và Lưu.
+   Mở đúng drawer "Thêm đánh giá" (editingReviewId=null) nên khi lưu sẽ TẠO ĐÁNH GIÁ MỚI,
+   không đè lên bản gốc — ảnh/avatar dùng lại đúng URL cũ trên R2, KHÔNG tải lại từ đầu. */
+function copyReviewToProduct(id){
+  const r = allReviews.find(x=>String(x.id)===String(id));
+  if(!r) return;
+  editingReviewId = null;
+  copySourceProductId = r.productId; // ghi nhớ sản phẩm GỐC — saveReview() sẽ cảnh báo nếu
+                                       // admin quên đổi sang sản phẩm khác trước khi lưu
+  rvImageItems = (r.images || []).map(url=>({url}));
+  rvAvatarItem = r.avatar ? {url: r.avatar} : null;
+  rvStars = r.stars || 5;
+  populateReviewProductDropdowns();
+  document.getElementById('rvProduct').value = r.productId; // mặc định hiện sản phẩm gốc — admin tự đổi sang sản phẩm muốn sao chép tới
+  document.getElementById('rvName').value = r.name || '';
+  document.getElementById('rvVariant').value = r.variant || '';
+  document.getElementById('rvText').value = r.text || '';
+  document.getElementById('rvReply').value = r.sellerReply || '';
+  document.getElementById('rvLikes').value = r.likes || '';
+  renderStarPicker(); renderRvImgGrid(); renderRvAvatarGrid();
+  document.getElementById('reviewDrawerTitle').textContent = '⧉ Sao chép đánh giá sang sản phẩm khác';
+  document.getElementById('rvSaveBtn').textContent = '+ Lưu bản sao';
+  document.getElementById('reviewDrawerBg').classList.add('show');
+  document.getElementById('reviewDrawer').classList.add('show');
+}
+
+async function saveReview(){
+  const productId = document.getElementById('rvProduct').value;
+  const name = document.getElementById('rvName').value.trim();
+  if(!productId){ showToast('Chọn sản phẩm cần thêm đánh giá'); return; }
+  if(!name){ showToast('Nhập tên người đánh giá'); return; }
+  // Đang ở chế độ SAO CHÉP nhưng admin quên đổi sang sản phẩm khác — hỏi lại cho chắc, tránh
+  // vô tình tạo 2 đánh giá giống hệt nhau trên ĐÚNG 1 sản phẩm.
+  if(!editingReviewId && copySourceProductId && productId === copySourceProductId){
+    if(!(await aConfirm('Bạn chưa đổi sang sản phẩm khác — sản phẩm đích vẫn đang là sản phẩm gốc.\nVẫn muốn thêm 1 bản sao nữa vào đúng sản phẩm này?', {title:'Thêm bản sao vào cùng sản phẩm?', okText:'Vẫn thêm', danger:false}))) return;
+  }
+
+  const saveBtn = document.getElementById('rvSaveBtn');
+  const status = document.getElementById('rvStatus');
+  const originalText = saveBtn.textContent;
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = `<span class="a-spinner"></span> Đang xử lý...`;
+
+  try{
+    let avatarUrl = null;
+    if(rvAvatarItem){
+      if(rvAvatarItem.url && !rvAvatarItem.file){
+        avatarUrl = rvAvatarItem.url; // ảnh đại diện cũ, giữ nguyên — không upload lại
+      } else {
+        status.textContent = 'Đang tải ảnh đại diện...';
+        const res = await API.uploadFile(rvAvatarItem.file);
+        avatarUrl = res.url;
+      }
+    }
+    const images = [];
+    for(let i=0; i<rvImageItems.length; i++){
+      if(rvImageItems[i].url && !rvImageItems[i].file){
+        images.push(rvImageItems[i].url); // ảnh cũ, giữ nguyên — không upload lại
+      } else {
+        status.textContent = `Đang tải ảnh ${i+1}/${rvImageItems.length}...`;
+        const res = await API.uploadFile(rvImageItems[i].file);
+        images.push(res.url);
+      }
+    }
+    const payload = {
+      productId, name, avatar: avatarUrl, stars: rvStars,
+      variant: document.getElementById('rvVariant').value.trim(),
+      text: document.getElementById('rvText').value.trim(),
+      images,
+      sellerReply: document.getElementById('rvReply').value.trim() || null,
+      likes: +document.getElementById('rvLikes').value || 0
+    };
+    if(editingReviewId){
+      status.textContent = 'Đang lưu thay đổi...';
+      await API.updateReview(editingReviewId, payload);
+      showToast('Đã cập nhật đánh giá');
+    } else {
+      status.textContent = 'Đang lưu đánh giá...';
+      await API.addReview(payload);
+      showToast(copySourceProductId ? 'Đã sao chép đánh giá sang sản phẩm mới' : 'Đã thêm đánh giá — hiện ngay trên trang sản phẩm');
+    }
+    copySourceProductId = null;
+    closeReviewDrawer();
+    renderReviewList();
+  }catch(err){
+    console.error(err);
+    showToast('Lỗi: ' + err.message);
+  }finally{
+    saveBtn.disabled = false;
+    saveBtn.textContent = originalText;
+    status.textContent = '';
+  }
+}
+
+function renderReviewList(){
+  const productId = document.getElementById('reviewProductFilter').value;
+  const wrap = document.getElementById('reviewListWrap');
+  wrap.innerHTML = `<div class="a-empty">Đang tải đánh giá...</div>`;
+
+  const loadFor = productId
+    ? API.getReviews(productId)
+    : API.getAllReviews();
+
+  loadFor.then(list=>{
+    allReviews = list;
+    if(list.length===0){
+      wrap.innerHTML = `<div class="a-empty">Chưa có đánh giá nào${productId ? ' cho sản phẩm này' : ''}. Bấm "+ Thêm đánh giá" để bắt đầu.</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map(r=>{
+      const productName = (liveProducts.find(p=>String(p.id)===String(r.productId)) || {}).name || r.productId;
+      return `
+      <div class="a-review-row">
+        <div class="a-review-row-top">
+          <div>
+            <b>${r.name}</b> <span style="color:var(--a-ink-soft); font-size:12.5px;">— ${productName}</span>
+            <div style="color:var(--a-gold, #C9A227); font-size:13px;">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-shrink:0;">
+            <button class="a-btn" onclick="copyReviewToProduct('${r.id}')" title="Sao chép đánh giá này sang 1 sản phẩm khác">⧉ Sao chép</button>
+            <button class="a-btn" onclick="editReview('${r.id}')">Sửa</button>
+            <button class="a-btn a-btn-danger" onclick="deleteReviewConfirm('${r.id}')">Xoá</button>
+          </div>
+        </div>
+        ${r.variant ? `<div style="font-size:12.5px; color:var(--a-ink-soft); margin:4px 0;">Phân loại: ${r.variant}</div>` : ''}
+        ${r.text ? `<p style="font-size:13px; margin:6px 0;">${r.text}</p>` : ''}
+        ${r.images.length ? `<div style="display:flex; gap:6px; margin-top:8px;">${r.images.map(img=>`<img src="${img}" style="width:56px; height:56px; object-fit:cover; border-radius:6px;">`).join('')}</div>` : ''}
+        ${r.sellerReply ? `<div style="background:var(--a-line-soft); border-radius:6px; padding:8px 10px; margin-top:8px; font-size:12.5px;"><b>Phản hồi người bán:</b> ${r.sellerReply}</div>` : ''}
+      </div>`;
+    }).join('');
+  }).catch(err=>{
+    wrap.innerHTML = `<div class="a-empty">Lỗi tải đánh giá: ${err.message}</div>`;
+  });
+}
+
+async function deleteReviewConfirm(id){
+  if(!(await aConfirm('Đánh giá sẽ biến mất khỏi trang sản phẩm.', {title:'Xoá đánh giá này?', okText:'Xoá đánh giá'}))) return;
+  try{
+    await API.deleteReview(id);
+    showToast('Đã xoá đánh giá');
+    renderReviewList();
+  }catch(err){ showToast('Lỗi: '+err.message); }
+}
+
+/* ============================================================
+   MỤC "NỘI DUNG TRANG CHỦ" — admin đổi ảnh/chữ ở các mục trang chủ mà không cần sửa code.
+   hcState lưu: {key: {file: File|null, url: string|null}} — file khác null nghĩa là admin
+   vừa chọn ảnh mới (chưa upload), url là ảnh hiện tại đang dùng (từ DB hoặc preview mới chọn).
+============================================================ */
+const HC_IMAGE_KEYS = ['heroDesktop','heroMobile','split1','split2','cat1','cat2','cat3','cat4','cat5','cat6','cat7','cat8','brand'];
+let hcState = {};
+let hcLoaded = false;
+let hcDirty = false;
+
+/* ============ THEO DÕI "CÓ THAY ĐỔI CHƯA LƯU" + ĐIỀU HƯỚNG NHANH GIỮA CÁC MỤC ============
+   Giúp sale yên tâm: hễ sửa gì trong mục Nội dung trang chủ (kể cả chọn ảnh mới) là thấy
+   ngay nhãn "Có thay đổi chưa lưu" hiện lên cạnh nút Lưu, và tự tắt sau khi Lưu thành công. */
+function hcMarkDirty(){
+  if(hcDirty) return;
+  hcDirty = true;
+  const badge = document.getElementById('hcDirtyBadge');
+  if(badge) badge.classList.add('show');
+}
+function hcClearDirty(){
+  hcDirty = false;
+  const badge = document.getElementById('hcDirtyBadge');
+  if(badge) badge.classList.remove('show');
+}
+(function initHcQuickNav(){
+  const homeView = document.getElementById('view-homepage');
+  if(!homeView) return;
+  homeView.addEventListener('input', hcMarkDirty);
+  homeView.addEventListener('change', hcMarkDirty);
+  document.querySelectorAll('.hc-quicknav-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      const target = document.getElementById(item.dataset.target);
+      if(!target) return;
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+      document.querySelectorAll('.hc-quicknav-item').forEach(x=> x.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+})();
+
+async function loadHomepageContent(){
+  if(hcLoaded) return; // đã tải rồi thì thôi, tránh gọi API lại mỗi lần chuyển tab qua lại
+  try{
+    const c = await API.getSiteContent();
+    hcState = {
+      heroDesktop: c.hero_desktop_image || '',
+      heroMobile: c.hero_mobile_image || '',
+      split1: c.split1_image || '', split2: c.split2_image || '',
+      cat1: c.cat1_image || '', cat2: c.cat2_image || '', cat3: c.cat3_image || '', cat4: c.cat4_image || '',
+      cat5: c.cat5_image || '', cat6: c.cat6_image || '', cat7: c.cat7_image || '', cat8: c.cat8_image || '',
+      brand: c.brand_image || ''
+    };
+    document.getElementById('hcHeroVideo').value = c.hero_video || '';
+    document.getElementById('hcHeroEyebrow').value = c.hero_eyebrow || '';
+    document.getElementById('hcHeroTitle').value = (c.hero_title || '').replace(/<br>/g,'\n');
+    document.getElementById('hcHeroLink1').value = c.hero_link1_text || '';
+    document.getElementById('hcHeroLink2').value = c.hero_link2_text || '';
+    document.getElementById('hcHeroLink3').value = c.hero_link3_text || '';
+    document.getElementById('hcSplit1Title').value = c.split1_title || '';
+    document.getElementById('hcSplit2Title').value = c.split2_title || '';
+    document.getElementById('hcFeaturedTitle').value = c.featured_title || '';
+    document.getElementById('hcCatTilesTitle').value = c.cat_tiles_section_title || '';
+    document.getElementById('hcCat1Label').value = c.cat1_label || '';
+    document.getElementById('hcCat2Label').value = c.cat2_label || '';
+    document.getElementById('hcCat3Label').value = c.cat3_label || '';
+    document.getElementById('hcCat4Label').value = c.cat4_label || '';
+    [5,6,7,8].forEach(n=>{ document.getElementById('hcCat'+n+'Label').value = c['cat'+n+'_label'] || ''; });
+    document.getElementById('hcPicksTitle').value = c.picks_title || '';
+    document.getElementById('hcBrandTitle').value = c.brand_title || '';
+    document.getElementById('hcBrandBody').value = c.brand_body || '';
+    document.getElementById('hcCtaEyebrow').value = c.cta_eyebrow || '';
+    document.getElementById('hcCtaTitle').value = c.cta_title || '';
+    document.getElementById('hcCtaBody').value = c.cta_body || '';
+    HC_IMAGE_KEYS.forEach(hcRenderPreview);
+    hcLoaded = true;
+  }catch(err){ showToast('Lỗi tải nội dung: '+err.message); }
+}
+
+function hcPreviewElId(key){
+  return 'hc'+key.charAt(0).toUpperCase()+key.slice(1)+'Preview';
+}
+function hcRenderPreview(key){
+  const box = document.getElementById(hcPreviewElId(key));
+  if(!box) return;
+  const img = box.querySelector('img');
+  const val = hcState[key];
+  if(val){ img.src = val; box.classList.add('has-img'); }
+  else { img.src=''; box.classList.remove('has-img'); }
+}
+function hcPickImage(e, key){
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    hcState[key] = reader.result; // preview base64 tạm — sẽ upload thật khi bấm Lưu
+    hcState[key+'__file'] = file;
+    hcRenderPreview(key);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveHomepageContent(){
+  const btn = document.getElementById('hcSaveBtn');
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  try{
+    const payload = {};
+    // Với mỗi ảnh: nếu admin vừa chọn file mới (__file tồn tại) thì upload thật lên R2 rồi lấy URL;
+    // nếu không, giữ nguyên URL cũ (không upload lại, đỡ tốn thời gian/băng thông).
+    for(const key of HC_IMAGE_KEYS){
+      const file = hcState[key+'__file'];
+      if(file){
+        btn.innerHTML = `<span class="a-spinner"></span> Đang tải ảnh...`;
+        const res = await API.uploadFile(file);
+        hcState[key] = res.url;
+      }
+    }
+    const dbKeyMap = {
+      heroDesktop:'hero_desktop_image', heroMobile:'hero_mobile_image',
+      split1:'split1_image', split2:'split2_image',
+      cat1:'cat1_image', cat2:'cat2_image', cat3:'cat3_image', cat4:'cat4_image',
+      cat5:'cat5_image', cat6:'cat6_image', cat7:'cat7_image', cat8:'cat8_image',
+      brand:'brand_image'
+    };
+    for(const key of HC_IMAGE_KEYS){
+      if(hcState[key]) payload[dbKeyMap[key]] = hcState[key];
+    }
+    payload.hero_video = document.getElementById('hcHeroVideo').value.trim();
+    payload.hero_eyebrow = document.getElementById('hcHeroEyebrow').value.trim();
+    payload.hero_title = document.getElementById('hcHeroTitle').value.trim().replace(/\n/g,'<br>');
+    payload.hero_link1_text = document.getElementById('hcHeroLink1').value.trim();
+    payload.hero_link2_text = document.getElementById('hcHeroLink2').value.trim();
+    payload.hero_link3_text = document.getElementById('hcHeroLink3').value.trim();
+    payload.split1_title = document.getElementById('hcSplit1Title').value.trim();
+    payload.split2_title = document.getElementById('hcSplit2Title').value.trim();
+    payload.featured_title = document.getElementById('hcFeaturedTitle').value.trim();
+    payload.cat_tiles_section_title = document.getElementById('hcCatTilesTitle').value.trim();
+    payload.cat1_label = document.getElementById('hcCat1Label').value.trim();
+    payload.cat2_label = document.getElementById('hcCat2Label').value.trim();
+    payload.cat3_label = document.getElementById('hcCat3Label').value.trim();
+    payload.cat4_label = document.getElementById('hcCat4Label').value.trim();
+    [5,6,7,8].forEach(n=>{ payload['cat'+n+'_label'] = document.getElementById('hcCat'+n+'Label').value.trim(); });
+    payload.picks_title = document.getElementById('hcPicksTitle').value.trim();
+    payload.brand_title = document.getElementById('hcBrandTitle').value.trim();
+    payload.brand_body = document.getElementById('hcBrandBody').value.trim();
+    payload.cta_eyebrow = document.getElementById('hcCtaEyebrow').value.trim();
+    payload.cta_title = document.getElementById('hcCtaTitle').value.trim();
+    payload.cta_body = document.getElementById('hcCtaBody').value.trim();
+
+    // Bỏ field rỗng — không ghi đè giá trị cũ trong DB bằng chuỗi rỗng nếu admin không sửa gì
+    Object.keys(payload).forEach(k=>{ if(!payload[k]) delete payload[k]; });
+
+    btn.innerHTML = `<span class="a-spinner"></span> Đang lưu...`;
+    await API.saveSiteContent(payload);
+    HC_IMAGE_KEYS.forEach(key=> delete hcState[key+'__file']); // đã upload xong, xoá cờ "file mới"
+    hcClearDirty();
+    showToast('Đã lưu nội dung trang chủ');
+  }catch(err){
+    showToast('Lỗi: '+err.message);
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = original;
+  }
+}
+</script>
+</body>
+</html>

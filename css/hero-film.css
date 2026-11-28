@@ -1,0 +1,106 @@
+/* ============ BANNER "FASHION FILM" — xem js/hero-film.js ============
+   Bố cục kiểu chiến dịch của các nhà mốt lớn: 3 khung ảnh dọc đứng cạnh nhau như 3 máy quay,
+   mỗi khung tự "cắt cảnh" lệch nhau một nhịp, ảnh zoom chậm (Ken Burns), chỉnh màu điện ảnh,
+   hạt phim, chữ "Déla" khổ lớn ở giữa, mã thời gian chạy ở góc như đang chiếu phim.
+   Điện thoại: chỉ 1 khung toàn màn hình.
+   Có video thật: admin điền "hero_video" (link .mp4) → phim ảnh được thay bằng video. */
+.hf{background:#0D0D0C; color:#fff; isolation:isolate;}
+/* Vừa khít 1 màn hình dưới thanh menu (thanh trên ~140px) để chữ + link luôn nằm trong tầm nhìn */
+@media (min-width:721px){ .hf{height:calc(100vh - 140px); min-height:540px; max-height:980px;} }
+.hf-reel{position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:#0D0D0C;}
+.hf-panel{position:relative; overflow:hidden;}
+.hf-shot{position:absolute; inset:0; margin:0; opacity:0; transition:opacity .9s cubic-bezier(.4,0,.2,1);}
+.hf-shot.is-on{opacity:1; z-index:1;}
+.hf-shot img{width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  filter:saturate(.78) contrast(1.08) brightness(.94) sepia(.06);
+  transform:scale(1.14); transition:transform 9s cubic-bezier(.25,.1,.25,1);}
+.hf-shot.is-on img{transform:scale(1.02);}
+/* Khung giữa trôi ngược chiều cho có chiều sâu */
+.hf-p2 .hf-shot img{transform:scale(1.02) translateY(-2%);}
+.hf-p2 .hf-shot.is-on img{transform:scale(1.14) translateY(1.5%);}
+.hf-pv{position:absolute; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.4s cubic-bezier(.4,0,.2,1);
+  filter:saturate(.8) contrast(1.06) brightness(.95) sepia(.05);}
+.hf-panel.is-vid .hf-pv{opacity:1;}
+.hf-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.85) contrast(1.05);}
+.hf-video{opacity:0; transition:opacity 1.4s cubic-bezier(.4,0,.2,1); z-index:1;}
+.hf.has-video .hf-video{opacity:1;}
+
+/* Lớp tối + viền tối 4 góc (vignette) cho chữ trắng đọc rõ */
+.hf-shade{position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.38) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 52%, rgba(0,0,0,.6) 100%);}
+/* Hạt phim */
+.hf-grain{position:absolute; inset:-50%; z-index:3; pointer-events:none; opacity:.07; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:hf-grain .9s steps(6) infinite;}
+@keyframes hf-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* Dòng thông tin phim trên cùng */
+.hf-top{position:absolute; z-index:4; top:22px; left:28px; right:28px; display:flex; justify-content:space-between; align-items:center;
+  font:500 10px/1 'Inter',sans-serif; letter-spacing:.26em; text-transform:uppercase; color:rgba(255,255,255,.82);}
+.hf-rec{display:flex; align-items:center; gap:10px;}
+.hf-rec i{width:6px; height:6px; border-radius:50%; background:#fff; animation:hf-rec 2s ease-in-out infinite;}
+.hf-tc{font-variant-numeric:tabular-nums; letter-spacing:.18em;}
+@keyframes hf-rec{50%{opacity:.25}}
+.hf.is-paused .hf-rec i{animation:none; opacity:.4;}
+
+/* Chữ thương hiệu khổ lớn */
+.hf-mark{position:absolute; z-index:4; left:0; right:0; top:50%; transform:translateY(-58%); text-align:center; pointer-events:none;
+  font-family:'Playfair Display',Georgia,serif; font-weight:400; font-size:clamp(96px, 17vw, 300px); line-height:1; letter-spacing:.04em;
+  color:#fff; opacity:.94; text-shadow:0 2px 40px rgba(0,0,0,.18);
+  animation:hf-mark 2.2s cubic-bezier(.22,1,.36,1) .2s both;}
+@keyframes hf-mark{from{opacity:0; letter-spacing:.16em; filter:blur(6px)}to{opacity:.94; letter-spacing:.04em; filter:none}}
+html.dl-lock .hf-mark{animation-play-state:paused;}
+
+/* Chữ dưới đáy — gọn, nhỏ, giãn chữ như nhãn chiến dịch */
+.hf-content{z-index:4; bottom:58px;}
+.hf .hero-eyebrow{font-size:10.5px; letter-spacing:.32em; margin-bottom:14px;}
+.hf .hero-content h1{font-size:22px; font-weight:400; letter-spacing:.18em; line-height:1.5; margin-bottom:22px;}
+.hf .hero-links{gap:36px;}
+.hf .hero-links a{font-size:11px; letter-spacing:.2em; text-underline-offset:6px;}
+
+/* Nút dừng / phát + thanh tiến trình cảnh */
+.hf-play{position:absolute; z-index:5; left:26px; bottom:26px; width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.55); background:rgba(0,0,0,.12); color:#fff; display:grid; place-items:center; cursor:pointer;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:background .2s, border-color .2s;}
+.hf-play svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+.hf-play .hf-ic-play{display:none; fill:currentColor; stroke:none;}
+.hf.is-paused .hf-ic-pause{display:none;}
+.hf.is-paused .hf-ic-play{display:block;}
+@media(hover:hover){ .hf-play:hover{background:rgba(255,255,255,.16); border-color:#fff;} }
+.hf-play:focus-visible{outline:1px solid #fff; outline-offset:3px;}
+.hf-progress{position:absolute; z-index:5; left:80px; right:110px; bottom:44px; height:1px; background:rgba(255,255,255,.22); overflow:hidden;}
+.hf-progress i{position:absolute; inset:0; background:#fff; transform-origin:left; transform:scaleX(0);}
+.hf.has-video .hf-progress{display:none;}
+
+/* Tắt các hiệu ứng banner cũ không còn dùng */
+.hf .hero-slide, .hf .hero-dots, .hf .hero-arrow{display:none;}
+
+@media (max-width:720px){
+  .hf-reel{grid-template-columns:1fr;}
+  .hf-p1, .hf-p3{display:none;}
+  .hf-top{top:16px; left:18px; right:18px; font-size:8.5px; letter-spacing:.2em;}
+  .hf-mark{font-size:30vw; transform:translateY(-70%);}
+  .hf-content{bottom:52px;}
+  .hf .hero-content h1{font-size:15px; letter-spacing:.14em; margin-bottom:14px;}
+  .hf .hero-eyebrow{font-size:9px; letter-spacing:.24em; margin-bottom:10px;}
+  .hf .hero-links{flex-direction:row; gap:20px;}
+  .hf .hero-links a{font-size:9.5px; letter-spacing:.14em;}
+  .hf .hero-links a:nth-child(3){display:none;}
+  .hf-play{left:16px; bottom:16px; width:32px; height:32px;}
+  .hf-progress{left:62px; right:18px; bottom:31px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .hf-grain, .hf-rec i, .hf-mark{animation:none;}
+  .hf-shot img, .hf-shot.is-on img{transition:none; transform:none;}
+}
+
+/* ============ Bản 3: phim chất liệu toàn khung (không còn 3 khung ảnh người mẫu) ============ */
+.hf-reel{display:block;}
+.hf-poster, .hf-poster img{position:absolute; inset:0; width:100%; height:100%; display:block;}
+.hf-poster img{object-fit:cover; transform:scale(1.04); animation:hf-poster 12s ease-out forwards;}
+@keyframes hf-poster{to{transform:scale(1)}}
+.hf-video{filter:none;}
+.hf.has-video .hf-progress{display:block;}
+@media (min-width:721px){ .hf{height:calc(100vh - var(--header-h, 140px));} }

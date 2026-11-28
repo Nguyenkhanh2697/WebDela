@@ -1,0 +1,4 @@
+/* ============ CHUYỂN VIEW (SPA) + FAB CHAT NỔI ============ */
+  .view{display:none;}
+  .view.active{display:block;}
+

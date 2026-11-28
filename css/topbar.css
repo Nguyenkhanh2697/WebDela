@@ -1,0 +1,22 @@
+/* ============ THANH THÔNG BÁO TRÊN CÙNG — kiểu nhà mốt ============
+   1 dải mảnh duy nhất, nền kem, chữ nhỏ thường (không viết hoa toàn bộ), mỗi lần 1 thông điệp
+   rồi mờ dần sang thông điệp tiếp theo. Bỏ dải icon chạy ngang (nội dung đã gộp vào thông điệp). */
+.announce{height:34px; padding:9px 48px; background:#F4F1EB; color:#19110B; border-bottom:1px solid #E9E4DA;
+  font:400 12.5px/16px 'League Spartan','Inter',sans-serif; letter-spacing:.03em; text-transform:none;}
+.announce-slide{transform:none; transition:opacity .9s ease;}
+.announce-slide.active{transform:none;}
+.announce-close{color:#19110B; opacity:.45; right:16px; display:grid; place-items:center;}
+.trustbar{display:none !important;}
+html.dark .announce{background:#1c1b19; color:#E9E4DA; border-color:#2a2926;}
+html.dark .announce-close{color:#E9E4DA;}
+@media (max-width:720px){ .announce{font-size:11.5px; height:32px; padding:8px 36px;} }
+@media (max-width:400px){ .announce{font-size:10.5px;} }
+
+/* Chốt an toàn: không cho cả trang trượt ngang trên điện thoại (mọi băng lướt ngang tự cuộn bên trong) */
+html{overflow-x:clip;}
+@supports not (overflow:clip){ body{overflow-x:hidden;} }
+.lv-edit .lv-grid{touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch;}
+
+/* Nút Zalo nổi: logo chuẩn phủ kín nút tròn */
+.fab-chat a.zalo{background:#0068FF !important; padding:0 !important; border:0 !important; overflow:hidden; display:grid; place-items:center; box-shadow:0 6px 18px rgba(0,104,255,.28) !important;}
+.fab-chat a.zalo svg{width:100% !important; height:100% !important; display:block;}

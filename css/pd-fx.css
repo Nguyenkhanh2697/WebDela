@@ -1,0 +1,70 @@
+/* ============================================================
+   HIỆU ỨNG TRANG CHI TIẾT — PHONG CÁCH TIẾT CHẾ KIỂU NHÀ MỐT LỚN (đi cùng js/pd-fx.js)
+   Chỉ: hiện mờ dần chậm, nhích lên rất ít, đổi ảnh mờ chéo, phóng ảnh nhẹ theo chuột.
+   KHÔNG: nảy, bật nhãn, vệt sáng trên nút, nổi khối khi rê, xoay icon.
+   Không ghi đè transform của phần tử đang dùng transform để canh vị trí (VD .pd-gallery-arrows).
+   Muốn tắt: xoá dòng <link ... pd-fx.css> và <script src="js/pd-fx.js"> trong index.html.
+============================================================ */
+:root{ --lux-ease:cubic-bezier(.25,.1,.25,1); --lux-out:cubic-bezier(.22,.61,.36,1); }
+
+/* ---------- Mở sản phẩm: ảnh hiện mờ dần, cột thông tin hiện lần lượt rất nhẹ ---------- */
+#view-product.pd-anim .pd-gallery-main{animation:pdFade 1.2s var(--lux-ease) both;}
+#view-product.pd-anim .pd-thumbs{animation:pdFade 1.2s .3s var(--lux-ease) both;}
+#view-product.pd-anim .pd-layout > div:last-child > *{animation:pdUp 1.1s var(--lux-out) both;}
+#view-product.pd-anim .pd-layout > div:last-child > *:nth-child(2){animation-delay:.06s}
+#view-product.pd-anim .pd-layout > div:last-child > *:nth-child(3){animation-delay:.12s}
+#view-product.pd-anim .pd-layout > div:last-child > *:nth-child(4){animation-delay:.18s}
+#view-product.pd-anim .pd-layout > div:last-child > *:nth-child(5){animation-delay:.24s}
+#view-product.pd-anim .pd-layout > div:last-child > *:nth-child(6){animation-delay:.30s}
+#view-product.pd-anim .pd-layout > div:last-child > *:nth-child(n+7){animation-delay:.36s}
+@keyframes pdFade{from{opacity:0;} to{opacity:1;}}
+@keyframes pdUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+/* ---------- Ảnh chính ---------- */
+/* Đổi ảnh: mờ chéo êm */
+.pd-gallery-main.img-loaded img{animation:pdFade .8s var(--lux-ease);}
+/* Rê chuột: phóng nhẹ theo vị trí con trỏ để xem chất vải (máy tính). Điểm phóng do js đặt. */
+@media(hover:hover){
+  .pd-gallery-main.pd-zoomable{cursor:zoom-in;}
+  .pd-gallery-main.pd-zoomable img{transition:transform 1s var(--lux-out), opacity .4s ease;}
+  .pd-gallery-main.pd-zoomable:hover img{transform:scale(1.5); transform-origin:var(--zx,50%) var(--zy,50%);}
+  .pd-gallery-main.pd-zoomable:hover .pd-gallery-arrows{opacity:0;}
+}
+.pd-gallery-arrows{transition:opacity .5s var(--lux-ease);}
+.pd-gallery-arrows button{transition:background .4s var(--lux-ease);}
+@media(hover:hover){ .pd-gallery-arrows button:hover{background:#fff;} }
+
+/* ---------- Ảnh nhỏ: chỉ đổi độ đậm nhạt ---------- */
+.pd-thumbs img{transition:opacity .5s var(--lux-ease), border-color .5s var(--lux-ease);}
+@media(hover:hover){ .pd-thumbs .pd-thumb-wrap:hover img, .pd-thumbs > img:hover{opacity:1;} }
+
+/* ---------- Màu & size: chuyển trạng thái êm, không nảy ---------- */
+.color-dot{transition:box-shadow .4s var(--lux-ease);}
+.color-dot.sel{box-shadow:0 0 0 2px var(--bg), 0 0 0 3px var(--ink); border-color:transparent;}
+.size-opt2{transition:background .4s var(--lux-ease), color .4s var(--lux-ease), border-color .4s var(--lux-ease);}
+@media(hover:hover){ .size-opt2:not(:disabled):not(.sel):hover{border-color:var(--ink);} }
+
+/* ---------- Nút: chỉ đổi màu nền mềm khi rê, không nổi khối, không vệt sáng ---------- */
+.pd-actions .btn{transition:background .4s var(--lux-ease), color .4s var(--lux-ease), border-color .4s var(--lux-ease), opacity .4s;}
+@media(hover:hover){ .pd-actions .btn-solid:hover{opacity:.86;} }
+
+/* ---------- Thẻ chính sách: hiện mờ dần khi cuộn tới ---------- */
+.pd-policy-card.pd-rv{opacity:0; transition:opacity 1.2s var(--lux-ease);}
+.pd-policy-card.pd-rv.in{opacity:1;}
+
+/* ---------- Mô tả / chất liệu: mở-đóng mượt ---------- */
+.accordion-head{transition:opacity .4s var(--lux-ease);}
+@media(hover:hover){ .accordion-head:hover{opacity:.65;} }
+.accordion-body{transition:max-height .6s var(--lux-out), opacity .5s var(--lux-ease);}
+.accordion-body:not(.open){opacity:0;}
+
+/* Mô tả & chất liệu: giữ đúng xuống dòng như lúc nhập trong admin (✨ Thiết kế… / 👗 Phù hợp… / • …) */
+.pd-text{white-space:pre-line;}
+
+@media (prefers-reduced-motion: reduce){
+  #view-product.pd-anim *, .pd-gallery-main.img-loaded img{animation:none !important;}
+  .pd-policy-card.pd-rv{opacity:1;}
+}
+
+/* Ô đếm ngược khuyến mãi: bỏ nhấp nháy liên tục (vẫn hiện bình thường) */
+.pd-countdown{animation:none !important;}

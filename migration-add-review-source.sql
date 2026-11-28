@@ -1,0 +1,11 @@
+-- ============================================================
+-- MIGRATION: thêm cột "reviewSourceId" — liên kết đánh giá giữa 2 sản phẩm CÙNG 1 MÓN HÀNG
+-- THẬT nhưng bán giá khác nhau (VD: bản gốc giá rẻ chạy Messenger + bản "Nhân bản" giá khác
+-- chạy landing Chuyển đổi). Khi đã liên kết, thêm đánh giá ở BẤT KỲ bên nào cũng tự động hiện
+-- ở CẢ 2 bên — không cần admin phải thêm tay 2 lần cho cùng 1 sản phẩm thật.
+-- Tự động gán liên kết này khi dùng nút "Nhân bản sản phẩm" trong admin — không cần thao tác
+-- gì thêm cho trường hợp thông thường.
+-- Chỉ cần chạy 1 LẦN nếu database đã tồn tại từ trước.
+--   wrangler d1 execute dela-db --remote --file=./migration-add-review-source.sql
+-- ============================================================
+ALTER TABLE products ADD COLUMN reviewSourceId TEXT;
