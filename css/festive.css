@@ -91,3 +91,12 @@ html.dark .fest-title{color:#EFE9DE;}
 .fest-split .split-banner-text h2{font-family:'Cormorant Garamond','Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(24px, 2.4vw, 38px); letter-spacing:.01em;}
 .fest-split .split-banner-text a{font-size:10.5px; letter-spacing:.24em;}
 @media (max-width:720px){ .fest-split{margin-top:28px;} .fest-split .split-banner{gap:12px;} }
+
+/* Dấu kết cuối khối: logo chữ + 2 đường kẻ mảnh, chú thích nhỏ dãn rộng (thay huy hiệu kim cương cũ) */
+.fest-sign{display:flex; align-items:center; justify-content:center; gap:22px; max-width:420px; margin:0 auto;}
+.fs-rule{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold) 60%, var(--gold));}
+.fs-rule:last-child{background:linear-gradient(270deg, transparent, var(--gold) 60%, var(--gold));}
+.fs-logo{height:34px; width:auto; display:block; opacity:.88;}
+.fest-sign-sub{margin-top:12px; text-align:center; font:400 10px/1 'League Spartan','Inter',sans-serif; letter-spacing:.36em; text-transform:uppercase; color:var(--gold); padding-left:.36em;}
+html.dark .fs-logo{filter:invert(1);}
+@media (max-width:720px){ .fest-sign{gap:14px; max-width:300px;} .fs-logo{height:28px;} .fest-sign-sub{font-size:9px; letter-spacing:.3em;} }
