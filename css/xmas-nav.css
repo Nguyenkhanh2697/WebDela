@@ -1,48 +1,34 @@
-/* ============ NOEL — trang trí ngồi NGAY TRÊN chữ menu (header máy tính + menu mobile) ============
-   Xen kẽ: ông già Noel cưỡi xe trượt tuyết đậu lên đầu chữ (Trang chủ, Bán Chạy, Yêu thích) và
-   lớp tuyết phủ lên đầu chữ kèm bông tuyết rơi (Mới Về, Sale). Nút menu (hamburger) đội mũ Noel.
+/* ============ NOEL — icon nhỏ dính ở CUỐI chữ menu (header máy tính + menu mobile) ============
+   Chỉ 2 mục: "Mới Về" có cục tuyết chảy nhỏ giọt xuống đầu chữ cuối, "Sale" đội mũ Noel nghiêng
+   trên chữ cuối. Nút menu (hamburger) mobile cũng đội mũ Noel.
    Dùng ::before + SVG nhúng nên không bị i18n (đổi chữ VI/EN) xoá mất.
    Muốn tắt sau mùa lễ: bỏ dòng <link> xmas-nav.css trong index.html. */
 :root{
-  --xm-sled:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M3 22h30q5 0 4-5' fill='none' stroke='%23A9864F' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M11 19v3M25 19v3' stroke='%23A9864F' stroke-width='1.4'/%3E%3Ccircle cx='11' cy='10' r='4.2' fill='%238B5E3C'/%3E%3Cpath d='M9 6.5l2 1.5 2-1.5' fill='none' stroke='%23E8C66A' stroke-width='1'/%3E%3Crect x='18' y='7.5' width='8' height='5' rx='1.5' fill='%23D7263D'/%3E%3Ccircle cx='22' cy='5.6' r='2.8' fill='%23F6C9A8'/%3E%3Cpath d='M19.2 6q0 4 2.8 4.6 2.8-.6 2.8-4.6-1.3 1.6-2.8 1.6T19.2 6z' fill='%23fff' stroke='%23E2D6CC' stroke-width='.5'/%3E%3Cpath d='M19 3.6Q21 -.6 26 1.4l1.4 2-1.6.6Q24.6 2.4 24 2.6l1 1z' fill='%23D7263D'/%3E%3Crect x='18.6' y='2.8' width='6.8' height='1.6' rx='.8' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='3.6' r='1.1' fill='%23fff'/%3E%3Cpath d='M5 12h27q1 7-5 7.6H10Q4.6 19.6 5 12z' fill='%23D7263D'/%3E%3Cpath d='M6 14.4h25' stroke='%23E8C66A' stroke-width='.9'/%3E%3C/svg%3E");
-  --xm-flakes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 14' fill='none' stroke='%237DB8E0' stroke-linecap='round'%3E%3Cpath d='M8 1v8M4.5 3l7 4M4.5 7l7-4' stroke-width='1.2'/%3E%3Cpath d='M24 3v5M21.8 4.2l4.4 2.6M21.8 6.8l4.4-2.6' stroke-width='1'/%3E%3Cg fill='%23A9D3EE' stroke='none'%3E%3Ccircle cx='16' cy='5' r='1.1'/%3E%3Ccircle cx='30' cy='10' r='.9'/%3E%3Ccircle cx='2' cy='11' r='.9'/%3E%3C/g%3E%3C/svg%3E");
-  --xm-drape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1 7Q0 3 5 3q3-3 8-1 4-2 9 0 4-2.4 9-.4 4-2 9 0 5-2.4 9 .4 6-1 8 2 1 2-1 3z' fill='%23fff' stroke='%23CFE3F1' stroke-width='.8'/%3E%3C/svg%3E");
-  --xm-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M4 15Q6 4 15 3q5 0 6 6l-3 1q-1-3-4-2l4 7z' fill='%23D7263D'/%3E%3Ccircle cx='21' cy='10' r='2.3' fill='%23fff' stroke='%23E2D6CC' stroke-width='.7'/%3E%3Crect x='2' y='14' width='18' height='4.6' rx='2.3' fill='%23fff' stroke='%23E2D6CC' stroke-width='.7'/%3E%3C/svg%3E");
+  --xm-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.5 15.5C4.5 8 8.5 3.2 14.2 3c3.6-.1 5.8 2.2 6.6 5.6l-2 .5c-.7-1.8-1.9-2.6-3.3-2.4 1.2 2.6 2.4 5.6 3 8.8z' fill='%23C8102E'/%3E%3Cpath d='M14.2 3c-2.8.6-5 3.6-6 8' fill='none' stroke='%23E8435A' stroke-width='.9' stroke-linecap='round' opacity='.7'/%3E%3Ccircle cx='20.3' cy='9.4' r='2.1' fill='%23fff' stroke='%23DCE6EE' stroke-width='.6'/%3E%3Crect x='2' y='14.2' width='18.6' height='4.4' rx='2.2' fill='%23fff' stroke='%23DCE6EE' stroke-width='.6'/%3E%3C/svg%3E");
+  --xm-drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M1.5 6.5C.5 3 4 1 6.5 2.2 9 0 13 .3 14.5 2c2.5-1.2 6.5-.4 7.7 2.2 1.3 1.8.4 3.4-1.2 3.2-1-.1-1.4.6-1.4 2.2 0 1.8-2.4 1.8-2.4 0V8.2c0-.6-.8-.8-1.6-.6-2.6.4-4.1.2-4.8.4-.8.2-1 1-1 2.5 0 2.7-3.2 2.7-3.2 0V8.6c0-.7-.6-1-1.6-.9-2.2.3-3.2-.1-3.5-1.2z' fill='%23fff' stroke='%23C9DDEC' stroke-width='.7'/%3E%3Cpath d='M5 3.6c1.5-.8 3-.8 4.2-.2' fill='none' stroke='%23E6F1F9' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-nav.main>.navitem::before, .mnav-link>span:first-child::before, .hamburger-btn::before{
-  content:''; position:absolute; pointer-events:none; background-repeat:no-repeat;}
-.mnav-link>span:first-child{position:relative;}
+.navitem[data-i18n="nav_new"]::before, .navitem-sale::before,
+.mnav-link span[data-i18n="nav_new"]::before, .mnav-link-sale span[data-i18n="nav_sale"]::before,
+.hamburger-btn::before{
+  content:''; position:absolute; pointer-events:none; background:center/contain no-repeat;
+  filter:drop-shadow(0 .5px .6px rgba(0,0,0,.18));
+}
+.mnav-link span[data-i18n="nav_new"], .mnav-link-sale span[data-i18n="nav_sale"]{position:relative;}
 
-/* ---- Xe trượt tuyết: đáy càng xe chạm sát đầu chữ ---- */
-nav.main>.navitem:nth-child(odd)::before, .mnav-link:nth-child(odd)>span:first-child::before{
-  left:50%; bottom:calc(100% - 11px); width:30px; height:18px; margin-left:-15px;
-  background:var(--xm-sled) center bottom/contain no-repeat;
-  animation:xmasSled 3.2s ease-in-out infinite;
-}
-/* ---- Tuyết phủ đầu chữ (giãn theo độ rộng chữ) + bông tuyết rơi phía trên ---- */
-nav.main>.navitem:nth-child(even)::before, .mnav-link:nth-child(even)>span:first-child::before{
-  left:-4px; right:-4px; bottom:calc(100% - 12px); height:22px;
-  background-image:var(--xm-flakes), var(--xm-drape);
-  background-size:32px 14px, 100% 8px;
-  background-position:center 0, center bottom;
-  animation:xmasSnow 3.6s ease-in-out infinite;
-}
-/* Menu mobile chữ to (26px) → trang trí to theo, chỉnh lại vị trí cho khớp đầu chữ */
-.mnav-link:nth-child(odd)>span:first-child::before{width:44px; height:26px; margin-left:-22px; bottom:calc(100% - 8px);}
-.mnav-link:nth-child(even)>span:first-child::before{left:-5px; right:-5px; bottom:calc(100% - 10px); height:30px;
-  background-size:44px 19px, 100% 11px;}
-.mnav-link{padding-top:24px;}
+/* ---- Tuyết chảy: phủ lên đầu 1–2 chữ cuối, giọt tuyết rủ xuống thân chữ ---- */
+.navitem[data-i18n="nav_new"]::before{right:-3px; top:7px; width:18px; height:11px; background-image:var(--xm-drip);}
+.mnav-link span[data-i18n="nav_new"]::before{right:-4px; top:1px; width:34px; height:20px; background-image:var(--xm-drip);}
+
+/* ---- Mũ Noel nghiêng đội lên chữ cuối ---- */
+.navitem-sale::before{right:-9px; top:1px; width:14px; height:12px; background-image:var(--xm-hat);
+  transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
+.mnav-link-sale span[data-i18n="nav_sale"]::before{right:-15px; top:-9px; width:24px; height:20px; background-image:var(--xm-hat);
+  transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
 
 /* ---- Nút menu (hamburger) mobile đội mũ Noel lệch trên vạch đầu ---- */
 .hamburger-btn{position:relative;}
-.hamburger-btn::before{left:50%; top:3px; width:18px; height:15px; margin-left:-4px;
-  background:var(--xm-hat) center/contain no-repeat; transform-origin:20% 100%;
-  animation:xmasHat 2.8s ease-in-out infinite;}
+.hamburger-btn::before{left:50%; top:5px; width:14px; height:12px; margin-left:1px; background-image:var(--xm-hat);
+  transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
 
-@keyframes xmasSled{0%,100%{transform:translateX(-3px) rotate(-2deg);} 50%{transform:translateX(3px) rotate(2deg);}}
-@keyframes xmasSnow{0%,100%{background-position:center 0, center bottom;} 50%{background-position:center 3px, center bottom;}}
-@keyframes xmasHat{0%,100%{transform:rotate(6deg);} 50%{transform:rotate(-4deg);}}
-/* Rê chuột vào chữ: xe trượt nảy lên một cái */
-@media(hover:hover){ nav.main>.navitem:nth-child(odd):hover::before{animation:xmasHop .6s ease;} }
-@keyframes xmasHop{0%,100%{transform:translateY(0);} 40%{transform:translateY(-4px);} 70%{transform:translateY(1px);}}
-@media(prefers-reduced-motion:reduce){ nav.main>.navitem::before, .mnav-link>span::before, .hamburger-btn::before{animation:none !important;} }
+@keyframes xmasHat{0%,100%{transform:rotate(14deg);} 50%{transform:rotate(6deg);}}
+@media(prefers-reduced-motion:reduce){ .navitem-sale::before, .mnav-link-sale span::before, .hamburger-btn::before{animation:none !important;} }
