@@ -111,14 +111,13 @@
   .mnav-feature:active img{transform:scale(1.03);}
 
   /* Chân menu kiểu LV/Dior: danh sách chữ nhỏ căn trái + icon mảnh, hàng cuối VI·EN và công tắc sáng/tối */
-  .mnav-foot{padding:6px 28px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); flex-shrink:0;}
-  .mnav-util{display:flex; flex-direction:column; padding:6px 0 10px;}
-  .mnav-util button, .mnav-util a{background:none; border:none; color:var(--ink); display:flex; align-items:center; gap:12px; padding:9px 0;
-    font:400 13px/1.2 'Inter',sans-serif; letter-spacing:.02em; text-align:left; text-decoration:none;}
-  .mnav-util svg{width:17px; height:17px; flex-shrink:0; color:var(--ink-soft);}
-  .mnav-count{color:var(--ink-soft); margin-left:-6px;}
-  .mnav-phone{margin-left:auto; color:var(--ink-soft); font-variant-numeric:tabular-nums; letter-spacing:.04em;}
-  .mnav-foot-row{display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid var(--line);}
+  .mnav-foot{padding:14px 28px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); flex-shrink:0;}
+  .mnav-util{display:flex; align-items:center; gap:24px;}
+  .mnav-util button, .mnav-util a{background:none; border:none; color:var(--ink); display:flex; align-items:center; gap:8px; padding:4px 0;
+    font:400 12.5px/1.2 'Inter',sans-serif; letter-spacing:.03em; text-decoration:none;}
+  .mnav-util svg{width:16px; height:16px; flex-shrink:0;}
+  .mnav-count{color:var(--ink-soft); margin-left:-4px;}
+  .mnav-foot-row{display:flex; align-items:center; justify-content:space-between; margin-top:12px;}
   .mnav-lang{display:flex; align-items:center; gap:10px;}
   .mnav-lang .lang-btn{background:none; border:none; padding:4px 0; font:400 11px/1 'Inter',sans-serif; letter-spacing:.16em; color:var(--ink-soft);}
   .mnav-lang .lang-btn.active{color:var(--ink); font-weight:500;}
