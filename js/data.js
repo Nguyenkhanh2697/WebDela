@@ -137,5 +137,18 @@ function colorName(id){ const c=COLORS.find(c=>c.id===id); if(!c) return ''; ret
 function catName(id){ const c=CATS.find(c=>c.id===id); if(!c) return id; return currentLang==='en' ? c.nameEn : c.name; }
 function collectionTagName(id){ const c=COLLECTIONS.find(c=>c.id===id); if(!c) return id; return currentLang==='en' ? c.nameEn : c.name; }
 function patternName(id){ const c=PATTERNS.find(c=>c.id===id); if(!c) return id; return currentLang==='en' ? c.nameEn : c.name; }
-function productName(p){ return (currentLang==='en' && p.nameEn) ? p.nameEn : p.name; }
+/* Mã SP chuẩn hoá: bỏ ngoặc/khoảng trắng, viết hoa, "- CĐ" → "-CD". Mã không đúng dạng (VD "Test") → bỏ qua */
+function productCode(p){
+  const c = String((p && p.code) || '').replace(/[()\s]/g,'').replace(/Đ/gi,'D').toUpperCase();
+  return /^[A-Z]{1,3}\d+(-[A-Z]+)?$/.test(c) ? c : '';
+}
+/* Tên SP luôn kèm mã ở cuối, đồng bộ mọi nơi (thẻ SP, chi tiết, giỏ hàng, đơn gửi về Sheet):
+   "Ivory Flowy Maxi Dress (V37)". Bỏ mã/"-CD"/dấu chấm cũ gõ tay trong tên để không bị lặp. */
+function productName(p){
+  const raw = ((currentLang==='en' && p.nameEn) ? p.nameEn : p.name) || '';
+  const code = productCode(p);
+  if(!code) return raw;
+  const base = raw.replace(/\s*\([A-Za-z]{1,3}\d+\)\s*(-\s*C[DĐ])?\s*\.?\s*$/i,'').replace(/\s*-\s*C[DĐ]\s*$/i,'').replace(/\s*\.\s*$/,'').trim();
+  return `${base} (${code})`;
+}
 
