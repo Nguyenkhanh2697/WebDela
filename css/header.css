@@ -112,9 +112,9 @@
 
   .mnav-foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); flex-shrink:0;}
   .mnav-util{display:grid; grid-template-columns:repeat(3,1fr);}
-  .mnav-util button{background:none; border:none; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:7px; padding:8px 4px;
-    font:400 11px/1.25 'Inter',sans-serif; letter-spacing:.03em; text-align:center;}
-  .mnav-util button + button{border-left:1px solid var(--line);}
+  .mnav-util button, .mnav-util a{background:none; border:none; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:7px; padding:8px 4px;
+    font:400 11px/1.25 'Inter',sans-serif; letter-spacing:.03em; text-align:center; text-decoration:none;}
+  .mnav-util > * + *{border-left:1px solid var(--line);}
   .mnav-util svg{width:20px; height:20px;}
   .mnav-foot-row{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px;}
   .mnav-foot-row .lang-btn{background:none; border:none; padding:4px 2px; font:400 11px/1 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);}
