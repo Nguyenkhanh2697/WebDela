@@ -54,7 +54,7 @@ html.dark .lv-edit .card-img{background:linear-gradient(180deg,#232220,#1a1918);
 /* ============ Băng lướt ngang kiểu nhà mốt (ô sát nhau, mũi tên vuông) ============ */
 .lv-track-wrap{position:relative; max-width:2400px; margin:0 auto; padding:0 clamp(0px, 3.6vw, 96px);}
 .lv-edit .lv-grid.grid{display:grid !important; grid-auto-flow:column; grid-template-columns:none !important; grid-auto-columns:calc((100% - 6px) / 4);
-  gap:2px !important; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 !important; margin:0 !important; overscroll-behavior-x:contain;}
+  gap:2px !important; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 !important; margin:0 !important; overscroll-behavior-x:contain;}
 .lv-edit .lv-grid::-webkit-scrollbar{display:none;}
 .lv-edit .lv-grid .card{scroll-snap-align:start;}
 .lv-edit .card .card-info{padding:18px 22px 10px;}
@@ -113,5 +113,5 @@ html.dark .lv-edit .card-img{background:linear-gradient(180deg,#232220,#1a1918);
 
 /* Màn cảm ứng: trình duyệt không tự kéo ngang băng sản phẩm (JS lo vuốt từng mẫu), chỉ cho cuộn dọc trang */
 @media (hover:none), (pointer:coarse){
-  .lv-edit .lv-grid.grid{overflow-x:hidden !important; touch-action:pan-y !important; scroll-snap-type:none !important;}
+  .lv-edit .lv-grid.grid{overflow-x:hidden !important; overflow-y:hidden !important; touch-action:pan-y !important; scroll-snap-type:none !important;}
 }

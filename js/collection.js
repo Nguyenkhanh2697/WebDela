@@ -78,6 +78,7 @@ function toggleFilterPanel(force){
   const open = panel.classList.toggle('open', typeof force === 'boolean' ? force : undefined);
   if(btn) btn.classList.toggle('active', open);
   document.body.classList.toggle('coll-filter-open', open);
+  document.documentElement.classList.toggle('coll-filter-lock', open);
 }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.classList.contains('coll-filter-open')) toggleFilterPanel(false); });
 /* Thanh tab danh mục + dải ảnh tiêu đề đầu trang Tổng hợp */

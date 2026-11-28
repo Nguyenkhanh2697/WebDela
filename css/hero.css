@@ -152,7 +152,7 @@
      scrollLeft do JS gán trong vòng lặp requestAnimationFrame — khiến dải ảnh đứng yên,
      không tự "chạy dây chuyền" được. Bỏ hẳn scroll-snap-type khỏi các track tự chạy này. */
   .auto-scroll-wrap{overflow:hidden; position:relative; width:100%;}
-  .auto-scroll-track{display:flex; gap:20px; overflow-x:auto; padding-bottom:0; scrollbar-width:none; -ms-overflow-style:none; width:100%;}
+  .auto-scroll-track{display:flex; gap:20px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; padding-bottom:0; scrollbar-width:none; -ms-overflow-style:none; width:100%;}
   .auto-scroll-track::-webkit-scrollbar{display:none;}
   .auto-scroll-track .card{flex:0 0 auto; width:calc((100% - 20px) / 2);}
   @media(min-width:600px){ .auto-scroll-track .card{width:calc((100% - 40px) / 3);} }

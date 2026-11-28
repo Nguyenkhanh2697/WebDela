@@ -455,6 +455,7 @@ function closeMobileNav(){
 
 /* ============ VIEW SWITCHING ============ */
 function showView(id){
+  if(id !== 'view-collection' && document.body.classList.contains('coll-filter-open') && typeof toggleFilterPanel === 'function') toggleFilterPanel(false);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'instant'});

@@ -2,7 +2,7 @@
    Thanh tab danh mục chữ nhỏ → dải ảnh tiêu đề → lưới tràn hết chiều rộng màn hình, các ô sát nhau
    nền xám studio, chữ nhỏ → nút "Bộ lọc & Sắp xếp" đen nổi giữa đáy → ngăn lọc trượt từ cạnh phải. */
 #view-collection{--lvf:'League Spartan','Inter',sans-serif;}
-.coll-tabs{display:flex; gap:26px; padding:0 clamp(16px, 3.4vw, 64px); height:52px; align-items:stretch; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid #ECECEC; background:var(--bg,#fff);}
+.coll-tabs{display:flex; gap:26px; padding:0 clamp(16px, 3.4vw, 64px); height:52px; align-items:stretch; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; border-bottom:1px solid #ECECEC; background:var(--bg,#fff);}
 .coll-tabs::-webkit-scrollbar{display:none;}
 .coll-tabs button{flex:none; border:0; background:none; padding:0; cursor:pointer; position:relative; font:300 14px/1 var(--lvf); letter-spacing:.01em; color:#6f6f6f; white-space:nowrap;}
 .coll-tabs button.active{color:#19110B; font-weight:400;}
@@ -46,9 +46,11 @@ body.coll-filter-open .coll-filter-fab{opacity:0; pointer-events:none;}
 
 /* Ngăn lọc trượt từ cạnh phải */
 .coll-filter-bg{position:fixed; inset:0; z-index:140; background:rgba(17,17,17,.35); opacity:0; pointer-events:none; transition:opacity .35s ease;}
-body.coll-filter-open .coll-filter-bg{opacity:1; pointer-events:auto;}
+body.coll-filter-open .coll-filter-bg{opacity:1; pointer-events:auto; touch-action:none;}
+/* Khoá cuộn trang phía sau khi mở bộ lọc (máy tính + điện thoại) */
+html.coll-filter-lock, html.coll-filter-lock body{overflow:hidden; overscroll-behavior:none;}
 #view-collection .filter-panel{position:fixed; z-index:145; top:0; right:0; bottom:0; width:min(420px, 92vw); max-height:none; margin:0; padding:0 28px 28px;
-  background:#fff; border:0; overflow-y:auto; transform:translateX(100%); transition:transform .45s cubic-bezier(.22,1,.36,1); box-shadow:-20px 0 60px rgba(0,0,0,.12);}
+  background:#fff; border:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; transform:translateX(100%); transition:transform .45s cubic-bezier(.22,1,.36,1); box-shadow:-20px 0 60px rgba(0,0,0,.12);}
 #view-collection .filter-panel.open{transform:none; max-height:none; margin:0; padding:0 28px 28px; background:#fff; border:0;}
 #view-collection .filter-panel-grid{grid-template-columns:1fr; gap:22px;}
 #view-collection .filter-group h4{font:400 13px/1 var(--lvf); letter-spacing:.06em; text-transform:uppercase; margin-bottom:12px;}

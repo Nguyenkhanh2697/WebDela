@@ -165,7 +165,7 @@
   .review-text{font-size:13.5px; line-height:1.6; margin:0 0 12px;}
 
   .review-photos-wrap{display:block; width:100%; overflow:hidden; margin-bottom:14px; border-radius:8px; min-width:0;}
-  .review-photos-track{display:flex; justify-content:flex-start; width:100%; gap:6px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; min-width:0;}
+  .review-photos-track{display:flex; justify-content:flex-start; width:100%; gap:6px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -ms-overflow-style:none; min-width:0;}
   .review-photos-track::-webkit-scrollbar{display:none;}
   .review-photo{flex:0 0 auto; width:120px; height:120px; border-radius:8px; overflow:hidden; cursor:pointer;}
   .review-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease;}
@@ -259,7 +259,7 @@
   .review-fb-like-badge svg{width:10px; height:10px; color:#fff;}
   .review-fb-like-count{font-weight:600; color:var(--ink); margin-left:2px;}
   .review-fb-time{color:var(--ink-soft);}
-  .review-fb-photos{display:flex; gap:6px; margin:8px 0 6px; overflow-x:auto;}
+  .review-fb-photos{display:flex; gap:6px; margin:8px 0 6px; overflow-x:auto; overflow-y:hidden;}
   .review-fb-photos .review-photo{width:84px; height:84px; flex-shrink:0; border-radius:8px;}
   .review-fb-reply{display:flex; align-items:flex-start; gap:10px; margin:12px 0 0 32px;}
   .review-fb-reply .review-fb-avatar{width:32px; height:32px;}

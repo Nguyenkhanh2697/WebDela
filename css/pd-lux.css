@@ -130,7 +130,7 @@ html.dark #view-product .size-opt2{background:transparent; color:var(--ink);}
 .rv-bar{display:grid; grid-template-columns:34px 1fr 28px; align-items:center; gap:10px; font:300 12.5px 'League Spartan',sans-serif; color:#555;}
 .rv-bar i{display:block; height:4px; background:#EEEBE5; overflow:hidden;} .rv-bar i b{display:block; height:100%; background:#19110B;}
 .rv-bar em{font-style:normal; text-align:right; color:#999;}
-.rv-photos{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; justify-content:flex-end;}
+.rv-photos{display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; justify-content:flex-end;}
 .rv-photos::-webkit-scrollbar{display:none;}
 .rv-photos button{flex:none; width:72px; height:90px; padding:0; border:0; background:#eee; cursor:pointer; overflow:hidden;}
 .rv-photos img{width:100%; height:100%; object-fit:cover; display:block;}
