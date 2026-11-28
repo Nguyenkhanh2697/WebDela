@@ -32,7 +32,7 @@
   .icon-btn.active svg{fill:currentColor; animation:wishPop .35s ease;}
   @keyframes wishPop{0%{transform:scale(1);} 35%{transform:scale(1.25);} 100%{transform:scale(1);}}
   .icon-btn svg{width:20px; height:20px;}
-  .badge-count{position:absolute; top:-6px; right:-8px; background:var(--wine); color:#fff; font-size:10px; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; font-weight:600;}
+  .badge-count{position:absolute; top:-6px; right:-8px; background:var(--wine); color:var(--bg); font-size:10px; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; font-weight:600;}
   .hotline-btn{display:flex; align-items:center; gap:6px; border:1px solid var(--ink); padding:7px 14px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:500;}
   .hamburger-btn{display:none; background:none; border:none; color:var(--ink); align-items:center; justify-content:center; min-width:44px; min-height:44px;}
   .hamburger-btn svg{width:22px; height:22px;}

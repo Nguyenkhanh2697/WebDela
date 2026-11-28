@@ -165,3 +165,29 @@
   .pd-fbpage{display:none;}
   .landing-locked .pd-fbpage{display:block; padding:0 24px; margin-top:8px;}
   @media(max-width:720px){ .landing-locked .pd-fbpage{padding:0 16px;} }
+
+/* ============ DARK MODE: các chữ/nút tô cứng màu tối → đổi sang màu sáng cho khỏi chìm vào nền ============ */
+html.dark .fest-cap, html.dark .fest-title, html.dark .fest{color:#EFE9DE;}
+html.dark .coll-tabs button:hover, html.dark .coll-tabs button.active{color:var(--ink);}
+html.dark .pd-tb-add{background:transparent; color:var(--ink); border-color:var(--ink);}
+html.dark .lv-arrow{background:var(--card); color:var(--ink);}
+html.dark .card .card-wish svg, html.dark .lv-edit .card-wish svg{color:#19110B;}
+html.dark .badge-count{color:var(--bg);}
+/* Biến màu chữ riêng của các khối kiểu nhà mốt (lv-type.css, pd-lux.css) — bản tối */
+html.dark{--lv-ink:var(--ink); --lv-grey:#A39D93; --pd-ink:var(--ink);}
+html.dark .lv-eyebrow{color:var(--ink-soft);}
+html.dark #view-product{--pd-ink:var(--ink); --pd-grey:#A39D93; --pd-line:#3D3A35;}
+html.dark #view-product .pd-actions-row .btn{background:transparent; color:var(--ink); border-color:var(--ink);}
+html.dark #view-product .pd-actions .btn-solid{background:var(--ink); color:var(--bg);}
+html.dark #view-product .size-opt2{border-color:#4A463F;}
+html.dark #view-product .size-opt2.sel{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+html.dark #view-product .size-opt2:disabled{color:#6A655D; background:repeating-linear-gradient(135deg,#2A2825 0 6px,#33302C 6px 7px);}
+html.dark #view-product .pd-countdown{background:#2C2A27;}
+html.dark #view-product .accordion-body, html.dark .pd-tb-txt span, html.dark .rv-bar{color:#C9C3B8;}
+html.dark .rv-count{color:#A39D93;}
+html.dark .pd-gallery-col .pd-gallery-main, html.dark .pd-gallery-main{background:#2C2A27;}
+html.dark .pd-gallery-arrows button:hover{background:var(--card);}
+html.dark .rv-d-sort select, html.dark .fp-sort-slot select{background:var(--card); color:var(--ink); border-color:#4A463F;}
+html.dark #view-collection .empty-state{background:var(--card);}
+html.dark .coll-tabs button{color:#A39D93;}
+html.dark .lv-edit .price-row{color:#A39D93;}
