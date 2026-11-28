@@ -32,3 +32,9 @@
 
 @keyframes xmasHat{0%,100%{transform:rotate(14deg);} 50%{transform:rotate(6deg);}}
 @media(prefers-reduced-motion:reduce){ .navitem-sale::before, .mnav-link-sale span::before, .hamburger-btn::before{animation:none !important;} }
+
+/* ---- Tuyết chảy phủ lên vành tròn kính lúp (header + đầu menu mobile) ---- */
+header.site .icon-btn[onclick*="openSearch"]::before, .mnav-head-icons .icon-btn[onclick*="openSearch"]::before{
+  content:''; position:absolute; pointer-events:none; left:6px; top:4px; width:15px; height:9px;
+  background:var(--xm-drip) center/contain no-repeat; filter:drop-shadow(0 .5px .6px rgba(0,0,0,.18));
+}
