@@ -113,3 +113,6 @@
   .mega-feature h4{margin:0 0 6px; font-size:13px; letter-spacing:.05em; text-transform:uppercase; font-weight:500;}
   .mega-feature p{margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
 
+
+/* Ảnh Lookbook trong menu: ảnh chụp thật, cắt ngang lấy khung cửa + người mẫu, chỉnh màu dịu kiểu ấn phẩm thời trang */
+.mega-feature .mega-lookbook-img{object-fit:cover; object-position:50% 38%; filter:saturate(.82) contrast(1.04) sepia(.08);}
