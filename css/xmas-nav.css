@@ -1,27 +1,29 @@
-/* ============ NOEL — icon nhỏ phía TRÊN chữ menu header ============
-   Xen kẽ: ông già Noel (Trang chủ, Bán Chạy) và cụm tuyết rơi (Mới Về, Sale).
-   Dùng ::before + ảnh SVG nhúng nên không bị i18n (đổi chữ VI/EN) xoá mất.
+/* ============ NOEL — trang trí ngồi NGAY TRÊN chữ menu header ============
+   Xen kẽ: ông già Noel cưỡi xe trượt tuyết đậu lên đầu chữ (Trang chủ, Bán Chạy) và
+   lớp tuyết phủ lên đầu chữ kèm bông tuyết rơi (Mới Về, Sale) — như hoà vào chữ.
+   Dùng ::before + SVG nhúng nên không bị i18n (đổi chữ VI/EN) xoá mất.
    Muốn tắt sau mùa lễ: bỏ dòng <link> xmas-nav.css trong index.html. */
-nav.main>.navitem::before{
-  content:''; position:absolute; left:50%; top:-13px; width:18px; height:18px;
-  margin-left:-9px; background:center/contain no-repeat; pointer-events:none;
-  transform-origin:50% 90%;
-}
-/* Ông già Noel: mũ đỏ chóp lệch + quả bông, viền lông trắng, mặt hồng, râu trắng */
+nav.main>.navitem::before{content:''; position:absolute; pointer-events:none; background-repeat:no-repeat;}
+
+/* Xe trượt tuyết: đáy càng xe chạm sát đầu chữ */
 nav.main>.navitem:nth-child(odd)::before{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 13C8 6 14 2 21 3c4 1 6 4 7 7l-3 1c-2-3-5-3-6-2l6 4z' fill='%23D7263D'/%3E%3Ccircle cx='27' cy='11' r='2.6' fill='%23fff' stroke='%23E2D6CC' stroke-width='.8'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23F6C9A8'/%3E%3Cpath d='M9 17.5Q9 27 16 29q7-2 7-11.5-2 4-7 4t-7-4z' fill='%23fff' stroke='%23E2D6CC' stroke-width='.8'/%3E%3Cpath d='M12.5 20.6q1.8-1.8 3.5-.4 1.7-1.4 3.5.4-1.8 1-3.5 0-1.7 1-3.5 0z' fill='%23fff' stroke='%23E2D6CC' stroke-width='.6'/%3E%3Crect x='6' y='11' width='20' height='4.4' rx='2.2' fill='%23fff' stroke='%23E2D6CC' stroke-width='.8'/%3E%3Ccircle cx='13.6' cy='17.4' r='.95' fill='%233A2A20'/%3E%3Ccircle cx='18.4' cy='17.4' r='.95' fill='%233A2A20'/%3E%3Ccircle cx='16' cy='19.4' r='1.2' fill='%23E07B7B'/%3E%3C/svg%3E");
-  animation:xmasSway 2.8s ease-in-out infinite;
+  left:50%; bottom:calc(100% - 11px); width:30px; height:18px; margin-left:-15px;
+  background:center bottom/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M3 22h30q5 0 4-5' fill='none' stroke='%23A9864F' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M11 19v3M25 19v3' stroke='%23A9864F' stroke-width='1.4'/%3E%3Ccircle cx='11' cy='10' r='4.2' fill='%238B5E3C'/%3E%3Cpath d='M9 6.5l2 1.5 2-1.5' fill='none' stroke='%23E8C66A' stroke-width='1'/%3E%3Crect x='18' y='7.5' width='8' height='5' rx='1.5' fill='%23D7263D'/%3E%3Ccircle cx='22' cy='5.6' r='2.8' fill='%23F6C9A8'/%3E%3Cpath d='M19.2 6q0 4 2.8 4.6 2.8-.6 2.8-4.6-1.3 1.6-2.8 1.6T19.2 6z' fill='%23fff' stroke='%23E2D6CC' stroke-width='.5'/%3E%3Cpath d='M19 3.6Q21 -.6 26 1.4l1.4 2-1.6.6Q24.6 2.4 24 2.6l1 1z' fill='%23D7263D'/%3E%3Crect x='18.6' y='2.8' width='6.8' height='1.6' rx='.8' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='3.6' r='1.1' fill='%23fff'/%3E%3Cpath d='M5 12h27q1 7-5 7.6H10Q4.6 19.6 5 12z' fill='%23D7263D'/%3E%3Cpath d='M6 14.4h25' stroke='%23E8C66A' stroke-width='.9'/%3E%3C/svg%3E");
+  animation:xmasSled 3.2s ease-in-out infinite;
 }
-/* Cụm tuyết rơi: bông tuyết lớn + bông nhỏ + hạt tuyết, xanh băng nhạt */
+/* Tuyết phủ đầu chữ (giãn theo độ rộng chữ) + bông tuyết rơi phía trên */
 nav.main>.navitem:nth-child(even)::before{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%237DB8E0' stroke-linecap='round'%3E%3Cg stroke-width='1.8'%3E%3Cpath d='M14 6v16M7.1 10l13.8 8M7.1 18l13.8-8'/%3E%3Cpath d='M11.6 7.4 14 9.6l2.4-2.2M11.6 20.6 14 18.4l2.4 2.2M6.6 13.2l3.2.8-1 3M21.4 13.2l-3.2.8 1 3M8.8 10.4l1 3.2M19.2 10.4l-1 3.2'/%3E%3C/g%3E%3Cpath d='M26 3v7M23 4.8l6 3.4M23 8.2l6-3.4' stroke-width='1.3'/%3E%3Cg fill='%23A9D3EE' stroke='none'%3E%3Ccircle cx='26' cy='17' r='1.5'/%3E%3Ccircle cx='5' cy='25' r='1.3'/%3E%3Ccircle cx='21' cy='26' r='1'/%3E%3Ccircle cx='12' cy='28.5' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
-  animation:xmasDrift 3.6s ease-in-out infinite;
+  left:-4px; right:-4px; bottom:calc(100% - 12px); height:22px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 14' fill='none' stroke='%237DB8E0' stroke-linecap='round'%3E%3Cpath d='M8 1v8M4.5 3l7 4M4.5 7l7-4' stroke-width='1.2'/%3E%3Cpath d='M24 3v5M21.8 4.2l4.4 2.6M21.8 6.8l4.4-2.6' stroke-width='1'/%3E%3Cg fill='%23A9D3EE' stroke='none'%3E%3Ccircle cx='16' cy='5' r='1.1'/%3E%3Ccircle cx='30' cy='10' r='.9'/%3E%3Ccircle cx='2' cy='11' r='.9'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1 7Q0 3 5 3q3-3 8-1 4-2 9 0 4-2.4 9-.4 4-2 9 0 5-2.4 9 .4 6-1 8 2 1 2-1 3z' fill='%23fff' stroke='%23CFE3F1' stroke-width='.8'/%3E%3C/svg%3E");
+  background-size:32px 14px, 100% 8px;
+  background-position:center 0, center bottom;
+  animation:xmasSnow 3.6s ease-in-out infinite;
 }
-@keyframes xmasSway{0%,100%{transform:rotate(-8deg);} 50%{transform:rotate(8deg);}}
-@keyframes xmasDrift{0%,100%{transform:translateY(-1px) rotate(0);} 50%{transform:translateY(2px) rotate(25deg);}}
-/* Rê chuột vào chữ: icon nhún nhảy một cái */
-@media(hover:hover){
-  nav.main>.navitem:hover::before{animation:xmasHop .6s ease;}
-}
-@keyframes xmasHop{0%,100%{transform:translateY(0) scale(1);} 40%{transform:translateY(-4px) scale(1.15);} 70%{transform:translateY(1px) scale(.97);}}
+@keyframes xmasSled{0%,100%{transform:translateX(-3px) rotate(-2deg);} 50%{transform:translateX(3px) rotate(2deg);}}
+@keyframes xmasSnow{0%,100%{background-position:center 0, center bottom;} 50%{background-position:center 3px, center bottom;}}
+/* Rê chuột vào chữ: xe trượt nảy lên một cái */
+@media(hover:hover){ nav.main>.navitem:nth-child(odd):hover::before{animation:xmasHop .6s ease;} }
+@keyframes xmasHop{0%,100%{transform:translateY(0);} 40%{transform:translateY(-4px);} 70%{transform:translateY(1px);}}
 @media(prefers-reduced-motion:reduce){ nav.main>.navitem::before{animation:none !important;} }
