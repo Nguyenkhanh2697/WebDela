@@ -82,9 +82,34 @@ function toggleFilterPanel(force){
 }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.classList.contains('coll-filter-open')) toggleFilterPanel(false); });
 /* Thanh tab danh mục + dải ảnh tiêu đề đầu trang Tổng hợp */
+/* Mỗi mục một câu slogan riêng, hiện dưới tiêu đề ảnh đầu trang Tổng hợp */
+const COLL_SLOGANS = {
+  all:     ['Mỗi thiết kế là một câu chuyện, chọn câu chuyện của riêng bạn.', 'Every piece tells a story, find the one that is yours.'],
+  new:     ['Vừa rời bàn may, chờ bạn mặc lần đầu tiên.', 'Fresh off the cutting table, waiting for its first wear.'],
+  sale:    ['Vẫn chất liệu ấy, đường may ấy, chỉ là giá dịu dàng hơn.', 'Same fabric, same craft, simply a gentler price.'],
+  dam:     ['Một chiếc đầm đẹp, đủ để cả ngày trở nên đáng nhớ.', 'One beautiful dress is enough to make the day memorable.'],
+  set:     ['Phối sẵn từ đầu đến chân, bạn chỉ cần tự tin bước ra ngoài.', 'Styled head to toe, all you need is to step out.'],
+  vay:     ['Mỗi bước đi là một nhịp tà váy, nhẹ nhàng và nữ tính.', 'Every step sways with grace, light and feminine.'],
+  ao:      ['Chiếc áo đúng ý, nền tảng của mọi lần phối đồ.', 'The right top, the start of every great outfit.'],
+  quan:    ['Thoải mái trong từng chuyển động, thanh lịch trong từng dáng đứng.', 'Easy in every move, elegant in every pose.'],
+  khoac:   ['Lớp áo ngoài ấm áp, giữ trọn phong cách cho ngày se lạnh.', 'A warm outer layer that keeps your style on cool days.'],
+  denim:   ['Denim không bao giờ cũ, chỉ có cách mặc mới mẻ hơn.', 'Denim never ages, it only finds new ways to be worn.'],
+  len:     ['Sợi len mềm mại, ôm lấy bạn như một cái ôm mùa đông.', 'Soft knits that hold you like a winter embrace.'],
+  'tag-ngan': ['Ngắn gọn, năng động, sẵn sàng cho mọi cuộc hẹn.', 'Short, lively and ready for every plan.'],
+  'tag-dai':  ['Dáng dài thướt tha, thanh lịch trong từng chuyển động.', 'Long and flowing, graceful in every movement.'],
+  'tag-he':   ['Nắng hè rực rỡ, chất vải nhẹ tênh cho ngày dài.', 'Bright summer sun, airy fabrics for long days.'],
+  'tag-dong': ['Ấm áp mà vẫn tinh tế, cho những ngày cuối năm.', 'Warm yet refined, for the closing days of the year.']
+};
+let collSloganKey = 'all';
+function renderCollSlogan(){
+  const el = document.getElementById('collHeroSub'); if(!el) return;
+  const s = COLL_SLOGANS[collSloganKey] || COLL_SLOGANS.all;
+  el.textContent = currentLang==='en' ? s[1] : s[0];
+}
 function updateCollChrome(key, title){
   document.querySelectorAll('#collTabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===key));
   const h = document.getElementById('collHeroTitle'); if(h) h.textContent = title;
+  collSloganKey = key; renderCollSlogan();
   const act = document.querySelector('#collTabs button.active'); if(act && act.scrollIntoView) act.scrollIntoView({block:'nearest', inline:'center'});
 }
 function updateFilterActiveCount(){

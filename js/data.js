@@ -145,7 +145,7 @@ function productCode(p){
 /* Tên SP luôn kèm mã ở cuối, đồng bộ mọi nơi (thẻ SP, chi tiết, giỏ hàng, đơn gửi về Sheet):
    "Ivory Flowy Maxi Dress (V37)". Bỏ mã/"-CD"/dấu chấm cũ gõ tay trong tên để không bị lặp. */
 function productName(p){
-  const raw = ((currentLang==='en' && p.nameEn) ? p.nameEn : p.name) || '';
+  const raw = (((currentLang==='en' && p.nameEn) ? p.nameEn : p.name) || '').replace(/\s*[—–]\s*/g, ', ');
   const code = productCode(p);
   if(!code) return raw;
   const base = raw.replace(/\s*\([A-Za-z]{1,3}\d+\)\s*(-\s*C[DĐ])?\s*\.?\s*$/i,'').replace(/\s*-\s*C[DĐ]\s*$/i,'').replace(/\s*\.\s*$/,'').trim();

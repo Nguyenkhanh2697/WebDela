@@ -43,7 +43,7 @@ function updateSeoForProduct(p){
 /* Khi về lại trang chủ (không xem sản phẩm cụ thể nào) — trả canonical + gỡ schema Product về
    đúng trạng thái mặc định, tránh Google hiểu nhầm trang chủ là 1 trang sản phẩm cụ thể nào. */
 function resetSeoToHome(){
-  document.title = 'Bộ sưu tập Thu — Đông 2026 | Déla Studio: Vẻ đẹp tối giản';
+  document.title = 'Bộ sưu tập Thu Đông 2026 | Déla Studio: Vẻ đẹp tối giản';
   const canonicalEl = document.getElementById('canonicalLink');
   if(canonicalEl) canonicalEl.href = 'https://delastudio.com.vn/';
   const schemaEl = document.getElementById('productSchema');
@@ -483,10 +483,10 @@ function sampleReviews(p){
     'Quality exceeded expectations for the price.',
     'Very flattering fit, highly recommend trying it.',
     'The color looks even better in person than online.',
-    'Ordered a second time — quality is consistently great.',
+    'Ordered a second time, quality is consistently great.',
     'Fits perfectly, breathable fabric, well worth it.',
     'Sturdy stitching, thoughtful details, very pleased.',
-    'Looks amazing on — perfect for both work and parties.',
+    'Looks amazing on, perfect for both work and parties.',
     'You can just feel the quality the moment you touch it.',
     'Simple, easy-to-wear style, never gets old.',
     'The fabric drapes beautifully, not stiff at all.',
@@ -499,10 +499,10 @@ function sampleReviews(p){
     'Thick enough fabric, no worries about it being see-through.',
     "You can tell it's a cut above cheaper alternatives.",
     'This cut flatters both curvier and slimmer figures.',
-    "Didn't expect this quality at this price — such a steal.",
+    "Didn't expect this quality at this price, such a steal.",
     'Worth every penny, might grab another color too.',
     'Smooth fabric, even stitching, no flaws I could find.',
-    "If you're on the fence, just get it — no regrets.",
+    "If you're on the fence, just get it, no regrets.",
     'Light, flowy fit that hides the tummy while staying elegant.',
     'Bought it for my mom and she keeps complimenting the fabric.',
     "Great for the office yet doesn't feel restrictive at all.",
@@ -518,7 +518,7 @@ function sampleReviews(p){
   ];
   const repliesEn = [
     'Thank you so much for trusting Déla! 🤍',
-    'Thanks for the kind review — hope you love wearing it! 🤍',
+    'Thanks for the kind review, hope you love wearing it! 🤍',
     'We really appreciate your support, see you again soon! 🤍',
     'Thank you for loving our product! 🤍'
   ];
@@ -659,10 +659,10 @@ function addToCartFromPD(){
    gợi ý size theo chiều cao + cân nặng). Gộp về 1 nguồn duy nhất để tránh sửa 1 nơi quên nơi
    kia, dữ liệu luôn khớp nhau. */
 const SIZE_CHART_DATA = [
-  {size:'S',  weight:[44,50], height:[150,158], bust:'82–86',  waist:'64–68',  hip:'85–88'},
-  {size:'M',  weight:[51,56], height:[155,162], bust:'87–92',  waist:'68–72',  hip:'90–93'},
-  {size:'L',  weight:[56,60], height:[158,165], bust:'92–96',  waist:'73–76',  hip:'94–96'},
-  {size:'XL', weight:[61,66], height:[160,168], bust:'96–102', waist:'77–82',  hip:'98–102'},
+  {size:'S',  weight:[44,50], height:[150,158], bust:'82-86',  waist:'64-68',  hip:'85-88'},
+  {size:'M',  weight:[51,56], height:[155,162], bust:'87-92',  waist:'68-72',  hip:'90-93'},
+  {size:'L',  weight:[56,60], height:[158,165], bust:'92-96',  waist:'73-76',  hip:'94-96'},
+  {size:'XL', weight:[61,66], height:[160,168], bust:'96-102', waist:'77-82',  hip:'98-102'},
 ];
 function sizeChartMiniHTML(){
   return `<table class="size-guide-table size-guide-table-mini">

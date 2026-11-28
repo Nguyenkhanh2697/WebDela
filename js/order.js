@@ -62,7 +62,7 @@ function showThankYou(order){
     const head = document.querySelector('#view-thankyou .section-head');
     if(head) head.classList.add('in-view');
   } else {
-    console.error('[Déla] Không tìm thấy #view-thankyou trong trang — index.html đang deploy có thể là bản cũ, chưa có màn Cảm ơn mới.');
+    console.error('[Déla] Không tìm thấy #view-thankyou trong trang, index.html đang deploy có thể là bản cũ, chưa có màn Cảm ơn mới.');
   }
   if(location.pathname !== '/cam-on') history.pushState({}, '', '/cam-on');
 }

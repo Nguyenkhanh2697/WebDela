@@ -79,7 +79,7 @@
       lastGridFor = key;
       var vids = (p.videoList || []).filter(function(v){ return !/youtube\.com|youtu\.be/.test(v); }).slice(0, 1);
       grid.innerHTML = vids.map(function(v){ return '<figure class="pd-cell pd-cell-video"><video src="' + v + '" muted loop playsinline autoplay preload="metadata"></video></figure>'; }).join('') +
-        (p.gallery || []).map(function(g, i){ return '<figure class="pd-cell"><img src="' + g + '" alt="' + productName(p).replace(/"/g, '&quot;') + ' — ' + (i + 1) + '" ' + (i < 2 ? '' : 'loading="lazy" ') + 'decoding="async"></figure>'; }).join('');
+        (p.gallery || []).map(function(g, i){ return '<figure class="pd-cell"><img src="' + g + '" alt="' + productName(p).replace(/"/g, '&quot;') + ', ' + (i + 1) + '" ' + (i < 2 ? '' : 'loading="lazy" ') + 'decoding="async"></figure>'; }).join('');
       grid.classList.toggle('is-odd', ((p.gallery || []).length + vids.length) % 2 === 1);
     }
     // Thanh mua dính
