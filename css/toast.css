@@ -40,9 +40,9 @@
 .dt-shop .dt-x:hover{background:#F2F2EF;}
 .dt-shop .dt-bar{background:#111; opacity:.85;}
 .dt-shop .dt-error .dt-bar, .dt-shop .dt-heart .dt-bar{background:#B0272A;}
-html.dark .dt-shop .dt-in{background:rgba(28,28,28,.96); border-color:#333331;}
+html.dark .dt-shop .dt-in{background:rgba(48,45,41,.97); border-color:#3D3A35;}
 html.dark .dt-shop .dt-msg, html.dark .dt-shop .dt-x{color:#F2F2F0;}
-html.dark .dt-shop .dt-ic{background:#F2F2F0; color:#111;}
+html.dark .dt-shop .dt-ic{background:#EEE9E0; color:#242220;}
 html.dark .dt-shop .dt-bar{background:#F2F2F0;}
 
 /* ---- Trang quản trị: tông tím ---- */

@@ -60,10 +60,10 @@ html.coll-filter-lock, html.coll-filter-lock body{overflow:hidden; overscroll-be
 .fp-close svg{width:20px; height:20px;}
 .fp-sort-slot select{width:100%; height:46px; margin-bottom:24px; padding:0 14px; border:1px solid #D8D8D8; border-radius:0; background:#fff; font:300 14px var(--lvf);}
 
-html.dark .coll-tabs{border-color:#2a2a2a;}
+html.dark .coll-tabs{border-color:#3D3A35;}
 html.dark .coll-tabs button.active{color:var(--ink);} html.dark .coll-tabs button.active::after{background:var(--ink);}
-html.dark #view-collection #collectionGrid{background:#222;}
-html.dark #view-collection .card{background:linear-gradient(180deg,#232220,#1a1918);}
+html.dark #view-collection #collectionGrid{background:#33302C;}
+html.dark #view-collection .card{background:linear-gradient(180deg,#302D29,#292724);}
 html.dark #view-collection .filter-panel, html.dark .fp-head{background:var(--bg);}
 #view-collection{overflow-x:clip;}
 

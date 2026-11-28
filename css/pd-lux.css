@@ -97,7 +97,7 @@
 .pd-tb-buy{background:#19110B; color:#fff; border:1px solid #19110B; min-width:240px;}
 @media (max-width:899px){ .pd-topbar{display:none;} }
 
-html.dark .pd-topbar{background:rgba(20,20,19,.96); border-color:#2a2a2a;}
+html.dark .pd-topbar{background:rgba(36,34,32,.96); border-color:#3D3A35;}
 html.dark #view-product .pd-title, html.dark #view-product .variant-block h5, html.dark .pd-tb-txt b{color:var(--ink);}
 html.dark #view-product .size-opt2{background:transparent; color:var(--ink);}
 #view-product .variant-block h5:has(#pdColorName){justify-content:flex-start; gap:4px;}

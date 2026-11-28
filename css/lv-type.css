@@ -51,7 +51,7 @@
   .grid{gap:10px 10px;}
   .lv-edit .lv-grid{gap:10px;}
 }
-html.dark .card .card-img{background:linear-gradient(180deg,#232220,#1a1918);}
+html.dark .card .card-img{background:linear-gradient(180deg,#302D29,#292724);}
 html.dark .card .card-info h3, html.dark .card .price-row .price-new, html.dark .lv-title, html.dark .fest-title{color:var(--ink);}
 
 /* Nút tim yêu thích: vùng bấm 44px (dễ bấm trúng trên điện thoại), icon 20px cân góc trên phải */

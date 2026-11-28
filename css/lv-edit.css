@@ -30,7 +30,7 @@
 html.dark .lv-edit{background:var(--bg);}
 html.dark .lv-title, html.dark .lv-edit .card-info h3{color:var(--ink);}
 html.dark .lv-pill{background:transparent; color:var(--ink); border-color:var(--ink);}
-html.dark .lv-edit .card-img{background:linear-gradient(180deg,#232220,#1a1918);}
+html.dark .lv-edit .card-img{background:linear-gradient(180deg,#302D29,#292724);}
 
 @media (max-width:720px){
   .lv-edit{padding:32px 0 48px;}

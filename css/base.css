@@ -14,11 +14,12 @@
     --maxw: 1320px;
   }
   html.dark{
-    --bg:#111111; --bg-alt:#1B1B1B; --ink:#F2F2F0; --ink-soft:#A8A8A4;
-    --wine:#F2F2F0; --wine-dark:#FFFFFF; --olive:#F2F2F0; --gold:#F2F2F0; --sand:#2A2A28;
-    --sale:#E0666A;
-    --line:#333331; --card:#181818; --white:#111111;
-    --shadow: 0 8px 30px rgba(0,0,0,0.5);
+    /* Tối dịu: than ấm (không đen tuyền), chữ kem nhạt cho đỡ chói mắt */
+    --bg:#242220; --bg-alt:#2C2A27; --ink:#EEE9E0; --ink-soft:#B0AA9F;
+    --wine:#EEE9E0; --wine-dark:#FFFFFF; --olive:#EEE9E0; --gold:#EEE9E0; --sand:#36332F;
+    --sale:#E0767A;
+    --line:#3D3A35; --card:#2A2825; --white:#242220;
+    --shadow: 0 8px 30px rgba(0,0,0,0.35);
   }
   *{box-sizing:border-box;}
   body{margin:0;}

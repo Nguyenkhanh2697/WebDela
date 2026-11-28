@@ -47,7 +47,7 @@
 .pp-body .btn-block{letter-spacing:.16em;}
 .pp-body .promo-popup-skip{align-self:center; margin-top:16px;}
 
-html.dark .pp-media{background:#1B1B1B;}
+html.dark .pp-media{background:#2C2A27;}
 
 /* Điện thoại: tấm trượt lên từ dưới, ảnh thành dải ngang phía trên */
 @media (max-width:640px){
@@ -112,7 +112,7 @@ html.dark .pp-media{background:#1B1B1B;}
 .pp-body .promo-popup-text{margin-bottom:14px; font-size:13px; line-height:1.6;}
 .pp-perks{margin-bottom:20px; padding-top:14px; gap:8px; font-size:12px;}
 .pp-body .promo-popup-skip{margin-top:10px;}
-html.dark .pp-media{background:#1E1E1D; color:#EDEBE6;}
+html.dark .pp-media{background:#2C2A27; color:#EDEBE6;}
 
 @media (max-width:640px){
   .promo-popup{width:100%; grid-template-columns:minmax(0,1fr);}

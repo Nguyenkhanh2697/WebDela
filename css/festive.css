@@ -32,7 +32,7 @@
 .fest-cap{display:block; padding:20px 8px 0; font:300 16px/1.45 'Inter',sans-serif; letter-spacing:.03em; transition:color .3s;}
 .fest-tile:focus-visible{outline:1px solid var(--gold); outline-offset:6px;}
 
-html.dark .fest{--cream:#1B1915; color:#EFE9DE;}
+html.dark .fest{--cream:#2A2723; color:#EFE9DE;}
 html.dark .fest-title{color:#EFE9DE;}
 
 @media (max-width:720px){
