@@ -110,16 +110,24 @@
   .mnav-feature-cta{font-family:'Inter',sans-serif; font-size:16px; font-weight:300;}
   .mnav-feature:active img{transform:scale(1.03);}
 
-  .mnav-foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); flex-shrink:0;}
-  .mnav-util{display:grid; grid-template-columns:repeat(3,1fr);}
-  .mnav-util button, .mnav-util a{background:none; border:none; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:7px; padding:8px 4px;
-    font:400 11px/1.25 'Inter',sans-serif; letter-spacing:.03em; text-align:center; text-decoration:none;}
-  .mnav-util > * + *{border-left:1px solid var(--line);}
-  .mnav-util svg{width:20px; height:20px;}
-  .mnav-foot-row{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px;}
-  .mnav-foot-row .lang-btn{background:none; border:none; padding:4px 2px; font:400 11px/1 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);}
-  .mnav-foot-row .lang-btn.active{color:var(--ink); font-weight:500; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;}
+  /* Chân menu kiểu LV/Dior: danh sách chữ nhỏ căn trái + icon mảnh, hàng cuối VI·EN và công tắc sáng/tối */
+  .mnav-foot{padding:6px 28px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); flex-shrink:0;}
+  .mnav-util{display:flex; flex-direction:column; padding:6px 0 10px;}
+  .mnav-util button, .mnav-util a{background:none; border:none; color:var(--ink); display:flex; align-items:center; gap:12px; padding:9px 0;
+    font:400 13px/1.2 'Inter',sans-serif; letter-spacing:.02em; text-align:left; text-decoration:none;}
+  .mnav-util svg{width:17px; height:17px; flex-shrink:0; color:var(--ink-soft);}
+  .mnav-count{color:var(--ink-soft); margin-left:-6px;}
+  .mnav-phone{margin-left:auto; color:var(--ink-soft); font-variant-numeric:tabular-nums; letter-spacing:.04em;}
+  .mnav-foot-row{display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid var(--line);}
+  .mnav-lang{display:flex; align-items:center; gap:10px;}
+  .mnav-lang .lang-btn{background:none; border:none; padding:4px 0; font:400 11px/1 'Inter',sans-serif; letter-spacing:.16em; color:var(--ink-soft);}
+  .mnav-lang .lang-btn.active{color:var(--ink); font-weight:500;}
   .mnav-dot{width:3px; height:3px; border-radius:50%; background:var(--ink-soft); opacity:.6;}
+  .mnav-theme{display:flex; align-items:center; gap:8px; background:none; border:none; padding:4px 0; color:var(--ink-soft);}
+  .mnav-theme svg{width:14px; height:14px;}
+  .mnav-switch{position:relative; width:30px; height:16px; border:1px solid var(--ink-soft); border-radius:10px; opacity:.85;}
+  .mnav-switch span{position:absolute; top:2px; left:2px; width:10px; height:10px; border-radius:50%; background:var(--ink); transition:transform .3s cubic-bezier(.22,1,.36,1);}
+  html.dark .mnav-switch span{transform:translateX(14px);}
 
   /* Hiện dần lần lượt khi mở menu */
   .mnav-drawer .mnav-link, .mnav-drawer .mnav-section, .mnav-drawer .mnav-feature, .mnav-drawer .mnav-foot{opacity:0; transform:translateY(10px);}
