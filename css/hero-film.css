@@ -104,3 +104,6 @@ html.dl-lock .hf-mark{animation-play-state:paused;}
 .hf-video{filter:none;}
 .hf.has-video .hf-progress{display:block;}
 @media (min-width:721px){ .hf{height:calc(100vh - var(--header-h, 140px));} }
+
+/* Điện thoại: banner cao hơn (trước 62vh nhìn hơi cụt) */
+@media (max-width:720px){ .hero.hf{height:78vh; height:78svh; min-height:500px; max-height:780px;} }
