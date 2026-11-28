@@ -155,7 +155,7 @@ function renderProductDetail(){
    kể cả khi đổi ngôn ngữ (hàm này được gọi lại trong renderProductDetail()). */
 function initPdPolicyHotline(){
   const el = document.getElementById('pdPolicyHotlineText');
-  if(!el || !window.CONFIG || !CONFIG.hotline) return;
+  if(!el || typeof CONFIG==='undefined' || !CONFIG.hotline) return;
   const phoneLink = `<a href="tel:${CONFIG.hotline}" class="pd-policy-phone">${CONFIG.hotline}</a>`;
   el.innerHTML = t('pd_policy_hotline_body').replace('{phone}', phoneLink);
 }

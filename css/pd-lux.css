@@ -174,3 +174,8 @@ html.dark .rv-score > b{color:var(--ink);}
   body.has-sticky-buybar #view-product.active ~ .fab-chat, body.has-sticky-buybar .fab-chat{bottom:calc(84px + env(safe-area-inset-bottom)) !important;}
   body.has-sticky-buybar .fab-top{bottom:calc(144px + env(safe-area-inset-bottom)) !important;}
 }
+
+/* Chính sách bán hàng: icon bên trái, tiêu đề + mô tả bên phải, các ô thẳng hàng nhau */
+#view-product .pd-policy-card{flex-direction:row; align-items:flex-start; text-align:left; gap:12px;}
+#view-product .pd-policy-card svg{flex:none; margin-top:1px;}
+#view-product .pd-policy-card > div{flex:1; min-width:0;}
