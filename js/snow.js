@@ -64,7 +64,7 @@
     ctx.globalAlpha = 1;
   }
   function sync(){
-    var go = inView && !document.hidden && !document.documentElement.classList.contains('dl-lock');
+    var go = inView && !document.hidden && !document.documentElement.classList.contains('dl-lock') && !document.documentElement.classList.contains('is-zoomed');
     if(go && !running){ running = true; last = 0; requestAnimationFrame(tick); }
     else if(!go) running = false;
   }

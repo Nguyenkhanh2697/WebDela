@@ -20,7 +20,7 @@
   var userPaused = false, inView = true, elapsed = 0, shotT = 0, last = 0, idx = 0;
   var filmStarted = false;
 
-  function running(){ return !userPaused && inView && !document.hidden && !document.documentElement.classList.contains('dl-lock'); }
+  function running(){ return !userPaused && inView && !document.hidden && !document.documentElement.classList.contains('dl-lock') && !document.documentElement.classList.contains('is-zoomed'); }
   function hasVideo(){ return video && video.src && !video.hidden; }
 
   function cut(){
@@ -104,7 +104,7 @@
       var v = e.target;
       if(e.isIntersecting){
         if(!v.src){ v.src = v.dataset.src; v.preload = 'auto'; }
-        v.play().catch(function(){});
+        if(!document.documentElement.classList.contains('is-zoomed')) v.play().catch(function(){});
       } else if(v.src){ v.pause(); }
     });
   }, {rootMargin:'300px 0px'});

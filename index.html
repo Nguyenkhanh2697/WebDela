@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <!-- touch-action phải đặt trên MỌI phần tử: trình duyệt chỉ xét tổ tiên tới khung cuộn gần nhất,
      nên đặt riêng ở <html> thì các carousel vuốt ngang vẫn pinch-zoom được. -->
-<style>html,body,*{touch-action:pan-x pan-y}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<style>html,body,*{touch-action:pan-x pan-y}html.is-zoomed *,html.is-zoomed *::before,html.is-zoomed *::after{animation-play-state:paused!important;transition:none!important;will-change:auto!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.is-zoomed canvas{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <script>
 (function(){
   var opt = {passive:false, capture:true};
@@ -18,9 +18,25 @@
   function multi(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }
   window.addEventListener('touchstart', multi, opt);
   window.addEventListener('touchmove', multi, opt);
+  /* iPhone vẫn cho pinch-zoom khi trang ĐANG CUỘN (Safari tự xử lý, web không chặn được).
+     Khi lọt zoom → bật class is-zoomed: dừng video, tuyết, hiệu ứng chạy liên tục để Safari
+     không hết bộ nhớ rồi tự tải lại trang. Thu về tỉ lệ 1 → chạy lại như cũ. */
+  var vv = window.visualViewport, meta, t, root = document.documentElement, paused = [];
+  function zoomLite(){
+    var z = vv.scale > 1.05;
+    if(z === root.classList.contains('is-zoomed')) return;
+    if(z){
+      paused = [].filter.call(document.querySelectorAll('video'), function(v){ return !v.paused; });
+      root.classList.add('is-zoomed');
+      paused.forEach(function(v){ v.pause(); });
+    } else {
+      root.classList.remove('is-zoomed');
+      paused.forEach(function(v){ var r = v.getBoundingClientRect(); if(r.bottom > 0 && r.top < innerHeight) v.play().catch(function(){}); }); paused = [];
+    }
+  }
   /* nếu vẫn lọt zoom (vd. Chrome bật "buộc cho phép thu phóng"), ép viewport về tỉ lệ 1 */
-  var vv = window.visualViewport, meta, t;
   if(vv) vv.addEventListener('resize', function(){
+    zoomLite();
     if(vv.scale <= 1.01) return;
     clearTimeout(t); t = setTimeout(function(){
       meta = meta || document.querySelector('meta[name=viewport]');
