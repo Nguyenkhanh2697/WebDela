@@ -194,7 +194,7 @@ src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
       <button class="icon-btn" onclick="openSearch()" title="Tìm kiếm" data-i18n-title="tt_search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       </button>
-      <button class="icon-btn" onclick="openWishlistPage()" title="Yêu thích" data-i18n-title="wishlist_title">
+      <button class="icon-btn js-heart" onclick="openWishlistPage()" title="Yêu thích" data-i18n-title="wishlist_title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
         <span class="badge-count" id="wishCount">0</span>
       </button>
@@ -708,7 +708,7 @@ src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
 
     <div class="ty-actions">
       <button class="btn btn-solid" onclick="goHome()" data-i18n="order_back_home">Về trang chủ</button>
-      <a class="btn" href="#" onclick="return openZalo()" id="tyMessengerBtn"></a>
+      <a class="btn" href="#" onclick="return openZalo()" id="tyMessengerBtn" hidden style="display:none"></a>
     </div>
   </div>
 </div>
@@ -718,7 +718,7 @@ src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
     <div>
       <div class="logo"><img class="logo-img" src="images/logo-dela.png" alt="Déla"></div>
       <p style="font-size:13px; color:var(--ink-soft); margin:16px 0 0; max-width:280px;" data-i18n="footer_about_desc">Thời trang nữ tối giản, chất liệu bền vững, thiết kế dành cho phụ nữ hiện đại.</p>
-      <div class="contact-row">
+      <div class="contact-row" hidden style="display:none">
         <a href="#" onclick="return openZalo()">Zalo</a>
       </div>
     </div>
@@ -734,7 +734,7 @@ src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
         <a href="#" onclick="openOrderGuide();return false;" data-i18n="footer_link_order_guide">Quy trình đăng ký & nhận hàng</a><a href="#" onclick="openSizeGuide();return false;" data-i18n="footer_link_size_guide">Hướng dẫn chọn size</a><a href="#" onclick="openShippingPolicy();return false;" data-i18n="footer_link_cod_policy">Chính sách giao hàng COD</a><a href="#" onclick="openReturnPolicy();return false;" data-i18n="footer_link_return_policy">Miễn phí đổi size trên toàn quốc</a><a href="#" onclick="openTerms();return false;" data-i18n="footer_link_terms">Điều khoản sử dụng</a><a href="#" onclick="openPrivacyPolicy();return false;" data-i18n="footer_link_privacy">Chính sách bảo mật</a>
       </div>
     </details>
-    <details class="footer-accordion">
+    <details class="footer-accordion" hidden style="display:none">
       <summary><h4 data-i18n="footer_contact_title" style="display:inline;">Liên hệ</h4></summary>
       <div class="footer-accordion-body">
         <p style="font-size:13px; color:var(--ink-soft); margin:0 0 11px;" data-i18n="footer_newsletter_desc">Nhắn Zalo để được tư vấn & nhận mã giảm giá riêng.</p>
@@ -1016,7 +1016,7 @@ src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
 <div class="toast-wrap" id="toastWrap"></div>
 <button class="fab-top" id="fabTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<div class="fab-chat">
+<div class="fab-chat" hidden style="display:none">
   <a class="zalo" href="https://zalo.me/0981410897" target="_blank" rel="noopener" title="Chat Zalo">
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="50" fill="#0068FF"/>
@@ -1037,7 +1037,9 @@ src="https://www.facebook.com/tr?id=2328515591228114&ev=PageView&noscript=1"
 <script src="js/snow.js?v=202611281205"></script>
 <script src="js/strips.js?v=202611281205"></script>
 <script src="js/product-card.js?v=202611281205"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js" defer></script>
 <script src="js/wishlist.js?v=202611281205"></script>
+<script src="js/heart-lottie.js?v=202611281205" defer></script>
 <script src="js/collection.js?v=202611281205"></script>
 <script src="js/product-detail.js?v=202611281205"></script>
 <script src="js/pd-lux.js?v=202611281205"></script>

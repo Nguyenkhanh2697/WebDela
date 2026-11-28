@@ -32,5 +32,8 @@ function updateCounts(){
   const stickyCartCount = document.getElementById('stickyCartCount');
   if(stickyCartCount) stickyCartCount.textContent = cartTotal; // icon giỏ hàng ở thanh sticky (trang chi tiết sản phẩm)
   document.getElementById('wishCount').textContent = wishlist.length;
+  // Tim ở header: đầy khi có ít nhất 1 sản phẩm yêu thích (js/heart-lottie.js phát animation)
+  const hdrHeart = document.querySelector('.icon-btn.js-heart');
+  if(hdrHeart) hdrHeart.classList.toggle('active', wishlist.length>0);
 }
 

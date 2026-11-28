@@ -173,6 +173,25 @@ html.dark .pd-tb-add{background:transparent; color:var(--ink); border-color:var(
 html.dark .lv-arrow{background:var(--card); color:var(--ink);}
 html.dark .card .card-wish svg, html.dark .lv-edit .card-wish svg{color:#19110B;}
 html.dark .badge-count{color:var(--bg);}
+/* Nút tròn nền trắng cố định: icon phải tối (không dùng --ink vì ở dark mode nó là màu kem) */
+html.dark .card-quick, html.dark .conveyor-arrow, html.dark .hero-arrow,
+html.dark .hotspot::before, html.dark .pd-gallery-arrows button,
+html.dark .pp-body .promo-popup-close{color:#19110B;}
+
+/* Nút/huy hiệu nền = biến đảo màu (--wine/--ink/--olive thành màu kem ở dark) mà chữ lại trắng cứng → chìm */
+html.dark .btn-solid{color:var(--bg);}
+html.dark .filter-active-count{color:var(--bg);}
+html.dark .success-box .check{color:var(--bg);}
+html.dark .pd-discount-badge.pd-preorder-badge{color:var(--bg);}
+html.dark #view-product .pd-actions .btn-solid:hover{background:#fff; color:#19110B;}
+html.dark .pd-tb-buy{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+html.dark .sticky-add .btn-solid{background:var(--ink) !important; border-color:var(--ink) !important; color:var(--bg);}
+html.dark .sticky-add .icon-btn{border-color:var(--ink) !important;}
+html.dark .coll-filter-fab{background:var(--ink); color:var(--bg);}
+html.dark .coll-fab-count{background:var(--bg); color:var(--ink);}
+html.dark .fp-close{color:var(--ink);}
+html.dark .fp-head, html.dark .rv-d-head{border-bottom-color:#3D3A35;}
+@media(hover:hover){ html.dark .lv-pill:hover{background:var(--ink); color:var(--bg);} }
 /* Biến màu chữ riêng của các khối kiểu nhà mốt (lv-type.css, pd-lux.css) — bản tối */
 html.dark{--lv-ink:var(--ink); --lv-grey:#A39D93; --pd-ink:var(--ink);}
 html.dark .lv-eyebrow{color:var(--ink-soft);}

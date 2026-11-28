@@ -70,3 +70,38 @@ html.dark .card .card-info h3, html.dark .card .price-row .price-new, html.dark 
 .split-banner-tile:hover img, .split-banner-tile img,
 .fest-tile:hover .fest-img img, .pd-cell:hover img{transform:none !important;}
 @media(hover:hover){ .card .card-wish:hover{transform:none !important;} }
+
+/* Tim Lottie (js/heart-lottie.js) — thay icon SVG tĩnh trong nút yêu thích */
+.card-wish .heart-lottie{display:block; width:26px; height:26px; pointer-events:none;}
+.card-wish .heart-lottie svg{width:100% !important; height:100% !important;}
+@media (max-width:720px){ .card-wish .heart-lottie{width:24px; height:24px;} }
+
+/* ---- Mùa lễ hội: thu nhỏ chữ + bớt khoảng trắng cho gọn, tiết chế như trang Louis Vuitton ---- */
+.fest{padding:16px 0 28px;}
+.fest-frame{padding:46px 24px 18px;}
+.fest-corner{top:14px; height:calc(100% - 14px);}
+.fest-emblem{width:38px; height:38px; margin-bottom:12px;}
+.fest-emblem svg{width:16px; height:20px; stroke-width:3.6;}
+.fest-eyebrow{font-size:10.5px; letter-spacing:.24em; padding-left:.24em; margin-bottom:10px;}
+.fest-title{font-size:clamp(17px, 1.5vw, 22px); line-height:1.45; letter-spacing:.02em; font-weight:300;}
+.fest-split{margin-top:22px;}
+.fest-split .split-banner-text h2{font-size:clamp(18px, 1.6vw, 24px);}
+.fest-split .split-banner-text a{font-size:12px;}
+.fest-end{padding:44px 24px 16px; margin-top:10px;}
+@media (max-width:720px){
+  .fest{padding:12px 0 20px;}
+  .fest-frame{padding:38px 12px 14px;}
+  .fest-emblem{width:34px; height:34px; margin-bottom:10px;}
+  .fest-eyebrow{font-size:9.5px;}
+  .fest-title{font-size:16px; line-height:1.5;}
+  .fest-split{margin-top:16px;}
+  .fest-split .split-banner-text h2{font-size:17px;}
+  .fest-end{padding:34px 12px 12px;}
+}
+
+/* Tim Lottie ở header / trang chi tiết / thanh mua dính (nằm trên nền trang, không phải nền trắng cố định) */
+.heart-lottie--page{display:block; width:24px; height:24px; pointer-events:none;}
+.heart-lottie--page svg{width:100% !important; height:100% !important;}
+.icon-btn.js-heart .heart-lottie--page{width:22px; height:22px;}
+#stickyWishBtn .heart-lottie--page{width:22px; height:22px;}
+html.dark .heart-lottie--page{filter:invert(1);}
