@@ -37,3 +37,12 @@
     .footer-accordion .footer-accordion-body{margin-top:14px;}
   }
 
+
+/* Hotline nổi bật dưới phần giới thiệu thương hiệu ở footer — bấm để gọi */
+.footer-hotline{display:inline-flex; align-items:center; gap:12px; margin-top:22px; color:var(--ink); text-decoration:none;}
+.footer-hotline svg{width:18px; height:18px; flex-shrink:0; padding:9px; box-sizing:content-box; border:1px solid var(--line); border-radius:50%; transition:border-color .2s;}
+.footer-hotline span{display:flex; flex-direction:column; gap:4px;}
+.footer-hotline small{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);}
+.footer-hotline b{font-size:16px; font-weight:500; letter-spacing:.04em; font-variant-numeric:tabular-nums;}
+@media(hover:hover){ .footer-hotline:hover svg{border-color:var(--ink);} }
+@media(max-width:480px){ .footer-hotline{margin:20px 0 22px;} }

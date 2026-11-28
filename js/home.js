@@ -415,6 +415,10 @@ function initFooterLegalHotline(){
   if(!el || !window.CONFIG || !CONFIG.hotline) return;
   el.href = `tel:${CONFIG.hotline}`;
   el.textContent = CONFIG.hotline;
+  // Khối hotline nổi bật dưới phần giới thiệu ở footer — số hiển thị tách nhóm "0981 410 897" cho dễ đọc
+  const big = document.getElementById('footerHotline'), num = document.getElementById('footerHotlineNum');
+  if(big) big.href = `tel:${CONFIG.hotline}`;
+  if(num) num.textContent = CONFIG.hotline.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
 }
 /* Tính đúng chiều cao header (announce bar + trustbar + header-row) và lưu vào biến CSS
    --header-h, để mega menu "Nữ" luôn bung ra ĐÚNG NGAY DƯỚI header, full màn hình —
