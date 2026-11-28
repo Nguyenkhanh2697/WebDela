@@ -1,5 +1,5 @@
 /* ============ NOEL — icon nhỏ dính ở CUỐI chữ menu (header máy tính + menu mobile) ============
-   Chỉ 2 mục: "Mới Về" có cục tuyết chảy nhỏ giọt xuống đầu chữ cuối, "Sale" đội mũ Noel nghiêng
+   Chỉ 2 mục: "Trang chủ" có cây thông nhỏ ở cuối chữ, "Sale" đội mũ Noel nghiêng
    trên chữ cuối. Nút menu (hamburger) mobile cũng đội mũ Noel.
    Dùng ::before + SVG nhúng nên không bị i18n (đổi chữ VI/EN) xoá mất.
    Muốn tắt sau mùa lễ: bỏ dòng <link> xmas-nav.css trong index.html. */
@@ -7,17 +7,17 @@
   --xm-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.5 15.5C4.5 8 8.5 3.2 14.2 3c3.6-.1 5.8 2.2 6.6 5.6l-2 .5c-.7-1.8-1.9-2.6-3.3-2.4 1.2 2.6 2.4 5.6 3 8.8z' fill='%23C8102E'/%3E%3Cpath d='M14.2 3c-2.8.6-5 3.6-6 8' fill='none' stroke='%23E8435A' stroke-width='.9' stroke-linecap='round' opacity='.7'/%3E%3Ccircle cx='20.3' cy='9.4' r='2.1' fill='%23fff' stroke='%23DCE6EE' stroke-width='.6'/%3E%3Crect x='2' y='14.2' width='18.6' height='4.4' rx='2.2' fill='%23fff' stroke='%23DCE6EE' stroke-width='.6'/%3E%3C/svg%3E");
   --xm-tree:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Crect x='8.6' y='19.6' width='2.8' height='3.6' rx='.6' fill='%238B5E3C'/%3E%3Cpath d='M10 2.6 4.6 9.4h2.6L3 14.6h3L1.6 20.4h16.8L14 14.6h3l-4.2-5.2h2.6z' fill='%231F6B45' stroke='%23175536' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 12.2q3.4 1.6 7-.6M5 17.6q5 2.2 10.4-.8' fill='none' stroke='%23E2BE6A' stroke-width='.8' stroke-linecap='round'/%3E%3Cg fill='%23D7263D'%3E%3Ccircle cx='8.4' cy='9.6' r='.95'/%3E%3Ccircle cx='12.6' cy='15.2' r='1'/%3E%3Ccircle cx='6.4' cy='18.8' r='1'/%3E%3C/g%3E%3Cg fill='%23F2D27A'%3E%3Ccircle cx='11.6' cy='8' r='.8'/%3E%3Ccircle cx='8.6' cy='14.6' r='.85'/%3E%3Ccircle cx='14.2' cy='19' r='.85'/%3E%3C/g%3E%3Cpath d='M10 .2l.75 1.6 1.75.2-1.3 1.2.35 1.7L10 4l-1.55.9.35-1.7-1.3-1.2 1.75-.2z' fill='%23F2C14E'/%3E%3C/svg%3E");
 }
-.navitem[data-i18n="nav_new"]::before, .navitem-sale::before,
-.mnav-link span[data-i18n="nav_new"]::before, .mnav-link-sale span[data-i18n="nav_sale"]::before,
+nav.main .navitem>span[data-i18n="nav_home"]::before, .navitem-sale::before,
+.mnav-link span[data-i18n="nav_home"]::before, .mnav-link-sale span[data-i18n="nav_sale"]::before,
 .hamburger-btn::before{
   content:''; position:absolute; pointer-events:none; background:center/contain no-repeat;
   filter:drop-shadow(0 .5px .6px rgba(0,0,0,.18));
 }
-.mnav-link span[data-i18n="nav_new"], .mnav-link-sale span[data-i18n="nav_sale"]{position:relative;}
+nav.main .navitem>span[data-i18n="nav_home"], .mnav-link span[data-i18n="nav_home"], .mnav-link-sale span[data-i18n="nav_sale"]{position:relative;}
 
 /* ---- Cây thông Noel bé xíu cắm ở cuối chữ, đung đưa nhẹ ---- */
-.navitem[data-i18n="nav_new"]::before{right:-11px; top:-2px; width:11px; height:13px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
-.mnav-link span[data-i18n="nav_new"]::before{right:-19px; top:-14px; width:19px; height:23px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
+nav.main .navitem>span[data-i18n="nav_home"]::before{right:-11px; top:-10px; width:11px; height:13px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
+.mnav-link span[data-i18n="nav_home"]::before{right:-19px; top:-14px; width:19px; height:23px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
 
 /* ---- Mũ Noel nghiêng đội lên chữ cuối ---- */
 .navitem-sale::before{right:-9px; top:1px; width:14px; height:12px; background-image:var(--xm-hat);
