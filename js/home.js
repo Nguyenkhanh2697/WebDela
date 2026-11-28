@@ -590,6 +590,9 @@ function lvCarousel(track){
    Chỉ tạm nghỉ (6 giây) khi khách THỰC SỰ tự lướt: bấm mũi tên, chạm kéo, hoặc vuốt ngang trên trackpad.
    (Lăn chuột lên/xuống để cuộn trang hay rê chuột qua KHÔNG làm băng dừng — trước đây 2 việc này khiến
    lần đầu vào trang băng đứng yên rất lâu mới chịu nhảy.) Chuyển tab / cuộn khỏi băng thì dừng. */
+/* Thời điểm khách cuộn trang gần nhất — băng tự lướt sẽ nhường, không chạy chồng lên lúc đang vuốt */
+let lvPageScrollAt = 0;
+addEventListener('scroll', () => { lvPageScrollAt = Date.now(); }, {passive:true});
 function lvAutoplay(wrap, track){
   if(wrap._auto) return;
   wrap._auto = true;
@@ -603,7 +606,7 @@ function lvAutoplay(wrap, track){
   if('IntersectionObserver' in window) new IntersectionObserver(e=>{ visible = e[0].isIntersecting; }, {threshold:.25}).observe(wrap);
   else visible = true;
   setInterval(()=>{
-    if(!visible || document.hidden || Date.now() < restAt) return;
+    if(!visible || document.hidden || Date.now() < restAt || Date.now() - lvPageScrollAt < 1500) return;
     const card = track.querySelector('.card'); if(!card) return;
     const step = card.getBoundingClientRect().width + 2;
     const max = track.scrollWidth - track.clientWidth - 2;

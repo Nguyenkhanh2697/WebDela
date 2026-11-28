@@ -107,3 +107,8 @@ html.dl-lock .hf-mark{animation-play-state:paused;}
 
 /* Điện thoại: banner cao hơn (trước 62vh nhìn hơi cụt) */
 @media (max-width:720px){ .hero.hf{height:78vh; height:78svh; min-height:500px; max-height:780px;} }
+
+/* Hạt phim: lớp trộn màu (mix-blend) chạy liên tục rất nặng trên điện thoại → tắt trên màn cảm ứng,
+   và dừng khi banner đã cuộn khỏi màn hình (js/hero-film.js không cần đổi: dùng class .hf-off do IntersectionObserver gắn) */
+@media (hover:none), (max-width:720px){ .hf-grain{display:none;} }
+.hf.hf-off .hf-grain, .hf.hf-off .hf-mark, .hf.hf-off .hf-rec i{animation-play-state:paused;}

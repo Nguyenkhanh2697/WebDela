@@ -101,3 +101,10 @@
   vids.forEach(function(v){ io.observe(v); });
   document.addEventListener('visibilitychange', function(){ if(document.hidden) vids.forEach(function(v){ v.pause(); }); });
 })();
+
+/* Dừng các hiệu ứng chạy liên tục của banner khi đã cuộn khỏi màn hình (đỡ nặng khi vuốt trang) */
+(function(){
+  var hero = document.getElementById('heroCarousel');
+  if(!hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){ hero.classList.toggle('hf-off', !e[0].isIntersecting); }).observe(hero);
+})();
