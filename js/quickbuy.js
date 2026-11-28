@@ -26,7 +26,7 @@ function openQuickBuyPage(pid){
   }
   fbq('track', 'ViewContent', {content_name:productName(p), content_ids:[String(p.id)], content_type:'product', value:p.price, currency:'VND'});
   updateSeoForProduct(p);
-  qbAddOrUpdateCart(true); // true = hiện toast "Đã thêm vào giỏ" (chỉ lần đầu vào trang)
+  qbAddOrUpdateCart(false); // không hiện thông báo "Đã thêm vào danh sách tư vấn"
 }
 
 function renderQuickBuyPage(){

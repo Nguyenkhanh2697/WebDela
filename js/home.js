@@ -4,19 +4,23 @@
    lỡ bị gọi lần thứ 2 (VD: do thao tác nào đó kích hoạt init() lại) sẽ tạo ra 2 vòng lặp
    chạy song song, làm 2 dòng chữ cùng "active" một lúc → chữ đè lên nhau sau một hồi. */
 let announceInterval = null;
+/* Thanh thông báo trên cùng: chữ chạy ngang liên tục (marquee) để khách đọc được hết các thông điệp,
+   thay vì tự chuyển câu mỗi 4.5 giây. Nhóm chữ được nhân đôi để vòng chạy liền mạch. */
 function initAnnounceRotator(){
   clearInterval(announceInterval);
-  const slides = document.querySelectorAll('#announceTrack .announce-slide');
-  slides.forEach(s=>s.classList.remove('active'));
-  if(slides.length===0) return;
-  if(slides.length===1){ slides[0].classList.add('active'); return; }
-  let idx = 0;
-  slides[0].classList.add('active');
-  announceInterval = setInterval(()=>{
-    slides[idx].classList.remove('active');
-    idx = (idx+1) % slides.length;
-    slides[idx].classList.add('active');
-  }, 4500);
+  const track = document.getElementById('announceTrack');
+  if(!track || track.dataset.marquee) return;
+  const slides = [...track.querySelectorAll('.announce-slide')];
+  if(!slides.length) return;
+  track.dataset.marquee = '1';
+  const group = document.createElement('div'); group.className = 'announce-group';
+  slides.forEach(s => { s.classList.add('active'); group.appendChild(s); });
+  const clone = group.cloneNode(true); clone.setAttribute('aria-hidden','true');
+  track.innerHTML = ''; track.appendChild(group); track.appendChild(clone);
+  track.classList.add('is-marquee');
+  const setSpeed = () => { track.style.animationDuration = Math.max(20, group.scrollWidth / 45) + 's'; }; // ~45px/giây
+  requestAnimationFrame(setSpeed); addEventListener('resize', setSpeed);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
 }
 
 /* Tương tự: chặn nhân bản nhiều lần nếu hàm lỡ bị gọi lại */

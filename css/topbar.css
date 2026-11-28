@@ -19,3 +19,13 @@ html{overflow-x:clip;}
 /* Nút Zalo nổi: logo chuẩn phủ kín nút tròn */
 .fab-chat a.zalo{background:#0068FF !important; padding:0 !important; border:0 !important; overflow:hidden; display:grid; place-items:center; box-shadow:0 6px 18px rgba(0,104,255,.28) !important;}
 .fab-chat a.zalo svg{width:100% !important; height:100% !important; display:block;}
+
+/* Thanh thông báo: chữ chạy ngang liên tục (xem initAnnounceRotator trong js/home.js) */
+.announce{padding-left:0 !important;}
+.announce-track.is-marquee{display:flex; width:max-content; height:auto; animation:annMarquee 40s linear infinite; will-change:transform;}
+.announce-track.is-marquee .announce-group{display:flex; flex:none;}
+.announce-track.is-marquee .announce-slide{position:static; opacity:1; transform:none; overflow:visible; text-overflow:clip; padding:0; flex:none; white-space:nowrap;}
+.announce-track.is-marquee .announce-slide::after{content:'✦'; margin:0 28px; opacity:.45; font-size:.8em;}
+@media(hover:hover){ .announce:hover .announce-track.is-marquee{animation-play-state:paused;} }
+@keyframes annMarquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){ .announce-track.is-marquee{animation-duration:120s !important;} }
