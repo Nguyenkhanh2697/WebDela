@@ -2,7 +2,18 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Khoá zoom trên mobile: khách pinch-zoom trang chủ (nhiều video/hiệu ứng nặng) làm Safari
+     hết bộ nhớ và tự tải lại trang. iOS Safari bỏ qua user-scalable=no, nên chặn thêm bằng
+     touch-action (CSS) và sự kiện gesture* (JS) ngay bên dưới. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>
+(function(){
+  function stop(e){ e.preventDefault(); }
+  ['gesturestart','gesturechange','gestureend'].forEach(function(t){ document.addEventListener(t, stop, {passive:false}); });
+  document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }, {passive:false});
+})();
+</script>
 <!-- Chặn Safari/iOS tự động biến số điện thoại (và cả mã số thuế, vì trông giống số điện
      thoại) thành link tô đậm gạch chân — gây rối layout ở khối "Liên hệ" cuối footer. Số
      hotline vẫn bấm gọi được bình thường vì đã tự tạo link tel: thật ở đúng chỗ cần (xem
