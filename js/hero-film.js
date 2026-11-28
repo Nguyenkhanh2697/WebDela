@@ -53,7 +53,8 @@
     if(running()) video.play().catch(function(){});
   }
   function startFilm(){
-    if(filmStarted || reduce || lowData || !video || !video.dataset.wide) return;
+    // Máy yếu (html.lite, xem js/loader.js) giữ phim ảnh, không tải video cho nhẹ máy
+    if(filmStarted || reduce || lowData || document.documentElement.classList.contains('lite') || !video || !video.dataset.wide) return;
     filmStarted = true;
     var tall = window.matchMedia('(max-width:720px)').matches;
     video.poster = tall ? video.dataset.posterTall : video.dataset.posterWide;
@@ -75,7 +76,7 @@
   new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
 
   window.DelaFilm = {
-    useVideo: function(url){ if(!video || !url) return; filmStarted = true; show(url); }
+    useVideo: function(url){ if(!video || !url || document.documentElement.classList.contains('lite')) return; filmStarted = true; show(url); }
   };
   requestAnimationFrame(frame);
 })();

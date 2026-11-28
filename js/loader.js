@@ -9,7 +9,7 @@
    (sessionStorage): mở ngay khi sẵn sàng, không bắt khách chờ thêm. Tối đa 6 giây dù mạng
    chậm hay API lỗi — không bao giờ kẹt khách ở màn hình chờ. */
 /* Máy cấu hình yếu (RAM ≤ 3GB hoặc ≤ 4 nhân CPU): gắn class "lite" lên <html> để tắt bớt hiệu ứng chạy
-   liên tục (tuyết rơi trên banner, icon Noel động, tuyết trong menu) — video banner vẫn phát bình thường. */
+   liên tục (tuyết rơi trên banner, icon Noel động, tuyết trong menu) và không tải video banner (giữ phim ảnh). */
 (function(){
   try{
     var mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
