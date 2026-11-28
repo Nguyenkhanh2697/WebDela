@@ -110,3 +110,8 @@ html.dark .lv-edit .card-img{background:linear-gradient(180deg,#232220,#1a1918);
 /* Vuốt / lướt trackpad: mỗi lần chỉ qua đúng 1 mẫu (không trôi một lèo qua cả cụm) */
 .lv-edit .lv-grid .card{scroll-snap-stop:always;}
 .lv-edit .lv-grid{scroll-behavior:smooth;}
+
+/* Màn cảm ứng: trình duyệt không tự kéo ngang băng sản phẩm (JS lo vuốt từng mẫu), chỉ cho cuộn dọc trang */
+@media (hover:none), (pointer:coarse){
+  .lv-edit .lv-grid.grid{overflow-x:hidden !important; touch-action:pan-y !important; scroll-snap-type:none !important;}
+}

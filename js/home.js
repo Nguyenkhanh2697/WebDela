@@ -574,6 +574,7 @@ function lvCarousel(track){
         track.scrollBy({left: dir * step, behavior:'smooth'}); }; return b; };
     wrap.appendChild(mk(-1)); wrap.appendChild(mk(1));
     track.addEventListener('scroll', () => lvArrowState(wrap, track), {passive:true});
+    lvTouchSwipe(track);
     addEventListener('resize', () => lvArrowState(wrap, track));
   }
   track.scrollLeft = 0;
@@ -603,6 +604,26 @@ function lvAutoplay(wrap, track){
     const max = track.scrollWidth - track.clientWidth - 2;
     track.scrollTo({left: track.scrollLeft >= max ? 0 : track.scrollLeft + step, behavior:'smooth'});
   }, 3500);
+}
+/* Điện thoại: tự nhận diện vuốt — vuốt ngang chuyển đúng 1 mẫu, vuốt dọc để trình duyệt cuộn trang.
+   (Băng đặt touch-action:pan-y + overflow-x:hidden trên màn cảm ứng nên trình duyệt KHÔNG tự kéo ngang
+   theo ngón tay — trước đây việc tự kéo này làm cả khối bị lôi lệch đi khi vuốt.) */
+function lvTouchSwipe(track){
+  let x0=0, y0=0, t0=0, locked=null;
+  track.addEventListener('touchstart', e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); locked=null; }, {passive:true});
+  track.addEventListener('touchmove', e=>{
+    if(locked) return; const t=e.touches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+    if(Math.abs(dx) > 8 || Math.abs(dy) > 8) locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  }, {passive:true});
+  track.addEventListener('touchend', e=>{
+    if(locked !== 'x') return;
+    const t=e.changedTouches[0], dx=t.clientX-x0;
+    if(Math.abs(dx) < 30 && Date.now()-t0 > 250) return;
+    const c = track.querySelector('.card'); if(!c) return;
+    const step = c.getBoundingClientRect().width + 2, max = track.scrollWidth - track.clientWidth;
+    const target = Math.max(0, Math.min(max, Math.round(track.scrollLeft / step) * step + (dx < 0 ? step : -step)));
+    track.scrollTo({left:target, behavior:'smooth'});
+  }, {passive:true});
 }
 function lvArrowState(wrap, track){
   const max = track.scrollWidth - track.clientWidth - 2;

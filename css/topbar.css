@@ -15,7 +15,6 @@ html.dark .announce-close{color:#E9E4DA;}
 /* Chốt an toàn: không cho cả trang trượt ngang trên điện thoại (mọi băng lướt ngang tự cuộn bên trong) */
 html{overflow-x:clip;}
 @supports not (overflow:clip){ body{overflow-x:hidden;} }
-.lv-edit .lv-grid{touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch;}
 
 /* Nút Zalo nổi: logo chuẩn phủ kín nút tròn */
 .fab-chat a.zalo{background:#0068FF !important; padding:0 !important; border:0 !important; overflow:hidden; display:grid; place-items:center; box-shadow:0 6px 18px rgba(0,104,255,.28) !important;}
