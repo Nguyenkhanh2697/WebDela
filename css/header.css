@@ -110,23 +110,17 @@
   .mnav-feature-cta{font-family:'Inter',sans-serif; font-size:16px; font-weight:300;}
   .mnav-feature:active img{transform:scale(1.03);}
 
-  /* Chân menu: 2 nút hành động rõ ràng (Yêu thích · Gọi ngay) — nền xám kem nhạt, chữ 13px dễ đọc,
-     cao 46px dễ bấm; bên dưới hàng tuỳ chọn nhỏ: chọn ngôn ngữ dạng 2 nút liền + nút sáng/tối. */
-  .mnav-foot{flex-shrink:0; padding:14px 20px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);}
-  .mnav-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  .mnav-act{display:flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 10px;
-    background:var(--bg-alt); border:none; color:var(--ink); text-decoration:none;
-    font:400 13px/1 'Inter',sans-serif; letter-spacing:.02em; transition:background .2s, opacity .2s;}
-  .mnav-act:active{opacity:.7;}
-  .mnav-act svg{width:17px; height:17px; flex-shrink:0;}
-  .mnav-count{min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--ink); color:var(--bg);
-    font-size:10.5px; font-weight:500; display:inline-grid; place-items:center; letter-spacing:0;}
-  .mnav-count:empty{display:none;}
+  /* Chân menu kiểu Louis Vuitton: chỉ chữ, căn trái, không nút khối. "Bạn cần hỗ trợ? Gọi cho chúng tôi"
+     (link gạch chân mảnh, bấm là gọi hotline), bên dưới chọn ngôn ngữ + nút sáng/tối nhỏ.
+     Yêu thích không đặt ở đây vì header mobile đã có icon trái tim. */
+  .mnav-foot{flex-shrink:0; padding:18px 28px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);}
+  .mnav-help{margin:0; font:400 13px/1.5 'Inter',sans-serif; letter-spacing:.01em; color:var(--ink-soft);}
+  .mnav-help a{color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; margin-left:4px; padding:6px 0;}
   .mnav-prefs{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
-  .mnav-lang{display:flex; border:1px solid var(--line);}
-  .mnav-lang .lang-btn{background:none; border:none; padding:8px 12px; font:400 12px/1 'Inter',sans-serif; letter-spacing:.02em; color:var(--ink-soft);}
-  .mnav-lang .lang-btn.active{background:var(--ink); color:var(--bg);}
-  .mnav-theme{width:36px; height:36px; display:grid; place-items:center; background:none; border:1px solid var(--line); color:var(--ink);}
+  .mnav-lang{display:flex; align-items:center; gap:8px; font:400 12px/1 'Inter',sans-serif; color:var(--ink-soft);}
+  .mnav-lang .lang-btn{background:none; border:none; padding:10px 0; font:inherit; letter-spacing:.01em; color:var(--ink-soft);}
+  .mnav-lang .lang-btn.active{color:var(--ink); font-weight:500;}
+  .mnav-theme{width:40px; height:40px; margin-right:-10px; display:grid; place-items:center; background:none; border:none; color:var(--ink-soft);}
   .mnav-theme svg{width:16px; height:16px;}
   .mnav-sun{display:none;} html.dark .mnav-sun{display:block;} html.dark .mnav-moon{display:none;}
 
