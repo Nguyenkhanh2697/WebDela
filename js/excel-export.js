@@ -25,5 +25,8 @@ function saveOrderLogToStorage(){
 const MESSENGER_URL = 'https://www.facebook.com/profile.php?id=61588452441319';
 function messengerLink(){ return MESSENGER_URL; }
 function openMessenger(){ fbq('track','Contact',{method:'messenger'}); window.open(messengerLink(),'_blank'); return false; }
+/* Zalo của shop — thay cho mọi nút Messenger trên web */
+const ZALO_URL = 'https://zalo.me/' + ((typeof CONFIG!=='undefined' && CONFIG.hotline) || '0981410897');
+function openZalo(){ try{ fbq('track','Contact',{method:'zalo'}); }catch(e){} window.open(ZALO_URL,'_blank'); return false; }
 function trackCall(){ fbq('track','Contact',{method:'phone'}); return true; }
 

@@ -357,7 +357,7 @@ async function loadSiteContent(){
 
   setText('picksTitle', 'picks_title');
 
-  /* brandImg: dùng ảnh xưởng may cố định (Pexels #19157144), không lấy brand_image từ admin để tránh hiểu nhầm người mẫu là người sáng lập */ setText('brandTitle', 'brand_title'); setText('brandBody', 'brand_body');
+  /* brandImg: dùng ảnh xưởng may cố định (Pexels #7147465), không lấy brand_image từ admin để tránh hiểu nhầm người mẫu là người sáng lập */ setText('brandTitle', 'brand_title'); setText('brandBody', 'brand_body');
 
   setText('ctaEyebrow', 'cta_eyebrow'); setText('ctaTitle', 'cta_title'); setText('ctaBody', 'cta_body');
 }

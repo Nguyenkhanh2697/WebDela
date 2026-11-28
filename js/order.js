@@ -13,7 +13,7 @@ function showThankYou(order){
   set('tyEyebrow', t('ty_eyebrow'));
   set('tyThanksTitle', t('order_success_thanks_title'));
   set('tySubtitle', t('order_success_delivery_note'));
-  set('tyMessengerBtn', '✉️ ' + t('order_open_messenger'));
+  set('tyMessengerBtn', t('order_open_messenger'));
 
   const receipt = document.getElementById('tyReceipt');
   if(receipt){
