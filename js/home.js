@@ -525,14 +525,17 @@ function renderHomeGrid(){
 function renderLvEdits(){
   const used = new Set();
   const all = uniqueProducts(visibleProducts()).filter(p => !isAllSoldOut(p));
-  // Thứ tự ưu tiên: admin ghim "Nổi bật" (theo thứ tự admin đặt) → bán chạy → mới nhất; hàng có sẵn trước hàng đặt trước
-  const rank = p => [p.featured ? 0 : 1, p.featured ? (p.featuredOrder||0) : 0, (p.bestSeller||p.best) ? 0 : 1, p.isPreOrder ? 1 : 0, -(Date.parse(p.createdAt)||0)];
+  // Thứ tự ưu tiên: admin ghim "Nổi bật" (theo thứ tự admin đặt) → MẪU MỚI NHẤT trước (theo thứ tự sortOrder trong
+  // database, API đã trả về đúng thứ tự này — mẫu mới nằm đầu). Không dùng createdAt vì nhiều mẫu nhập cùng 1 ngày.
+  const pos = new Map(visibleProducts().map((p,i)=>[p.id,i]));
+  // Theo yêu cầu: mẫu mới nhất lên đầu hết (không còn ưu tiên mẫu ghim "Nổi bật" trong các băng này)
+  const rank = p => [pos.has(p.id) ? pos.get(p.id) : 1e6];
   const byRank = (a,b) => { const x=rank(a), y=rank(b); for(let i=0;i<x.length;i++){ if(x[i]!==y[i]) return x[i]-y[i]; } return 0; };
   const pick = (list, n=16) => { const out=[]; for(const p of list){ if(out.length>=n) break; if(!used.has(p.id)){ used.add(p.id); out.push(p); } } return spreadColors(out); };
   const fill = (id, list) => { const el=document.querySelector('#'+id+' .lv-grid'); if(!el) return; el.innerHTML = list.map(cardHTML).join(''); lvCarousel(el); };
   fill('editDam', pick(all.filter(p=>productKind(p)==='dam').sort(byRank)));
   fill('editSet', pick(all.filter(p=>productKind(p)==='set').sort(byRank)));
-  fill('editNew', pick([...all.filter(p=>p.isNew)].sort((a,b)=>(p=>p.isPreOrder?1:0)(a)-(p=>p.isPreOrder?1:0)(b) || (Date.parse(b.createdAt)||0)-(Date.parse(a.createdAt)||0)).concat(all.slice().sort(byRank))));
+  fill('editNew', pick([...all.filter(p=>p.isNew)].sort((a,b)=>(pos.get(a.id)??1e6)-(pos.get(b.id)??1e6)).concat(all.slice().sort(byRank))));
 }
 /* Loại sản phẩm thực tế — dựa cả danh mục chính lẫn tên (dữ liệu admin đôi khi gắn nhầm:
    VD set "Crop Top & Maxi Skirt Set" gắn danh mục Đầm, "Midnight Floral Dress" gắn Set) */
