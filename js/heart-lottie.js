@@ -12,10 +12,11 @@
   var INK = [0.098, 0.067, 0.043, 1];           // #19110B — viền tim khi chưa thích
   var RED = [0.851, 0.204, 0.231, 1];           // #D9343B — tim đỏ khi đã thích
   // Tim cân đối 2 thùy (toạ độ quanh tâm 0,0, rộng 80, cao 68) — nét vector sắc ở mọi cỡ
+  // Tim chuẩn (Lucide heart, phóng ×3.4 quanh tâm) — đường cong mượt, chỗ lõm giữa tròn, không bị khấc
   var heartPath = { ty:'sh', nm:'path', ks:{ a:0, k:{ c:true,
-    v:[[0,34],[-40,-14],[-20,-34],[0,-22],[20,-34],[40,-14]],
-    i:[[28,-18],[0,14],[-11,0],[-5,-7],[-8,0],[0,-12]],
-    o:[[-28,-18],[0,-12],[8,0],[5,-7],[11,0],[0,14]]
+    v:[[23.8,6.8],[34.0,-11.9],[15.3,-30.6],[0.0,-23.8],[-15.3,-30.6],[-34.0,-11.9],[-23.8,6.8],[0.0,30.6]],
+    i:[[0.0,0.0],[0.0,7.79],[10.34,0.0],[5.1,-5.1],[5.98,0.0],[0.0,-10.34],[-5.1,-4.93],[0.0,0.0]],
+    o:[[5.07,-4.96],[0.0,-10.34],[-5.98,0.0],[-5.1,-5.1],[-10.34,0.0],[0.0,7.82],[0.0,0.0],[0.0,0.0]]
   }}};
   function ez(n){ var a=[],b=[],c=[],d=[]; for(var k=0;k<n;k++){a.push(.3);b.push(1);c.push(.7);d.push(0);} return {i:{x:a,y:b},o:{x:c,y:d}}; }
   function kf(n,t,s){ var e=ez(n); return {t:t,s:s,i:e.i,o:e.o}; }
@@ -39,7 +40,7 @@
         shapes:[{ ty:'gr', nm:'g', it:[
           heartPath,
           {ty:'fl', nm:'fill', c:{a:0,k:RED}, r:1, o:{a:1,k:[ kf(1,0,[0]), {t:8,s:[100]} ]}},
-          {ty:'st', nm:'stroke', c:{a:0,k:INK}, o:{a:1,k:[ kf(1,0,[100]), {t:7,s:[0]} ]}, w:{a:0,k:5.5}, lc:2, lj:2},
+          {ty:'st', nm:'stroke', c:{a:0,k:INK}, o:{a:1,k:[ kf(1,0,[100]), {t:7,s:[0]} ]}, w:{a:0,k:5}, lc:2, lj:2},
           tr()
         ]}] },
       { ddd:0, ind:2, ty:4, nm:'burst', sr:1, ao:0, ip:0, op:LAST, st:0, bm:0,
