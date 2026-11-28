@@ -40,7 +40,9 @@
      thì nút bấm — đặc biệt các icon nhỏ như trái tim yêu thích — đôi khi cảm giác phải bấm
      2 lần mới "ăn", vì lần bấm đầu bị trình duyệt giữ lại chờ xác nhận không phải double-tap
      zoom. Áp dụng cho mọi phần tử bấm được trên toàn site. */
-  a, button, [onclick], [role="button"], input[type="submit"]{touch-action:manipulation;}
+  /* pan-x pan-y = như manipulation (bỏ chờ double-tap) nhưng KHÔNG cho pinch-zoom — site khoá
+     zoom trên mobile (xem đầu index.html). manipulation vẫn cho pinch-zoom nên không dùng nữa. */
+  a, button, [onclick], [role="button"], input[type="submit"]{touch-action:pan-x pan-y;}
   img{max-width:100%; display:block;}
   ::selection{background:var(--ink); color:var(--bg);}
   :focus-visible{outline:2px solid var(--wine); outline-offset:2px;}
