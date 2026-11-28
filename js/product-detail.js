@@ -6,7 +6,7 @@
    2) Gắn schema.org Product (giá, tồn kho, đánh giá) — tăng khả năng Google hiện đủ thông tin
       (giá, sao đánh giá) ngay trên kết quả tìm kiếm, không cần khách bấm vào mới thấy. */
 function updateSeoForProduct(p){
-  document.title = `${productName(p)} — ${fmtVND(p.price)} | Déla Studio`;
+  document.title = `${productName(p)} | Déla Studio`;
   const canonicalEl = document.getElementById('canonicalLink');
   if(canonicalEl) canonicalEl.href = `https://delastudio.com.vn/?sp=${p.id}`;
 
@@ -43,7 +43,7 @@ function updateSeoForProduct(p){
 /* Khi về lại trang chủ (không xem sản phẩm cụ thể nào) — trả canonical + gỡ schema Product về
    đúng trạng thái mặc định, tránh Google hiểu nhầm trang chủ là 1 trang sản phẩm cụ thể nào. */
 function resetSeoToHome(){
-  document.title = 'Bộ sưu tập Thu Đông 2026 | Déla Studio: Vẻ đẹp tối giản';
+  document.title = 'Déla Studio | Bộ sưu tập Thu Đông 2026';
   const canonicalEl = document.getElementById('canonicalLink');
   if(canonicalEl) canonicalEl.href = 'https://delastudio.com.vn/';
   const schemaEl = document.getElementById('productSchema');
