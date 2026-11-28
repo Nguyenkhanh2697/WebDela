@@ -116,6 +116,8 @@
   padding:14px 20px calc(14px + env(safe-area-inset-bottom)); z-index:50; box-shadow:0 -4px 16px rgba(0,0,0,.06);
 }
 .qb-sticky-bar .order-submit-btn{position:static; max-width:600px; margin:0 auto;}
+/* Trang Đăng ký tư vấn nhanh: đẩy nút Zalo/Messenger + nút lên đầu trang lên trên thanh gửi, không đè vào nút */
+body:has(#view-quickbuy.active) .fab-chat, body:has(#view-quickbuy.active) .fab-top{bottom:calc(100px + env(safe-area-inset-bottom)) !important;}
 /* Nút trong popup "Mua nhanh" — khung khá hẹp (chia đôi cột trong modal), nếu dùng nguyên
    style nút to toàn site (chữ hoa, dãn cách rộng, đệm 30px ngang) sẽ khiến chữ dài như
    "+ Thêm vào đơn nháp" bị vỡ dòng/tràn ra ngoài rất xấu. Thu nhỏ riêng cho đúng khung này. */
