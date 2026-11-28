@@ -121,7 +121,13 @@ async function syncApiProducts(){
 }
 // Lần tải đầu xong (thành công hay lỗi) thì báo cho màn hình chờ (js/loader.js) kéo màn lên
 syncApiProducts().finally(()=> document.dispatchEvent(new Event('dela:data')));
-setInterval(syncApiProducts, 20000);
+/* Hỏi server có sản phẩm mới không: mỗi 60 giây và CHỈ khi khách đang xem tab (trước đây 20 giây/lần
+   kể cả khi tab ẩn — tải lại ~200KB dữ liệu liên tục, tốn pin/3G và làm điện thoại giật). Quay lại
+   tab sau một lúc thì kiểm tra ngay. */
+let lastSyncAt = Date.now();
+function syncIfVisible(){ if(document.hidden) return; lastSyncAt = Date.now(); syncApiProducts(); }
+setInterval(syncIfVisible, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && Date.now() - lastSyncAt > 60000) syncIfVisible(); });
 
 function fmtVND(n){ return n.toLocaleString('vi-VN')+'₫'; }
 function findProduct(id){ return PRODUCTS.find(p=>String(p.id)===String(id)); }

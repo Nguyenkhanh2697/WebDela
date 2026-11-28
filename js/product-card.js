@@ -1,3 +1,6 @@
+/* Ảnh thứ 2 (đổi ảnh khi rê chuột) chỉ tải trên máy có chuột — điện thoại không rê chuột được nên
+   ảnh này luôn ẩn, trước đây vẫn bị tải → mỗi thẻ tốn gấp đôi dung lượng, trang chủ nặng và giật. */
+const CARD_CAN_HOVER = !!(window.matchMedia && matchMedia('(hover:hover)').matches);
 /* ============ PRODUCT CARD ============ */
 /* Nhãn chữ nhỏ phía trên tên sản phẩm (kiểu nhà mốt: "Mới", "Đặt trước", "-20%"...) — thay cho khung badge đè lên ảnh */
 function cardTagText(p, allSoldOut){
@@ -24,8 +27,8 @@ function cardHTML(p){
   return `
   <div class="card ${allSoldOut?'is-soldout':''}">
     <div class="card-img" onclick="openProduct('${p.id}')" style="cursor:pointer;">
-      <img class="img1" src="${p.img1}" alt="${productName(p)}" loading="lazy" onload="this.parentElement.classList.add('img-loaded')" onerror="this.parentElement.classList.add('img-loaded')">
-      <img class="img2" src="${p.img2}" alt="${productName(p)}" loading="lazy">
+      <img class="img1" src="${p.img1}" alt="${productName(p)}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('img-loaded')" onerror="this.parentElement.classList.add('img-loaded')">
+      ${CARD_CAN_HOVER && p.img2 && p.img2!==p.img1 ? `<img class="img2" src="${p.img2}" alt="" loading="lazy" decoding="async">` : ''}
       <div class="card-badges">${badgeHTML}</div>
       <button class="card-wish ${isWished?'active':''}" data-pid="${p.id}" onclick="event.stopPropagation();toggleWishlist('${p.id}')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
