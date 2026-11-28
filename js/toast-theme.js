@@ -13,5 +13,6 @@ function showToast(msg){
 function toggleTheme(){
   theme = theme==='light'?'dark':'light';
   document.documentElement.classList.toggle('dark', theme==='dark');
+  document.querySelectorAll('.mnav-theme').forEach(b=>b.setAttribute('aria-checked', theme==='dark')); // công tắc ở menu mobile
 }
 
