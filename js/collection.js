@@ -84,21 +84,21 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.c
 /* Thanh tab danh mục + dải ảnh tiêu đề đầu trang Tổng hợp */
 /* Mỗi mục một câu slogan riêng, hiện dưới tiêu đề ảnh đầu trang Tổng hợp */
 const COLL_SLOGANS = {
-  all:     ['Mỗi thiết kế là một câu chuyện, chọn câu chuyện của riêng bạn.', 'Every piece tells a story, find the one that is yours.'],
-  new:     ['Vừa rời bàn may, chờ bạn mặc lần đầu tiên.', 'Fresh off the cutting table, waiting for its first wear.'],
-  sale:    ['Vẫn chất liệu ấy, đường may ấy, chỉ là giá dịu dàng hơn.', 'Same fabric, same craft, simply a gentler price.'],
-  dam:     ['Một chiếc đầm đẹp, đủ để cả ngày trở nên đáng nhớ.', 'One beautiful dress is enough to make the day memorable.'],
-  set:     ['Phối sẵn từ đầu đến chân, bạn chỉ cần tự tin bước ra ngoài.', 'Styled head to toe, all you need is to step out.'],
-  vay:     ['Mỗi bước đi là một nhịp tà váy, nhẹ nhàng và nữ tính.', 'Every step sways with grace, light and feminine.'],
-  ao:      ['Chiếc áo đúng ý, nền tảng của mọi lần phối đồ.', 'The right top, the start of every great outfit.'],
-  quan:    ['Thoải mái trong từng chuyển động, thanh lịch trong từng dáng đứng.', 'Easy in every move, elegant in every pose.'],
-  khoac:   ['Lớp áo ngoài ấm áp, giữ trọn phong cách cho ngày se lạnh.', 'A warm outer layer that keeps your style on cool days.'],
-  denim:   ['Denim không bao giờ cũ, chỉ có cách mặc mới mẻ hơn.', 'Denim never ages, it only finds new ways to be worn.'],
-  len:     ['Sợi len mềm mại, ôm lấy bạn như một cái ôm mùa đông.', 'Soft knits that hold you like a winter embrace.'],
-  'tag-ngan': ['Ngắn gọn, năng động, sẵn sàng cho mọi cuộc hẹn.', 'Short, lively and ready for every plan.'],
-  'tag-dai':  ['Dáng dài thướt tha, thanh lịch trong từng chuyển động.', 'Long and flowing, graceful in every movement.'],
-  'tag-he':   ['Nắng hè rực rỡ, chất vải nhẹ tênh cho ngày dài.', 'Bright summer sun, airy fabrics for long days.'],
-  'tag-dong': ['Ấm áp mà vẫn tinh tế, cho những ngày cuối năm.', 'Warm yet refined, for the closing days of the year.']
+  all:     ['Bộ sưu tập Thu Đông 2026. Toàn bộ thiết kế mới của Déla.', 'The Fall Winter 2026 Collection. Every new design by Déla.'],
+  new:     ['Mới ra mắt. Những thiết kế đầu tiên của mùa Thu Đông 2026.', 'New In. The first pieces of the Fall Winter 2026 season.'],
+  sale:    ['Tuyển chọn thiết kế từ các mùa trước, ở mức giá đặc biệt.', 'A selection of past-season pieces, at special prices.'],
+  dam:     ['Đầm Thu Đông 2026. Đường cắt tinh giản, phom dáng chuẩn mực.', 'Dresses, Fall Winter 2026. Pared-back lines, precise silhouettes.'],
+  set:     ['Set đồ Thu Đông 2026. Thiết kế đồng bộ, hoàn chỉnh từ đầu đến cuối.', 'Sets, Fall Winter 2026. Coordinated pieces, designed as one.'],
+  vay:     ['Chân váy Thu Đông 2026. Chất liệu chọn lọc, độ rủ tự nhiên.', 'Skirts, Fall Winter 2026. Selected fabrics, natural drape.'],
+  ao:      ['Áo Thu Đông 2026. Nền tảng của một tủ đồ hiện đại.', 'Tops, Fall Winter 2026. The foundation of a modern wardrobe.'],
+  quan:    ['Quần Thu Đông 2026. Phom dáng gọn gàng, tinh thần đương đại.', 'Trousers, Fall Winter 2026. Clean silhouettes, contemporary spirit.'],
+  khoac:   ['Áo khoác Thu Đông 2026. Cấu trúc rõ nét cho mùa lạnh.', 'Outerwear, Fall Winter 2026. Defined structure for the colder months.'],
+  denim:   ['Denim Déla. Chất liệu kinh điển, được diễn giải lại.', 'Déla Denim. A classic fabric, reinterpreted.'],
+  len:     ['Đồ len Thu Đông 2026. Sợi dệt mềm, phom dáng thanh lịch.', 'Knitwear, Fall Winter 2026. Soft yarns, refined shapes.'],
+  'tag-ngan': ['Dáng ngắn. Tỷ lệ gọn gàng, tinh thần trẻ trung.', 'Short silhouettes. Clean proportions, a youthful spirit.'],
+  'tag-dai':  ['Dáng dài. Đường nét thanh thoát, chuyển động mềm mại.', 'Long silhouettes. Fluid lines, effortless movement.'],
+  'tag-he':   ['Bộ sưu tập Hè. Chất liệu nhẹ, gam màu tươi sáng.', 'The Summer Edit. Light fabrics, luminous colours.'],
+  'tag-dong': ['Bộ sưu tập Đông. Chất liệu ấm, gam màu trầm.', 'The Winter Edit. Warm fabrics, deep tones.']
 };
 let collSloganKey = 'all';
 function renderCollSlogan(){
