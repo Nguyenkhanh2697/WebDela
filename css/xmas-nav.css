@@ -17,12 +17,12 @@ nav.main .navitem>span[data-i18n="nav_home"], .mnav-link span[data-i18n="nav_hom
 
 /* ---- Cây thông Noel bé xíu cắm ở cuối chữ, đung đưa nhẹ ---- */
 nav.main .navitem>span[data-i18n="nav_home"]::before{right:-11px; top:-10px; width:11px; height:13px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
-.mnav-link span[data-i18n="nav_home"]::before{right:-19px; top:-14px; width:19px; height:23px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
+.mnav-link span[data-i18n="nav_home"]::before{right:-16px; top:-11px; width:15px; height:18px; background-image:var(--xm-tree); transform-origin:50% 100%; animation:xmasTree 3s ease-in-out infinite;}
 
 /* ---- Mũ Noel nghiêng đội lên chữ cuối ---- */
 .navitem-sale::before{right:-9px; top:1px; width:14px; height:12px; background-image:var(--xm-hat);
   transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
-.mnav-link-sale span[data-i18n="nav_sale"]::before{right:-15px; top:-9px; width:24px; height:20px; background-image:var(--xm-hat);
+.mnav-link-sale span[data-i18n="nav_sale"]::before{right:-12px; top:-7px; width:19px; height:16px; background-image:var(--xm-hat);
   transform-origin:20% 100%; animation:xmasHat 3s ease-in-out infinite;}
 
 /* ---- Nút menu (hamburger) mobile đội mũ Noel lệch trên vạch đầu ---- */
@@ -41,3 +41,5 @@ header.site .icon-btn[onclick*="openSearch"]::before, .mnav-head-icons .icon-btn
 }
 @keyframes xmasTree{0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);}}
 @media(prefers-reduced-motion:reduce){ .navitem::before, .mnav-link span::before, .icon-btn::before{animation:none !important;} }
+/* Nút tìm kiếm trong đầu menu mobile to 44px, không padding → dời cây thông cho khớp vành kính lúp */
+.mnav-head-icons .icon-btn[onclick*="openSearch"]::before{left:16px; top:2px;}

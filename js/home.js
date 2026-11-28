@@ -438,10 +438,11 @@ function renderMegaMenu(){
   `;
   const mnavCats = document.getElementById('mnavCats');
   if(mnavCats){
+    const ch = '<svg class="mnav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 5l7 7-7 7"/></svg>';
     mnavCats.innerHTML = `
-      <div class="mnav-cat" onclick="closeMobileNav(); openCollection('all')"><span class="idx">01</span> ${t('mega_all_link')}</div>
-      ${CATS.map((c,i)=>`
-        <div class="mnav-cat" onclick="closeMobileNav(); openCollection('${c.id}')"><span class="idx">${String(i+2).padStart(2,'0')}</span> ${catName(c.id)}</div>
+      <div class="mnav-cat" onclick="closeMobileNav(); openCollection('all')"><span>${t('mega_all_link')}</span>${ch}</div>
+      ${CATS.map(c=>`
+        <div class="mnav-cat" onclick="closeMobileNav(); openCollection('${c.id}')"><span>${catName(c.id)}</span>${ch}</div>
       `).join('')}
     `;
   }
@@ -450,11 +451,15 @@ function renderMegaMenu(){
 /* ============ MENU ĐIỆN THOẠI (ngăn kéo mở bằng nút ☰) ============ */
 function openMobileNav(){
   document.getElementById('mnavBg').classList.add('show');
-  document.getElementById('mnavDrawer').classList.add('show');
+  const d = document.getElementById('mnavDrawer');
+  d.classList.add('show'); d.setAttribute('aria-hidden','false');
+  document.documentElement.classList.add('mnav-open');   // khoá cuộn trang phía sau
 }
 function closeMobileNav(){
   document.getElementById('mnavBg').classList.remove('show');
-  document.getElementById('mnavDrawer').classList.remove('show');
+  const d = document.getElementById('mnavDrawer');
+  d.classList.remove('show'); d.setAttribute('aria-hidden','true');
+  document.documentElement.classList.remove('mnav-open');
 }
 
 /* ============ VIEW SWITCHING ============ */
