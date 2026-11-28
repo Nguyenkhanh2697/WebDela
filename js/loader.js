@@ -8,12 +8,14 @@
    Lần đầu vào web: giữ tối thiểu 1,6 giây cho trọn hiệu ứng. Các lần sau trong cùng phiên
    (sessionStorage): mở ngay khi sẵn sàng, không bắt khách chờ thêm. Tối đa 6 giây dù mạng
    chậm hay API lỗi — không bao giờ kẹt khách ở màn hình chờ. */
-/* Máy cấu hình yếu (RAM ≤ 3GB hoặc ≤ 4 nhân CPU): gắn class "lite" lên <html> để tắt bớt hiệu ứng chạy
-   liên tục (tuyết rơi trên banner, icon Noel động, tuyết trong menu) và không tải video banner (giữ phim ảnh). */
+/* Máy cấu hình yếu (RAM ≤ 2GB — chỉ Android/Chrome báo được RAM): gắn class "lite" lên <html> để tắt bớt
+   hiệu ứng chạy liên tục (tuyết rơi trên banner, icon Noel động, tuyết trong menu). Video banner vẫn phát
+   trên MỌI máy. KHÔNG dùng số nhân CPU: Safari/iPhone luôn báo thấp giả (bảo mật) nên iPhone đời mới cũng
+   bị nhận nhầm là máy yếu. */
 (function(){
   try{
-    var mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
-    if((mem && mem <= 3) || (cores && cores <= 4)) document.documentElement.classList.add('lite');
+    var mem = navigator.deviceMemory;
+    if(mem && mem <= 2) document.documentElement.classList.add('lite');
   }catch(e){}
 })();
 (function(){

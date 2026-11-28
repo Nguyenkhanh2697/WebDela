@@ -1,8 +1,8 @@
 /* ============ BANNER "FASHION FILM" — giao diện xem css/hero-film.css ============
    - Lúc đầu: 3 khung ảnh, mỗi 4.2 giây cắt sang cảnh mới; 3 khung đổi lệch nhau một nhịp như dựng phim
-   - Phim lookbook images/film/dela-film-wide.mp4 (máy tính) / -tall.mp4 (điện thoại): cảnh xưởng may
+   - Phim lookbook images/film/dela-film-wide-v4.mp4 (máy tính) / -tall-v4.mp4 (điện thoại): cảnh xưởng may
      miễn phí bản quyền (Mixkit) xen kẽ clip sản phẩm Déla. Tải sau khi màn chờ đóng; phát được thì
-     mờ dần đè lên phim ảnh. Mạng yếu / tiết kiệm dữ liệu / giảm chuyển động → giữ phim ảnh.
+     mờ dần đè lên phim ảnh. Phát trên mọi máy, mọi loại mạng.
    - Mã thời gian (phút:giây:khung hình) và thanh tiến trình cảnh chạy theo
    - Chỉ chạy khi: màn hình chờ đã đóng, banner đang nằm trong màn hình, tab đang mở, không bấm dừng
    - DelaFilm.useVideo(url): video riêng do admin điền ("hero_video"), thay cho phim dựng sẵn */
@@ -50,11 +50,20 @@
     video.addEventListener('playing', function(){ hero.classList.add('has-video'); }, {once:true});
     video.addEventListener('error', function(){ video.hidden = true; hero.classList.remove('has-video'); }, {once:true});
     video.preload = 'auto'; video.src = url; video.hidden = false;
-    if(running()) video.play().catch(function(){});
+    video.muted = true; video.setAttribute('muted', ''); video.playsInline = true;   // iPhone chỉ tự phát video đã tắt tiếng + playsinline
+    if(running()) video.play().catch(retryOnTouch);
+  }
+  /* iPhone bật Chế độ nguồn điện thấp sẽ chặn video tự phát → phát ngay lần đầu khách chạm/cuộn màn hình */
+  function retryOnTouch(){
+    var go = function(){
+      ['touchstart','click','scroll'].forEach(function(ev){ removeEventListener(ev, go, true); });
+      if(running()) video.play().catch(function(){});
+    };
+    ['touchstart','click','scroll'].forEach(function(ev){ addEventListener(ev, go, {capture:true, passive:true}); });
   }
   function startFilm(){
-    // Máy yếu (html.lite, xem js/loader.js) giữ phim ảnh, không tải video cho nhẹ máy
-    if(filmStarted || reduce || lowData || document.documentElement.classList.contains('lite') || !video || !video.dataset.wide) return;
+    // Video banner phát trên MỌI máy (kể cả bật giảm chuyển động / mạng chậm) theo yêu cầu
+    if(filmStarted || !video || !video.dataset.wide) return;
     filmStarted = true;
     var tall = window.matchMedia('(max-width:720px)').matches;
     video.poster = tall ? video.dataset.posterTall : video.dataset.posterWide;
@@ -76,7 +85,7 @@
   new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
 
   window.DelaFilm = {
-    useVideo: function(url){ if(!video || !url || document.documentElement.classList.contains('lite')) return; filmStarted = true; show(url); }
+    useVideo: function(url){ if(!video || !url) return; filmStarted = true; show(url); }
   };
   requestAnimationFrame(frame);
 })();
