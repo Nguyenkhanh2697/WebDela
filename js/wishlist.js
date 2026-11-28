@@ -2,8 +2,9 @@
 function toggleWishlist(pid){
   pid = String(pid);
   const idx = wishlist.findIndex(w=>String(w)===pid);
-  if(idx>-1){ wishlist.splice(idx,1); showToast(t('toast_wish_remove')); }
-  else { wishlist.push(pid); showToast(t('toast_wish_add')); }
+  // Không hiện thông báo mỗi lần tích/bỏ tích — icon tim + số đếm đã đổi ngay tại chỗ
+  if(idx>-1) wishlist.splice(idx,1);
+  else wishlist.push(pid);
   updateCounts();
   updateWishIconsForProduct(pid);
   // Trang "Yêu thích" là ngoại lệ duy nhất — vì trang đó CHỈ hiện đúng sản phẩm đã thích, nên

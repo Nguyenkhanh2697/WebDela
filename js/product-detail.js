@@ -646,7 +646,6 @@ function addItemToCart(p, color, size, qty){
   if(existing) existing.qty += qty;
   else cart.push({pid:p.id, color, size, qty});
   updateCounts();
-  showToast(t('toast_added_cart'));
   fbq('track', 'AddToCart', {content_name:productName(p), content_ids:[String(p.id)], content_type:'product', value:p.price*qty, currency:'VND'});
   openCart();
 }
