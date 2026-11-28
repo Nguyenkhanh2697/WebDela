@@ -85,3 +85,8 @@ html.dark{--xm-flake:rgba(255,255,255,.75);}
   .mnav-drawer.show::before, .mnav-xmas-star, .mnav-xmas-ride::before{animation:none !important;}
   .mnav-drawer.show .mnav-xmas-ride{animation:none !important; opacity:1; transform:translateX(calc(50vw - 28px));}
 }
+
+/* Máy yếu (html.lite, xem js/loader.js): icon Noel đứng yên, không có tuyết rơi trong menu */
+html.lite .navitem::before, html.lite .navitem>span::before, html.lite .mnav-link span::before,
+html.lite .hamburger-btn::before, html.lite .icon-btn::before, html.lite .mnav-xmas-star{animation:none !important;}
+html.lite .mnav-drawer.show::before{animation:none; opacity:.35;}

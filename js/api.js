@@ -31,7 +31,37 @@ const API = {
     return res.json();
   },
 
+  /* Nén ảnh ngay trên máy trước khi upload: cạnh dài tối đa 1600px, JPEG chất lượng 85% (ảnh có nền
+     trong suốt thì dùng WebP để giữ trong suốt). Ảnh gốc từ điện thoại/AI thường 1–3MB → còn khoảng
+     150–300KB, khách tải web nhanh hơn hẳn. Ảnh đã nhỏ / GIF / SVG / video giữ nguyên. Nén mà không
+     nhẹ hơn thì cũng giữ ảnh gốc. Lỗi gì cũng quay về ảnh gốc — không bao giờ làm hỏng việc upload. */
+  async compressImage(file){
+    const MAX = 1600, Q = 0.85;
+    if(!file || !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)) return file;
+    try{
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+      if(scale === 1 && file.size < 350*1024){ bmp.close && bmp.close(); return file; }
+      const w = Math.round(bmp.width*scale), h = Math.round(bmp.height*scale);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(bmp, 0, 0, w, h); bmp.close && bmp.close();
+      let alpha = false;
+      if(/png|webp/i.test(file.type)){
+        const d = ctx.getImageData(0, 0, w, h).data;
+        for(let i = 3; i < d.length; i += 16){ if(d[i] < 250){ alpha = true; break; } }
+      }
+      const type = alpha ? 'image/webp' : 'image/jpeg';
+      const blob = await new Promise(r=>cv.toBlob(r, type, Q));
+      if(!blob || blob.size >= file.size) return file;
+      const name = file.name.replace(/\.[^.]+$/, '') + (alpha ? '.webp' : '.jpg');
+      return new File([blob], name, {type, lastModified: Date.now()});
+    }catch(e){ console.warn('[Déla] Không nén được ảnh, upload ảnh gốc:', e); return file; }
+  },
+
   async uploadFile(file, onProgress){
+    file = await this.compressImage(file);
     // Dùng XMLHttpRequest thay vì fetch để lấy được % tiến độ upload (giống task.on('state_changed') của Firebase)
     return new Promise((resolve, reject)=>{
       const form = new FormData();

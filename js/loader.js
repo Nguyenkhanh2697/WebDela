@@ -8,6 +8,14 @@
    Lần đầu vào web: giữ tối thiểu 1,6 giây cho trọn hiệu ứng. Các lần sau trong cùng phiên
    (sessionStorage): mở ngay khi sẵn sàng, không bắt khách chờ thêm. Tối đa 6 giây dù mạng
    chậm hay API lỗi — không bao giờ kẹt khách ở màn hình chờ. */
+/* Máy cấu hình yếu (RAM ≤ 3GB hoặc ≤ 4 nhân CPU): gắn class "lite" lên <html> để tắt bớt hiệu ứng chạy
+   liên tục (tuyết rơi trên banner, icon Noel động, tuyết trong menu) — video banner vẫn phát bình thường. */
+(function(){
+  try{
+    var mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
+    if((mem && mem <= 3) || (cores && cores <= 4)) document.documentElement.classList.add('lite');
+  }catch(e){}
+})();
 (function(){
   var el = document.getElementById('dlLoader');
   if(!el) return;

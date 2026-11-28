@@ -6,6 +6,7 @@
    người dùng bật "giảm chuyển động" thì không chạy. Muốn tắt: xoá dòng <script src="js/snow.js">. */
 (function(){
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(document.documentElement.classList.contains('lite')) return; // máy yếu: bỏ tuyết (xem js/loader.js)
   var hero = document.getElementById('heroCarousel');
   if(!hero) return;
   var cv = document.createElement('canvas');
