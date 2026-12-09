@@ -50,3 +50,16 @@ html.order-chat .sticky-add .btn-solid::before{content:''; width:18px; height:18
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.2S17.6 2 12 2zm1 12.4l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.2S17.6 2 12 2zm1 12.4l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z'/%3E%3C/svg%3E") center/contain no-repeat;}
 html.order-chat #view-product .pd-actions .btn-solid, html.order-chat .sticky-add .btn-solid{display:inline-flex; align-items:center; justify-content:center;}
+
+/* Hộp "Gửi tin đặt hàng" (máy tính) — xem fbOrderDialog() trong js/excel-export.js */
+.fbod{position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; padding:20px;}
+.fbod.show{display:flex;}
+.fbod-bg{position:absolute; inset:0; background:rgba(20,18,16,.45);}
+.fbod-box{position:relative; width:min(440px,100%); background:var(--bg); color:var(--ink); padding:28px 26px 22px; box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.fbod-box h3{font-family:'Playfair Display',Georgia,serif; font-weight:400; font-size:22px; margin:0 0 8px;}
+.fbod-sub{font-size:13px; line-height:1.55; color:var(--ink-soft); margin:0 0 14px;}
+.fbod-box textarea{width:100%; box-sizing:border-box; resize:none; border:1px solid var(--line); background:var(--bg-alt); color:var(--ink);
+  font:400 13px/1.6 'Inter',sans-serif; padding:12px 14px; margin-bottom:14px;}
+.fbod-x{position:absolute; top:10px; right:12px; background:none; border:none; font-size:18px; color:var(--ink-soft); width:36px; height:36px;}
+.fbod-alt{text-align:center; font-size:12.5px; color:var(--ink-soft); margin:12px 0 0;}
+.fbod-alt a{color:var(--ink); text-decoration:underline; text-underline-offset:3px;}

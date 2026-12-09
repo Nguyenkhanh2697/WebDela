@@ -54,13 +54,41 @@ function askOnFacebook(pid, intent, item){
   // Điện thoại: m.me mở thẳng app Messenger, có sẵn tin nhắn.
   const desktop = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
   if(desktop){
-    try{ navigator.clipboard && navigator.clipboard.writeText(text); showToast(t('fb_copied')); }catch(e){}
-    window.open(FB_PAGE_CHAT, '_blank');
+    fbOrderDialog(text);
   } else {
     window.open(MESSENGER_CHAT + '?text=' + encodeURIComponent(text), '_blank');
   }
   return false;
 }
+/* Máy tính: hộp nhỏ hiện sẵn tin nhắn + nút "Sao chép & mở chat". Phải chép XONG rồi mới mở tab chat —
+   nếu mở tab ngay, trang mất focus và trình duyệt chặn việc chép (khung chat sẽ trống). */
+function fbCopy(text){
+  const ta = document.getElementById('fbodText');
+  try{ ta.focus(); ta.select(); if(document.execCommand('copy')) return Promise.resolve(); }catch(e){}
+  return navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
+}
+function fbOrderDialog(text){
+  let d = document.getElementById('fbOrderDlg');
+  if(!d){
+    d = document.createElement('div'); d.id = 'fbOrderDlg'; d.className = 'fbod';
+    d.innerHTML = `<div class="fbod-bg" onclick="closeFbOrderDialog()"></div>
+      <div class="fbod-box" role="dialog" aria-modal="true" aria-labelledby="fbodTitle">
+        <button class="fbod-x" onclick="closeFbOrderDialog()" aria-label="Đóng">✕</button>
+        <h3 id="fbodTitle">${t('fbod_title')}</h3>
+        <p class="fbod-sub">${t('fbod_sub')}</p>
+        <textarea id="fbodText" readonly rows="8"></textarea>
+        <button class="btn btn-solid btn-block" id="fbodGo">${t('fbod_go')}</button>
+        <p class="fbod-alt">${t('fbod_alt')} <a href="tel:${CONFIG.hotline}">${CONFIG.hotline.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3')}</a></p>
+      </div>`;
+    document.body.appendChild(d);
+  }
+  d.querySelector('#fbodText').value = text;
+  d.querySelector('#fbodGo').onclick = function(){
+    fbCopy(text).then(()=>showToast(t('fb_copied')), ()=>{}).finally(()=>{ window.open(FB_PAGE_CHAT, '_blank'); closeFbOrderDialog(); });
+  };
+  d.classList.add('show');
+}
+function closeFbOrderDialog(){ const d = document.getElementById('fbOrderDlg'); if(d) d.classList.remove('show'); }
 function openMessenger(){ fbq('track','Contact',{method:'messenger'}); window.open(messengerLink(),'_blank'); return false; }
 /* Zalo của shop — thay cho mọi nút Messenger trên web */
 const ZALO_URL = 'https://zalo.me/' + ((typeof CONFIG!=='undefined' && CONFIG.hotline) || '0981410897');
