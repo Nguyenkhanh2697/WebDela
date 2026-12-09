@@ -33,13 +33,19 @@ function askOnFacebook(pid, intent, item){
   const st = item || (pid ? (typeof qbState!=='undefined' && qbState ? qbState : {}) : (typeof pdState!=='undefined' ? pdState : {}));
   const p = pid ? PRODUCTS.find(x=>x.id===pid) : st.product;
   const order = intent === 'order';
-  let text = order ? 'Chào Déla, mình muốn đặt' : 'Chào Déla, mình cần tư vấn';
+  /* Tin nhắn soạn sẵn — mỗi thông tin 1 dòng cho nhân viên đọc nhanh; link ngắn /p/<mã> ở CUỐI để
+     Messenger hiện thẻ xem trước có ẢNH sản phẩm (xem functions/p/[code].js). */
+  let text = order ? 'Chào Déla, mình muốn đặt mẫu này:' : 'Chào Déla, mình cần tư vấn mẫu này:';
   if(p){
-    text += ' mẫu ' + (p.code ? p.code + ' – ' : '') + productName(p);
-    if(st.color) text += ', màu ' + colorName(st.color);
-    text += st.size ? ', size ' + st.size : (order ? ' (nhờ shop tư vấn size giúp mình)' : '');
-    if(order && st.qty > 1) text += ', số lượng ' + st.qty;
-    text += '. ' + location.origin + '/?sp=' + p.id;
+    const name = String(p.name || productName(p)).replace(/\s*\([^)]*\)\s*$/, '');
+    const lines = [];
+    if(p.code) lines.push('• Mã: ' + p.code);
+    lines.push('• Mẫu: ' + name);
+    if(st.color) lines.push('• Màu: ' + colorName(st.color));
+    lines.push('• Size: ' + (st.size || 'nhờ shop tư vấn giúp'));
+    if(order) lines.push('• Số lượng: ' + (st.qty || 1));
+    lines.push('• Giá: ' + fmtVND(p.price));
+    text += '\n' + lines.join('\n') + '\n' + location.origin + '/p/' + encodeURIComponent(p.code || p.id);
   }
   try{ fbq('track', order ? 'Lead' : 'Contact', {method:'messenger', content_ids: p ? [String(p.id)] : []}); }catch(e){}
   // Máy tính: m.me chuyển sang messenger.com — trang này bắt đăng nhập RIÊNG dù đã đăng nhập Facebook.
