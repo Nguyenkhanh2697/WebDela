@@ -29,3 +29,15 @@
   .admin-table{width:100%; border-collapse:collapse; font-size:12.5px;}
   .admin-table th, .admin-table td{border-bottom:1px solid var(--line); padding:8px 6px; text-align:left;}
   .admin-table th{color:var(--ink-soft); text-transform:uppercase; font-size:10.5px; letter-spacing:.04em;}
+
+/* ============ TẠM ẨN GIỎ HÀNG → TƯ VẤN QUA FACEBOOK ============
+   .cart-ui = nút giỏ hàng (header, "+ Thêm vào danh sách", icon giỏ ở thanh dưới trang sản phẩm) — đang ẩn.
+   .fb-ui   = nút "Nhắn Facebook tư vấn" thay thế. Khách vẫn mua được bằng nút "Đăng ký mua hàng".
+   BẬT LẠI GIỎ HÀNG: đổi 2 dòng dưới thành  .fb-ui{display:none !important;}  và xoá dòng .cart-ui. */
+.cart-ui{display:none !important;}
+.btn-fb{display:inline-flex; align-items:center; justify-content:center; gap:8px;}
+.btn-fb svg{width:18px; height:18px; flex-shrink:0;}
+.pd-actions-row .btn-fb{flex:1;}
+.sticky-fb{border:1px solid var(--line) !important; width:44px; height:44px; flex:none; align-items:center; justify-content:center; padding:0 !important;}
+.sticky-fb svg{width:21px; height:21px;}
+.qb-ask-fb{display:block; text-align:center; margin:4px 0 18px; font-size:13px; color:var(--ink); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}

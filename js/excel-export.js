@@ -24,6 +24,24 @@ function saveOrderLogToStorage(){
    trên toàn bộ trang (footer, nút nổi, form đặt hàng...). */
 const MESSENGER_URL = 'https://www.facebook.com/profile.php?id=61588452441319';
 function messengerLink(){ return MESSENGER_URL; }
+/* Nhắn Facebook tư vấn về 1 sản phẩm (thay cho giỏ hàng đang tạm ẩn): mở thẳng khung chat Messenger
+   của Fanpage, soạn sẵn tin nhắn có mã + tên mẫu, size/màu khách đang chọn và link sản phẩm —
+   nhân viên biết ngay khách hỏi mẫu nào. (Messenger có thể bỏ qua tin soạn sẵn ở một số máy, vẫn mở chat bình thường.) */
+const MESSENGER_CHAT = 'https://m.me/61588452441319';
+function askOnFacebook(pid){
+  const st = pid ? (typeof qbState!=='undefined' ? qbState : {}) : (typeof pdState!=='undefined' ? pdState : {});
+  const p = pid ? PRODUCTS.find(x=>x.id===pid) : st.product;
+  let text = 'Chào Déla, mình cần tư vấn';
+  if(p){
+    text += ' mẫu ' + (p.code ? p.code + ' – ' : '') + productName(p);
+    if(st.size) text += ', size ' + st.size;
+    if(st.color) text += ', màu ' + colorName(st.color);
+    text += '. ' + location.origin + '/?sp=' + p.id;
+  }
+  try{ fbq('track','Contact',{method:'messenger', content_ids: p ? [String(p.id)] : []}); }catch(e){}
+  window.open(MESSENGER_CHAT + '?text=' + encodeURIComponent(text), '_blank');
+  return false;
+}
 function openMessenger(){ fbq('track','Contact',{method:'messenger'}); window.open(messengerLink(),'_blank'); return false; }
 /* Zalo của shop — thay cho mọi nút Messenger trên web */
 const ZALO_URL = 'https://zalo.me/' + ((typeof CONFIG!=='undefined' && CONFIG.hotline) || '0981410897');

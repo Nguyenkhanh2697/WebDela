@@ -90,6 +90,8 @@ function renderQuickBuyPage(){
       </div>
     </div>
 
+    <a href="#" class="qb-ask-fb fb-ui" onclick="return askOnFacebook('${p.id}')">${t('qb_ask_fb')} →</a>
+
     <div class="qb-sticky-bar">
       <button class="btn btn-solid btn-block order-submit-btn" id="orderConfirmBtn" onclick="qbSubmitOrder(${subtotal})">
         <span>${t('order_confirm')}</span><span class="mono order-submit-price" id="qbSubmitPrice">${fmtVND(subtotal + CONFIG.shippingFee)}</span>
