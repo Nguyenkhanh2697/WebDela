@@ -11,6 +11,7 @@ let qbState = null;
 let qbCartLine = null; // tham chiếu trực tiếp tới dòng giỏ hàng đã tạo cho trang này — đổi màu/size/số lượng sẽ cập nhật NGAY dòng này, không tạo thêm dòng trùng
 
 function openQuickBuyPage(pid){
+  if(CONFIG.orderMode === 'chat') return openProduct(pid); // chế độ chat: không có trang đặt nhanh, mở trang sản phẩm
   const p = findProduct(pid);
   // Tự chọn sẵn size khả dụng ĐẦU TIÊN (nếu có) — đỡ bắt khách phải tự bấm chọn khi hầu hết
   // trường hợp chỉ có 1 size hoặc khách sẽ chọn đúng size phổ biến nhất.

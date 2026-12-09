@@ -41,7 +41,7 @@
   // Thanh mua dính dưới menu (máy tính)
   var bar = document.createElement('div'); bar.className = 'pd-topbar'; bar.id = 'pdTopBar';
   bar.innerHTML = '<div class="pd-topbar-in"><img id="pdTbImg" alt=""><div class="pd-tb-txt"><b id="pdTbName"></b><span id="pdTbPrice"></span></div>' +
-    '<button type="button" class="pd-tb-add" onclick="addToCartFromPD()" data-i18n="pd_add_cart">+ Thêm vào danh sách</button>' +
+    '<button type="button" class="pd-tb-add cart-ui" onclick="addToCartFromPD()" data-i18n="pd_add_cart">+ Thêm vào danh sách</button>' +
     '<button type="button" class="pd-tb-buy" onclick="openOrderForm(\'single\')" data-i18n="pd_buy_now_short">Đăng ký mua hàng</button></div>';
   document.body.appendChild(bar);
   var actions = info.querySelector('.pd-actions'), hdr = document.querySelector('header.site');

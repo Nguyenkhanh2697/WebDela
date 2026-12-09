@@ -28,17 +28,19 @@ function messengerLink(){ return MESSENGER_URL; }
    của Fanpage, soạn sẵn tin nhắn có mã + tên mẫu, size/màu khách đang chọn và link sản phẩm —
    nhân viên biết ngay khách hỏi mẫu nào. (Messenger có thể bỏ qua tin soạn sẵn ở một số máy, vẫn mở chat bình thường.) */
 const MESSENGER_CHAT = 'https://m.me/61588452441319';
-function askOnFacebook(pid){
-  const st = pid ? (typeof qbState!=='undefined' ? qbState : {}) : (typeof pdState!=='undefined' ? pdState : {});
+function askOnFacebook(pid, intent, item){
+  const st = item || (pid ? (typeof qbState!=='undefined' && qbState ? qbState : {}) : (typeof pdState!=='undefined' ? pdState : {}));
   const p = pid ? PRODUCTS.find(x=>x.id===pid) : st.product;
-  let text = 'Chào Déla, mình cần tư vấn';
+  const order = intent === 'order';
+  let text = order ? 'Chào Déla, mình muốn đặt' : 'Chào Déla, mình cần tư vấn';
   if(p){
     text += ' mẫu ' + (p.code ? p.code + ' – ' : '') + productName(p);
-    if(st.size) text += ', size ' + st.size;
     if(st.color) text += ', màu ' + colorName(st.color);
+    text += st.size ? ', size ' + st.size : (order ? ' (nhờ shop tư vấn size giúp mình)' : '');
+    if(order && st.qty > 1) text += ', số lượng ' + st.qty;
     text += '. ' + location.origin + '/?sp=' + p.id;
   }
-  try{ fbq('track','Contact',{method:'messenger', content_ids: p ? [String(p.id)] : []}); }catch(e){}
+  try{ fbq('track', order ? 'Lead' : 'Contact', {method:'messenger', content_ids: p ? [String(p.id)] : []}); }catch(e){}
   window.open(MESSENGER_CHAT + '?text=' + encodeURIComponent(text), '_blank');
   return false;
 }
