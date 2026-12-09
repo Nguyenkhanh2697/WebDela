@@ -28,6 +28,7 @@ function messengerLink(){ return MESSENGER_URL; }
    của Fanpage, soạn sẵn tin nhắn có mã + tên mẫu, size/màu khách đang chọn và link sản phẩm —
    nhân viên biết ngay khách hỏi mẫu nào. (Messenger có thể bỏ qua tin soạn sẵn ở một số máy, vẫn mở chat bình thường.) */
 const MESSENGER_CHAT = 'https://m.me/61588452441319';
+const FB_PAGE_CHAT = 'https://www.facebook.com/messages/t/1040432755812740'; // hộp chat Fanpage trên facebook.com (máy tính)
 function askOnFacebook(pid, intent, item){
   const st = item || (pid ? (typeof qbState!=='undefined' && qbState ? qbState : {}) : (typeof pdState!=='undefined' ? pdState : {}));
   const p = pid ? PRODUCTS.find(x=>x.id===pid) : st.product;
@@ -41,7 +42,17 @@ function askOnFacebook(pid, intent, item){
     text += '. ' + location.origin + '/?sp=' + p.id;
   }
   try{ fbq('track', order ? 'Lead' : 'Contact', {method:'messenger', content_ids: p ? [String(p.id)] : []}); }catch(e){}
-  window.open(MESSENGER_CHAT + '?text=' + encodeURIComponent(text), '_blank');
+  // Máy tính: m.me chuyển sang messenger.com — trang này bắt đăng nhập RIÊNG dù đã đăng nhập Facebook.
+  // Nên mở thẳng hộp chat với Fanpage trên facebook.com (dùng luôn phiên đăng nhập Facebook sẵn có).
+  // Hộp chat này không nhận tin soạn sẵn → chép sẵn nội dung, khách chỉ cần dán (Ctrl/⌘+V) rồi gửi.
+  // Điện thoại: m.me mở thẳng app Messenger, có sẵn tin nhắn.
+  const desktop = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(desktop){
+    try{ navigator.clipboard && navigator.clipboard.writeText(text); showToast(t('fb_copied')); }catch(e){}
+    window.open(FB_PAGE_CHAT, '_blank');
+  } else {
+    window.open(MESSENGER_CHAT + '?text=' + encodeURIComponent(text), '_blank');
+  }
   return false;
 }
 function openMessenger(){ fbq('track','Contact',{method:'messenger'}); window.open(messengerLink(),'_blank'); return false; }
