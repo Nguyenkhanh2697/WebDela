@@ -15,5 +15,9 @@ for f in index.html admin.html 404.html; do
   perl -pi -e 's#((?:src|href)="(?:css|js)/[^"?]+\.(?:css|js))(\?v=\d+)?"#$1?v='"$V"'"#g' "$f"
 done
 echo "Đã gắn phiên bản v=$V cho CSS/JS"
+# Ghi số phiên bản nhỏ cuối footer trang chủ (ngày.tháng.năm giờ:phút) để biết web đang chạy bản deploy nào
+VER=$(date +%d.%m.%Y\ %H:%M)
+perl -pi -e 's#(<span id="buildVer">)[^<]*(</span>)#${1}'"$VER"'${2}#' index.html
+echo "Phiên bản hiển thị cuối trang: v$VER"
 # --branch production: bắt buộc, vì thư mục có git (nhánh main) nên wrangler sẽ tưởng là bản xem trước, không lên tên miền thật
 wrangler pages deploy . --project-name dela-web --branch production --commit-dirty=true
