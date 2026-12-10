@@ -31,10 +31,11 @@
   .admin-table th{color:var(--ink-soft); text-transform:uppercase; font-size:10.5px; letter-spacing:.04em;}
 
 /* ============ TẠM ẨN GIỎ HÀNG → TƯ VẤN QUA FACEBOOK ============
-   .cart-ui = nút giỏ hàng (header, "+ Thêm vào danh sách", icon giỏ ở thanh dưới trang sản phẩm) — đang ẩn.
-   .fb-ui   = nút "Nhắn Facebook tư vấn" thay thế. Khách vẫn mua được bằng nút "Đăng ký mua hàng".
-   BẬT LẠI GIỎ HÀNG: đổi 2 dòng dưới thành  .fb-ui{display:none !important;}  và xoá dòng .cart-ui. */
-.cart-ui{display:none !important;}
+   .cart-ui = nút giỏ hàng (header, "+ Thêm vào danh sách", icon giỏ ở thanh dưới trang sản phẩm) — ĐANG BẬT.
+   .fb-ui   = nút "Gọi đặt hàng" thay chỗ giỏ hàng khi giỏ tắt — đang ẩn.
+   TẠM ẨN GIỎ HÀNG: đổi dòng dưới thành  .cart-ui{display:none !important;}
+   (Ở chế độ đặt qua chat — CONFIG.orderMode='chat' — nút gửi trong giỏ sẽ nhắn Messenger cả giỏ.) */
+.fb-ui{display:none !important;}
 .btn-fb{display:inline-flex; align-items:center; justify-content:center; gap:8px;}
 .btn-fb svg{width:18px; height:18px; flex-shrink:0;}
 .pd-actions-row .btn-fb{flex:1;}

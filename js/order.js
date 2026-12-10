@@ -116,6 +116,7 @@ function orderFormFieldsHTML(){
 function openOrderForm(mode){
   // Chế độ 'chat' (CONFIG.orderMode): không mở form đặt hàng trên web — chuyển sang nhắn Messenger
   if(CONFIG.orderMode === 'chat'){
+    if(mode === 'cart'){ closeAllOverlays(); return askOnFacebookCart(); }
     const it = mode==='quick' && typeof pendingQuickBuyItem!=='undefined' ? pendingQuickBuyItem : null;
     return askOnFacebook(it ? it.pid : null, 'order', it);
   }

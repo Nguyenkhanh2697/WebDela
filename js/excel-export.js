@@ -48,6 +48,22 @@ function askOnFacebook(pid, intent, item){
     text += '\n' + lines.join('\n') + '\n' + location.origin + '/p/' + encodeURIComponent(p.code || p.id);
   }
   try{ fbq('track', order ? 'Lead' : 'Contact', {method:'messenger', content_ids: p ? [String(p.id)] : []}); }catch(e){}
+  return sendFbText(text);
+}
+/* Đặt cả giỏ hàng qua Messenger (chế độ 'chat'): liệt kê từng món + tạm tính */
+function askOnFacebookCart(){
+  if(!cart.length) return false;
+  const lines = cart.map((l,i)=>{
+    const p = findProduct(l.pid); if(!p) return '';
+    const name = String(p.name || productName(p)).replace(/\s*\([^)]*\)\s*$/, '');
+    return (i+1) + '. ' + (p.code ? p.code + ' – ' : '') + name + ' · ' + colorName(l.color) + ' · size ' + l.size +
+           ' · SL ' + l.qty + ' · ' + fmtVND(p.price*l.qty) + '\n   ' + location.origin + '/p/' + encodeURIComponent(p.code || p.id);
+  }).filter(Boolean);
+  const text = 'Chào Déla, mình muốn đặt các mẫu này:\n' + lines.join('\n') + '\nTạm tính: ' + fmtVND(cartSubtotal());
+  try{ fbq('track', 'Lead', {method:'messenger', content_ids: cart.map(l=>String(l.pid))}); }catch(e){}
+  return sendFbText(text);
+}
+function sendFbText(text){
   // Máy tính: m.me chuyển sang messenger.com — trang này bắt đăng nhập RIÊNG dù đã đăng nhập Facebook.
   // Nên mở thẳng hộp chat với Fanpage trên facebook.com (dùng luôn phiên đăng nhập Facebook sẵn có).
   // Hộp chat này không nhận tin soạn sẵn → chép sẵn nội dung, khách chỉ cần dán (Ctrl/⌘+V) rồi gửi.

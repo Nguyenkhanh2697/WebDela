@@ -21,7 +21,7 @@ function renderCartDrawer(){
   }
   document.getElementById('cartFoot').innerHTML = `
     <div class="subtotal-row" style="font-size:16px;"><b>${t('cart_subtotal')}</b><b class="mono">${fmtVND(cartSubtotal())}</b></div>
-    <button class="btn btn-solid btn-block" ${cart.length===0?'disabled':''} onclick="openOrderForm('cart')">${t('cart_submit')}</button>
+    <button class="btn btn-solid btn-block" ${cart.length===0?'disabled':''} onclick="openOrderForm('cart')">${t(CONFIG.orderMode==='chat' ? 'pd_buy_now' : 'cart_submit')}</button>
   `;
 }
 function changeCartQty(i, delta){ cart[i].qty=Math.max(1,cart[i].qty+delta); updateCounts(); renderCartDrawer(); }
