@@ -13,7 +13,7 @@ const CONFIG = {
   // CÁCH ĐẶT HÀNG: 'chat' = web chỉ giới thiệu sản phẩm, khách đặt qua Messenger/hotline (dùng trong lúc
   // CHƯA thông báo website với Bộ Công Thương). Thông báo xong đổi thành 'form' để bật lại form
   // "Đăng ký mua hàng" trên web — nhớ đổi lại cả chữ nút trong js/i18n.js (ghi chú ở pd_buy_now).
-  orderMode: 'chat'
+  orderMode: 'form'
 };
 if(CONFIG.orderMode === 'chat') document.documentElement.classList.add('order-chat');
 // Nút hotline đã bỏ khỏi header (cả desktop lẫn mobile) theo yêu cầu — không còn phần tử nào
