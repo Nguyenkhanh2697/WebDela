@@ -166,3 +166,14 @@ html.dark .pp-plus::after{background:var(--card, #1E1C1A);}
   .pp-offer{padding-right:20px;} .pp-offer + .pp-plus + .pp-offer{padding-left:20px;}
   .pp-offer-big{font-size:30px;} .pp-offer-ico{width:30px; height:30px;}
 }
+
+/* Đầu popup kiểu tạp chí: logo │ ƯU ĐÃI DÀNH RIÊNG CHO BẠN trên cùng 1 dòng */
+.pp-mast{display:flex; align-items:center; gap:14px; margin:0 44px 22px 0;}
+.pp-mast .promo-popup-logo-img{flex:none;}
+.pp-mast .pp-eyebrow{margin:0; padding:0 0 0 14px; border:0; border-left:1px solid var(--line); line-height:22px;
+  font-size:9px; letter-spacing:.24em; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+@media (max-width:640px){
+  .pp-mast{margin:0 0 16px; gap:12px;}
+  .pp-mast .promo-popup-logo-img{height:19px;}
+  .pp-mast .pp-eyebrow{padding-left:12px; line-height:19px; font-size:8.5px; letter-spacing:.18em;}
+}
