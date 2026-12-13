@@ -30,14 +30,14 @@ function cardHTML(p){
       <img class="img1" src="${p.img1}" alt="${productName(p)}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('img-loaded')" onerror="this.parentElement.classList.add('img-loaded')">
       ${CARD_CAN_HOVER && p.img2 && p.img2!==p.img1 ? `<img class="img2" src="${p.img2}" alt="" loading="lazy" decoding="async">` : ''}
       <div class="card-badges">${badgeHTML}</div>
-      <button class="card-wish ${isWished?'active':''}" data-pid="${p.id}" onclick="event.stopPropagation();toggleWishlist('${p.id}')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
-      </button>
       <button class="card-quick" title="${t('quick_view')}" onclick="event.stopPropagation();openQuickBuyPage('${p.id}')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
       </button>
     </div>
     <div class="card-info">
+      <button class="card-wish ${isWished?'active':''}" data-pid="${p.id}" onclick="event.stopPropagation();toggleWishlist('${p.id}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.1 8.64l-.1.1-.11-.1C10.14 6.9 7.1 7.13 5.36 9.03c-1.6 1.74-1.55 4.42.14 6.1L12 21.35l6.5-6.22c1.69-1.68 1.74-4.36.14-6.1-1.74-1.9-4.78-2.13-6.54-.39z"/></svg>
+      </button>
       <div class="cat">${catName(p.cat)}</div>
       <div class="card-tag">${cardTagText(p, allSoldOut)}</div>
       <h3>${productName(p)}</h3>

@@ -44,3 +44,15 @@ html.hdr-home .hero.hf{height:calc(100vh - 40px) !important; height:calc(100svh 
 @media (max-width:720px){
   html.hdr-home .hero.hf{height:calc(100vh - 36px) !important; height:calc(100svh - 36px) !important; min-height:480px !important;}
 }
+
+/* 7 — Tim yêu thích chuyển từ trên ảnh xuống phần chữ, góc phải ngang hàng tên sản phẩm (kiểu LV).
+   Trên ảnh chỉ còn nút giỏ hàng → ảnh thoáng, không bấm nhầm 2 nút sát nhau. Chấm màu vẫn ở dòng giá. */
+.card .card-info .card-wish{top:6px !important; right:4px !important; width:40px !important; height:40px !important;
+  background:transparent !important; box-shadow:none !important;}
+@media(hover:hover){ .card .card-info .card-wish:hover{background:transparent !important; transform:scale(1.08) !important;} }
+.card .card-info h3, .card .card-info .card-tag{padding-right:38px;}
+html.dark .card .card-info .card-wish:not(.active) .heart-lottie{filter:invert(1);}
+@media (max-width:720px){
+  .card .card-info .card-wish{top:2px !important; right:0 !important; width:38px !important; height:38px !important;}
+  .card .card-info h3, .card .card-info .card-tag{padding-right:32px;}
+}
