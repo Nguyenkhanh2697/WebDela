@@ -152,3 +152,17 @@ html.dark .pp-media{background:#2C2A27; color:#EDEBE6;}
 }
 html.dark .pp-plus::after{background:var(--card, #1E1C1A);}
 .promo-popup.show .pp-body > :nth-child(7){transition-delay:.42s}
+
+/* Bỏ khung: nhãn chỉ là chữ nhỏ, 2 ưu đãi ngăn bằng 1 vạch mảnh, không khung bao / vòng tròn "+" */
+.pp-eyebrow{border:0; padding:0; color:var(--ink-soft);}
+.pp-offers{border:0; grid-template-columns:auto auto 1fr; justify-content:start; gap:0; margin:4px 0 18px;}
+.pp-offer{align-items:flex-start; text-align:left; padding:0 26px 0 0; gap:6px;}
+.pp-offer + .pp-plus + .pp-offer{padding:0 0 0 26px;}
+.pp-plus{width:1px; background:var(--line);}
+.pp-plus::after{display:none;}
+.pp-offer-big{font-size:38px;}
+.pp-offer-ico{width:38px; height:38px; stroke-width:1.1;}
+@media (max-width:640px){
+  .pp-offer{padding-right:20px;} .pp-offer + .pp-plus + .pp-offer{padding-left:20px;}
+  .pp-offer-big{font-size:30px;} .pp-offer-ico{width:30px; height:30px;}
+}
