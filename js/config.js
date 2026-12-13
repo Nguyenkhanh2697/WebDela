@@ -15,6 +15,13 @@ const CONFIG = {
   // "Đăng ký mua hàng" trên web — nhớ đổi lại cả chữ nút trong js/i18n.js (ghi chú ở pd_buy_now).
   orderMode: 'form'
 };
+// Bật/tắt giỏ hàng + cách đặt hàng đổi được ở Trang quản trị → Chữ & trang → "Giỏ hàng & đặt hàng"
+// (applyAdminOverrides trong js/home.js). Nhớ lần trước vào localStorage để áp NGAY khi tải trang, không chớp.
+try{
+  const f = JSON.parse(localStorage.getItem('dela_flags') || '{}');
+  if(f.orderMode === 'form' || f.orderMode === 'chat') CONFIG.orderMode = f.orderMode;
+  if(f.cartOff) document.documentElement.classList.add('cart-off');
+}catch(e){}
 if(CONFIG.orderMode === 'chat') document.documentElement.classList.add('order-chat');
 // Ưu đãi "mua từ 3 sản phẩm: miễn phí vận chuyển" (popup ưu đãi, js/i18n.js promo_*) — tính theo
 // TỔNG SỐ LƯỢNG trong đơn. Đổi số dưới nếu đổi điều kiện; đặt 0 để tắt freeship.

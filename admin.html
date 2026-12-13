@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132035">
-<link rel="stylesheet" href="css/admin.css?v=202612132035">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132035">
-<link rel="stylesheet" href="css/toast.css?v=202612132035">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132035">
+<link rel="stylesheet" href="css/loader.css?v=202612132038">
+<link rel="stylesheet" href="css/admin.css?v=202612132038">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132038">
+<link rel="stylesheet" href="css/toast.css?v=202612132038">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132038">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132035"></script>
-<script src="js/api.js?v=202612132035"></script>
+<script src="js/toast.js?v=202612132038"></script>
+<script src="js/api.js?v=202612132038"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132035"></script>
+<script src="js/loader.js?v=202612132038"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -622,6 +622,7 @@
           <button class="tx-tab active" data-tab="words" onclick="txTab('words')">Câu chữ trên web</button>
           <button class="tx-tab" data-tab="pages" onclick="txTab('pages')">Trang chính sách &amp; giới thiệu</button>
           <button class="tx-tab" data-tab="settings" onclick="txTab('settings')">Phí ship &amp; ưu đãi</button>
+          <button class="tx-tab" data-tab="cart" onclick="txTab('cart')">Giỏ hàng &amp; đặt hàng</button>
         </div>
         <div class="tx-pane active" id="txPaneWords">
           <div class="tx-search"><input id="txSearch" placeholder="Tìm chữ cần sửa, vd: ưu đãi, giao hàng, đặt hàng…" oninput="renderTextRows()"><label class="tx-only"><input type="checkbox" id="txOnlyChanged" onchange="renderTextRows()"> Chỉ hiện chữ đã sửa</label></div>
@@ -634,6 +635,19 @@
             <div><div class="tx-page-lang">English</div><div class="tx-page-ed" id="txPageEn" contenteditable="true"></div></div>
           </div>
           <button class="a-btn" onclick="resetPage()">Khôi phục mặc định trang này</button>
+        </div>
+        <div class="tx-pane" id="txPaneCart">
+          <div class="a-card"><div class="a-card-body tx-cart">
+            <label class="tx-switch"><input type="checkbox" id="stCartOn" onchange="txMarkDirty(); txCartHint()"><span class="tx-switch-ui"></span>
+              <span><b>Bật giỏ hàng</b><small id="stCartHint"></small></span></label>
+            <div class="a-field" style="margin-top:18px;"><label>Khách đặt hàng bằng cách</label>
+              <select id="stOrderMode" onchange="txMarkDirty()">
+                <option value="form">Điền form đặt hàng trên web (đơn về trang Đơn hàng + Telegram)</option>
+                <option value="chat">Nhắn Messenger cho shop (web không nhận đơn, khách gửi tin nhắn có sẵn thông tin sản phẩm)</option>
+              </select></div>
+          </div></div>
+          <h4 class="tx-sub">Chữ của giỏ hàng</h4>
+          <div class="tx-list" id="txCartTexts"></div>
         </div>
         <div class="tx-pane" id="txPaneSettings">
           <div class="a-card"><div class="a-card-body tx-settings">
@@ -3374,6 +3388,7 @@ function txTab(tab){
   document.getElementById('txPaneWords').classList.toggle('active', tab==='words');
   document.getElementById('txPanePages').classList.toggle('active', tab==='pages');
   document.getElementById('txPaneSettings').classList.toggle('active', tab==='settings');
+  document.getElementById('txPaneCart').classList.toggle('active', tab==='cart');
 }
 async function loadTexts(){
   if(TX) return;
@@ -3393,6 +3408,10 @@ async function loadTexts(){
     TX = {defaults, pages, content, edits:{}};
     document.getElementById('txPageSel').innerHTML = TX_PAGES.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
     renderTextRows(); renderPageEditor();
+    document.getElementById('txCartTexts').innerHTML = TX_CART_KEYS.map(txRowHTML).join('');
+    document.getElementById('stCartOn').checked = content['set.cart_enabled'] !== '0';
+    document.getElementById('stOrderMode').value = content['set.order_mode'] || 'form';
+    txCartHint();
     const set = (id, key) => { document.getElementById(id).value = content['set.'+key] || ''; };
     set('stShipFee','ship_fee'); set('stFreeShipQty','free_ship_qty'); set('stDiscountPct','discount_pct'); set('stDiscountQty','discount_qty');
     ['stShipFee','stFreeShipQty','stDiscountPct','stDiscountQty'].forEach(id=> document.getElementById(id).oninput = txMarkDirty);
@@ -3402,6 +3421,23 @@ const txStrip = s => String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>
 function txVal(lang, key){
   const k = 't.'+lang+'.'+key;
   return k in TX.edits ? TX.edits[k] : (TX.content[k] || '');
+}
+const TX_CART_KEYS = ['cart_title','cart_empty','cart_subtotal','cart_submit','pd_add_cart','pd_buy_now','pd_buy_now_short'];
+function txRowHTML(key){
+  const field = (lang) => {
+    const def = (TX.defaults[lang]||{})[key] || '', v = txVal(lang, key), long = def.length > 70;
+    const attrs = `data-k="t.${lang}.${key}" placeholder="${escHtml(txStrip(def))}" oninput="txEdit(this)"`;
+    return long ? `<textarea rows="3" ${attrs}>${escHtml(v)}</textarea>` : `<input ${attrs} value="${escHtml(v)}">`;
+  };
+  return `<div class="tx-row${txVal('vi',key)||txVal('en',key)?' is-changed':''}">
+      <div class="tx-key">${escHtml(key)}</div>
+      <div class="tx-fields"><label><span>VI</span>${field('vi')}</label><label><span>EN</span>${field('en')}</label></div>
+    </div>`;
+}
+function txCartHint(){
+  document.getElementById('stCartHint').textContent = document.getElementById('stCartOn').checked
+    ? 'Khách thấy icon giỏ hàng trên header và nút "Thêm vào danh sách" ở trang sản phẩm.'
+    : 'Đang tắt: ẩn icon giỏ hàng và nút "Thêm vào danh sách"; thay bằng nút "Gọi đặt hàng". Khách vẫn đặt từng sản phẩm được.';
 }
 function renderTextRows(){
   if(!TX) return;
@@ -3463,6 +3499,8 @@ async function saveTexts(btn){
   const num = (id, key) => { const v = document.getElementById(id).value.trim(); if(v !== '' && !(+v >= 0)) throw new Error('Số không hợp lệ'); payload['set.'+key] = v; };
   try{
     num('stShipFee','ship_fee'); num('stFreeShipQty','free_ship_qty'); num('stDiscountPct','discount_pct'); num('stDiscountQty','discount_qty');
+    payload['set.cart_enabled'] = document.getElementById('stCartOn').checked ? '1' : '0';
+    payload['set.order_mode'] = document.getElementById('stOrderMode').value;
     btn.disabled = true;
     await API.saveSiteContent(payload);
     Object.assign(TX.content, payload); TX.edits = {};

@@ -64,3 +64,9 @@ html.order-chat #view-product .pd-actions .btn-solid, html.order-chat .sticky-ad
 .fbod-x{position:absolute; top:10px; right:12px; background:none; border:none; font-size:18px; color:var(--ink-soft); width:36px; height:36px;}
 .fbod-alt{text-align:center; font-size:12.5px; color:var(--ink-soft); margin:12px 0 0;}
 .fbod-alt a{color:var(--ink); text-decoration:underline; text-underline-offset:3px;}
+
+/* Tắt giỏ hàng từ Trang quản trị (html.cart-off, js/home.js applyAdminOverrides): ẩn mọi nút giỏ hàng,
+   hiện nút "Gọi đặt hàng" (.fb-ui) thay vào chỗ đó. */
+html.cart-off .cart-ui{display:none !important;}
+html.cart-off .btn-fb.fb-ui{display:inline-flex !important;}
+html.cart-off .sticky-fb.fb-ui{display:flex !important;}

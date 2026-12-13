@@ -381,7 +381,15 @@ function applyAdminOverrides(c){
   if(num('discount_pct') !== null) CONFIG.discountPct = num('discount_pct');
   if(num('discount_qty') !== null) CONFIG.discountMinQty = num('discount_qty');
   fillPolicyShipFee();
+  // Giỏ hàng & cách đặt hàng
+  const root = document.documentElement;
+  const cartOff = c['set.cart_enabled'] === '0';
+  root.classList.toggle('cart-off', cartOff);
+  if(c['set.order_mode'] === 'form' || c['set.order_mode'] === 'chat') CONFIG.orderMode = c['set.order_mode'];
+  root.classList.toggle('order-chat', CONFIG.orderMode === 'chat');
+  try{ localStorage.setItem('dela_flags', JSON.stringify({cartOff, orderMode: CONFIG.orderMode})); }catch(e){}
   if(textChanged) setLang(currentLang);
+  else if(typeof renderHomeGrid === 'function' && c['set.order_mode']) renderHomeGrid(); // nút trên thẻ SP đổi theo cách đặt hàng
 }
 /* Số phí ship trong trang "Chính sách giao hàng" (span #shippingFeeVi / #shippingFeeEn) */
 function fillPolicyShipFee(){
