@@ -99,3 +99,13 @@ CREATE TABLE IF NOT EXISTS site_content (
   key   TEXT PRIMARY KEY,
   value TEXT NOT NULL DEFAULT ''
 );
+
+-- Tài khoản quản trị (xem migration-add-admins.sql)
+CREATE TABLE IF NOT EXISTS admins (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  email      TEXT NOT NULL UNIQUE,
+  pass_hash  TEXT NOT NULL,
+  salt       TEXT NOT NULL,
+  role       TEXT NOT NULL DEFAULT 'staff',
+  created_at TEXT NOT NULL DEFAULT ''
+);

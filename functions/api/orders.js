@@ -43,7 +43,7 @@ ${items}
 }
 
 export async function onRequestGet({request, env}){
-  const authFail = await requireAdmin(request, env);
+  const authFail = await requireAdmin(request, env, 'sales');
   if(authFail) return authFail;
 
   const {results} = await env.DB.prepare('SELECT * FROM orders ORDER BY createdAt DESC').all();
@@ -66,7 +66,7 @@ const ORDER_STATUSES = ['new','noanswer','confirmed','shipping','done','returned
    - Đổi sang 'noanswer' (kể cả khi đang là noanswer) = thêm 1 lần gọi không nghe máy
    - Chỉ có note = thêm ghi chú vào lịch sử, giữ nguyên trạng thái */
 export async function onRequestPatch({request, env}){
-  const authFail = await requireAdmin(request, env);
+  const authFail = await requireAdmin(request, env, 'sales');
   if(authFail) return authFail;
   let body;
   try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }

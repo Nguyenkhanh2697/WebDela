@@ -413,3 +413,45 @@ body{background:var(--a-bg); color:var(--a-ink); font-family:'Inter',sans-serif;
 @keyframes aNewRow{0%,100%{background:#FFF8EC} 50%{background:#FFE7C2}}
 .a-new-tag{display:inline-block; font-size:10px; font-weight:700; color:#fff; background:linear-gradient(to right,#FFBF96,#FE7096); padding:2px 7px; border-radius:20px; margin-right:4px; vertical-align:1px;}
 @media(max-width:860px){ .a-notify-btn span{display:none;} }
+
+/* ============ TÀI KHOẢN (view-accounts) ============ */
+.a-user-role{font-size:11px; color:var(--a-violet,#9A55FF); font-weight:600; margin-top:2px;}
+.acc-grid{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; align-items:start;}
+.acc-forms{display:grid; gap:20px;}
+.acc-table{min-width:0;}
+.acc-table select{padding:6px 10px; border:1px solid var(--a-line); border-radius:var(--a-radius-sm); background:var(--a-surface); font:inherit;}
+.acc-pill{display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--a-success-bg,#E9F5EE); color:var(--a-success,#1D6F42); font-size:10.5px; font-weight:600; vertical-align:middle;}
+.acc-pill-soft{background:var(--a-accent-soft); color:var(--a-violet-dark,#7B3FE4);}
+.acc-muted{color:var(--a-ink-soft);}
+.acc-roles{margin:0; padding:14px 22px 18px 38px; font-size:12.5px; color:var(--a-ink-soft); display:grid; gap:4px; border-top:1px solid var(--a-line-soft);}
+.acc-form .a-card-body{padding:18px 22px 22px;}
+@media (max-width:980px){ .acc-grid{grid-template-columns:minmax(0,1fr);} }
+
+/* ============ CHỮ & TRANG (view-texts) ============ */
+.tx-tabs{display:flex; gap:6px; margin:4px 0 16px; flex-wrap:wrap;}
+.tx-tab{padding:9px 16px; border:1px solid var(--a-line); border-radius:99px; background:var(--a-surface); font:600 13px/1 inherit; color:var(--a-ink-soft); cursor:pointer;}
+.tx-tab.active{background:var(--a-violet,#9A55FF); border-color:var(--a-violet,#9A55FF); color:#fff;}
+.tx-pane{display:none;} .tx-pane.active{display:block;}
+.tx-search{display:flex; gap:14px; align-items:center; margin-bottom:12px; flex-wrap:wrap;}
+.tx-search input[type=text], .tx-search > input{flex:1; min-width:220px; padding:11px 14px; border:1px solid var(--a-line); border-radius:var(--a-radius-sm); font:inherit; background:var(--a-surface);}
+.tx-only{font-size:12.5px; color:var(--a-ink-soft); display:flex; gap:6px; align-items:center; white-space:nowrap;}
+.tx-list{display:grid; gap:10px;}
+.tx-row{background:var(--a-surface); border:1px solid var(--a-line); border-radius:var(--a-radius); padding:12px 16px;}
+.tx-row.is-changed{border-color:var(--a-violet,#9A55FF); box-shadow:inset 3px 0 0 var(--a-violet,#9A55FF);}
+.tx-key{font:500 11px/1.4 ui-monospace,Menlo,monospace; color:var(--a-ink-soft); margin-bottom:8px;}
+.tx-fields{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.tx-fields label{display:flex; gap:8px; align-items:flex-start;}
+.tx-fields label > span{flex:none; width:22px; padding-top:9px; font-size:10.5px; font-weight:700; color:var(--a-ink-soft);}
+.tx-fields input, .tx-fields textarea{flex:1; min-width:0; padding:8px 10px; border:1px solid var(--a-line); border-radius:var(--a-radius-sm); font:inherit; font-size:13px; resize:vertical; background:var(--a-surface);}
+.tx-fields input::placeholder, .tx-fields textarea::placeholder{color:#8a8f98; opacity:1;}
+@media (max-width:760px){ .tx-fields{grid-template-columns:1fr;} }
+.tx-page-pick{display:flex; gap:14px; align-items:center; margin-bottom:12px; flex-wrap:wrap;}
+.tx-page-pick select{padding:10px 12px; border:1px solid var(--a-line); border-radius:var(--a-radius-sm); font:inherit; background:var(--a-surface);}
+.tx-page-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:14px;}
+.tx-page-lang{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--a-ink-soft); margin-bottom:6px;}
+.tx-page-ed{min-height:320px; max-height:60vh; overflow:auto; padding:16px 18px; background:var(--a-surface); border:1px solid var(--a-line); border-radius:var(--a-radius); font-size:13.5px; line-height:1.65; outline:none;}
+.tx-page-ed:focus{border-color:var(--a-violet,#9A55FF);}
+.tx-page-ed p{margin:0 0 10px;}
+@media (max-width:860px){ .tx-page-cols{grid-template-columns:1fr;} }
+.tx-settings{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:4px 18px; padding:20px 22px;}
+.tx-settings .hc-hint{grid-column:1/-1;}

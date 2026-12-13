@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132029">
-<link rel="stylesheet" href="css/admin.css?v=202612132029">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132029">
-<link rel="stylesheet" href="css/toast.css?v=202612132029">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132029">
+<link rel="stylesheet" href="css/loader.css?v=202612132035">
+<link rel="stylesheet" href="css/admin.css?v=202612132035">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132035">
+<link rel="stylesheet" href="css/toast.css?v=202612132035">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132035">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132029"></script>
-<script src="js/api.js?v=202612132029"></script>
+<script src="js/toast.js?v=202612132035"></script>
+<script src="js/api.js?v=202612132035"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132029"></script>
+<script src="js/loader.js?v=202612132035"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -80,7 +80,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
         Tổng quan
       </div>
-      <div class="a-nav-item" data-view="products" onclick="switchView('products')">
+      <div class="a-nav-item" data-view="products" onclick="switchView('products')" data-min-role="staff">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
         Sản phẩm
       </div>
@@ -88,19 +88,27 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9.5a2 2 0 01-2 1.5H8.5a2 2 0 01-2-1.5L5 4H2"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
         Đơn hàng
       </div>
-      <div class="a-nav-item" data-view="reviews" onclick="switchView('reviews')">
+      <div class="a-nav-item" data-view="reviews" onclick="switchView('reviews')" data-min-role="staff">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 17.3l-6.2 3.7 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.7 7.1.6-5.4 4.7 1.6 7z"/></svg>
         Đánh giá
       </div>
-      <div class="a-nav-item" data-view="homepage" onclick="switchView('homepage')">
+      <div class="a-nav-item" data-view="homepage" onclick="switchView('homepage')" data-min-role="staff">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
         Trang chủ
+      </div>
+      <div class="a-nav-item" data-view="texts" onclick="switchView('texts')" data-min-role="staff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        Chữ &amp; trang
+      </div>
+      <div class="a-nav-item" data-view="accounts" onclick="switchView('accounts')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M1 21v-1a7 7 0 0114 0v1"/><path d="M17 11a3 3 0 100-6M23 21v-1a6 6 0 00-4-5.6"/></svg>
+        Tài khoản
       </div>
     </nav>
     <div class="a-sidebar-foot">
       <div class="a-user-row">
         <div class="a-avatar" id="userAvatar">?</div>
-        <div class="a-user-email" id="loggedInAs"></div>
+        <div><div class="a-user-email" id="loggedInAs"></div><div class="a-user-role" id="loggedInRole"></div></div>
       </div>
       <a class="a-sidebar-link" onclick="doLogout()">Đăng xuất</a>
       <a class="a-sidebar-link" href="index.html">← Về trang bán hàng</a>
@@ -560,6 +568,84 @@
         </div>
       </div>
 
+      <!-- ============ TÀI KHOẢN (giống maylanhoto) — functions/api/accounts.js ============ -->
+      <div class="a-view" id="view-accounts">
+        <div class="acc-grid">
+          <div class="a-card" id="accListCard">
+            <div class="a-card-head"><div><h3>Tài khoản quản trị</h3><p id="accCount">Người được vào trang quản trị. Mỗi người nên có tài khoản riêng.</p></div></div>
+            <div class="a-table-wrap"><table class="a-table acc-table">
+              <thead><tr><th>Email đăng nhập</th><th>Quyền</th><th></th></tr></thead>
+              <tbody id="accRows"></tbody>
+            </table></div>
+            <ul class="acc-roles">
+              <li><b>Quản lý:</b> toàn quyền, thêm / xoá / đổi quyền tài khoản</li>
+              <li><b>Nhân viên:</b> làm mọi việc trừ quản lý tài khoản</li>
+              <li><b>Bán hàng:</b> chỉ xem Tổng quan và Đơn hàng</li>
+            </ul>
+          </div>
+          <div class="acc-forms">
+            <div class="a-card acc-form" id="accAddCard">
+              <div class="a-card-head"><div><h3>Thêm tài khoản</h3><p>Gửi email + mật khẩu này cho người dùng để họ đăng nhập.</p></div></div>
+              <div class="a-card-body">
+                <div class="a-field"><label>Email đăng nhập</label><input id="accEmail" type="email" placeholder="vd. nhanvien@gmail.com" autocomplete="off"></div>
+                <div class="a-field"><label>Mật khẩu</label><input id="accPass" type="text" placeholder="Tối thiểu 8 ký tự" autocomplete="off"></div>
+                <div class="a-field"><label>Quyền</label><select id="accRole"><option value="staff">Nhân viên</option><option value="sales">Bán hàng</option><option value="manager">Quản lý</option></select></div>
+                <button class="a-btn a-btn-primary" onclick="accCreate(this)">Thêm tài khoản</button>
+              </div>
+            </div>
+            <div class="a-card acc-form" id="accPwCard">
+              <div class="a-card-head"><div><h3>Đổi mật khẩu của bạn</h3><p id="accPwHint">Các máy khác đang đăng nhập tài khoản này sẽ bị đăng xuất.</p></div></div>
+              <div class="a-card-body" id="accPwBody">
+                <div class="a-field"><label>Mật khẩu hiện tại</label><input id="accPwCur" type="password" autocomplete="current-password"></div>
+                <div class="a-field"><label>Mật khẩu mới</label><input id="accPwNew" type="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password"></div>
+                <div class="a-field"><label>Nhập lại mật khẩu mới</label><input id="accPwNew2" type="password" autocomplete="new-password"></div>
+                <button class="a-btn a-btn-primary" onclick="accChangePw(this)">Đổi mật khẩu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ CHỮ & TRANG — sửa mọi câu chữ trên web + các trang chính sách ============ -->
+      <div class="a-view" id="view-texts">
+        <div class="hc-toolbar">
+          <div class="hc-toolbar-text">
+            <h3>Chữ &amp; trang</h3>
+            <p>Sửa mọi câu chữ trên web (menu, nút, popup ưu đãi, chân trang, form đặt hàng…) và các trang chính sách. Ô nào để trống = dùng chữ mặc định. Bấm Lưu để khách thấy ngay.</p>
+          </div>
+          <div class="hc-toolbar-actions">
+            <span class="hc-dirty-badge" id="txDirtyBadge">● Có thay đổi chưa lưu</span>
+            <button class="a-btn a-btn-primary" onclick="saveTexts(this)">💾 Lưu thay đổi</button>
+          </div>
+        </div>
+        <div class="tx-tabs">
+          <button class="tx-tab active" data-tab="words" onclick="txTab('words')">Câu chữ trên web</button>
+          <button class="tx-tab" data-tab="pages" onclick="txTab('pages')">Trang chính sách &amp; giới thiệu</button>
+          <button class="tx-tab" data-tab="settings" onclick="txTab('settings')">Phí ship &amp; ưu đãi</button>
+        </div>
+        <div class="tx-pane active" id="txPaneWords">
+          <div class="tx-search"><input id="txSearch" placeholder="Tìm chữ cần sửa, vd: ưu đãi, giao hàng, đặt hàng…" oninput="renderTextRows()"><label class="tx-only"><input type="checkbox" id="txOnlyChanged" onchange="renderTextRows()"> Chỉ hiện chữ đã sửa</label></div>
+          <div class="tx-list" id="txList"><div class="a-empty">Đang tải…</div></div>
+        </div>
+        <div class="tx-pane" id="txPanePages">
+          <div class="tx-page-pick"><select id="txPageSel" onchange="renderPageEditor()"></select><span class="hc-hint">Sửa trực tiếp trên khung dưới như soạn văn bản. Muốn quay lại bản gốc bấm "Khôi phục mặc định".</span></div>
+          <div class="tx-page-cols">
+            <div><div class="tx-page-lang">Tiếng Việt</div><div class="tx-page-ed" id="txPageVi" contenteditable="true"></div></div>
+            <div><div class="tx-page-lang">English</div><div class="tx-page-ed" id="txPageEn" contenteditable="true"></div></div>
+          </div>
+          <button class="a-btn" onclick="resetPage()">Khôi phục mặc định trang này</button>
+        </div>
+        <div class="tx-pane" id="txPaneSettings">
+          <div class="a-card"><div class="a-card-body tx-settings">
+            <div class="a-field"><label>Phí ship (đồng)</label><input id="stShipFee" type="number" min="0" step="1000" placeholder="30000"></div>
+            <div class="a-field"><label>Miễn phí ship khi đơn có từ … sản phẩm <span class="hc-hint" style="display:inline">(0 = tắt)</span></label><input id="stFreeShipQty" type="number" min="0" placeholder="3"></div>
+            <div class="a-field"><label>Giảm giá (%) <span class="hc-hint" style="display:inline">(0 = tắt)</span></label><input id="stDiscountPct" type="number" min="0" max="90" placeholder="5"></div>
+            <div class="a-field"><label>Giảm giá khi đơn có từ … sản phẩm</label><input id="stDiscountQty" type="number" min="1" placeholder="3"></div>
+            <p class="hc-hint">Đổi số ở đây thì nhớ sửa luôn chữ ưu đãi (popup "Giảm 5%", tab "5% + Freeship"…) ở thẻ "Câu chữ trên web" cho khớp — tìm chữ "ưu đãi" hoặc "freeship".</p>
+          </div></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -885,10 +971,11 @@ let productPollInterval = null, orderPollInterval = null;
 // Báo màn hình chờ (js/loader.js) đã có dữ liệu → kéo màn lên (chỉ cần 1 lần)
 function adminReady(){ document.dispatchEvent(new Event('dela:data')); }
 function checkAuthState(){
-  API.me().catch(()=>({loggedIn:false})).then(({loggedIn, email})=>{
+  API.me().catch(()=>({loggedIn:false})).then(({loggedIn, email, role, owner})=>{
     if(loggedIn){
       document.getElementById('lockScreen').style.display = 'none';
       document.getElementById('loggedInAs').textContent = email;
+      applyRoleUI(role || 'manager', !!owner);
       document.getElementById('userAvatar').textContent = (email||'?').charAt(0).toUpperCase();
       initForm();
       Promise.allSettled([watchLiveProducts(), watchLiveOrders()]).then(adminReady);
@@ -903,7 +990,7 @@ function checkAuthState(){
 }
 checkAuthState();
 
-const VIEW_TITLES = {dashboard:'Tổng quan', products:'Sản phẩm', orders:'Đơn hàng', reviews:'Đánh giá', homepage:'Trang chủ'};
+const VIEW_TITLES = {dashboard:'Tổng quan', products:'Sản phẩm', orders:'Đơn hàng', reviews:'Đánh giá', homepage:'Trang chủ', texts:'Chữ & trang', accounts:'Tài khoản'};
 function switchView(view){
   document.querySelectorAll('.a-nav-item').forEach(el=> el.classList.toggle('active', el.dataset.view===view));
   document.querySelectorAll('.a-view').forEach(el=> el.classList.toggle('active', el.id==='view-'+view));
@@ -913,6 +1000,8 @@ function switchView(view){
   if(view==='orders' || view==='dashboard') setTimeout(clearUnseenOrders, 1500);
   if(view==='reviews') renderReviewList();
   if(view==='homepage') loadHomepageContent();
+  if(view==='accounts') loadAccounts();
+  if(view==='texts') loadTexts();
 }
 
 function openProductDrawer(){
@@ -3183,6 +3272,204 @@ async function saveHomepageContent(){
     btn.disabled = false;
     btn.innerHTML = original;
   }
+}
+
+/* ============================================================
+   QUYỀN TÀI KHOẢN — ẩn các mục không đủ quyền (máy chủ cũng chặn, xem functions/_lib/auth.js)
+   manager = Quản lý · staff = Nhân viên · sales = Bán hàng (chỉ Tổng quan + Đơn hàng)
+============================================================ */
+const ROLE_LABEL = {manager:'Quản lý', staff:'Nhân viên', sales:'Bán hàng'};
+const ROLE_RANK = {sales:1, staff:2, manager:3};
+let ME = {role:'manager', owner:false, email:''};
+function applyRoleUI(role, owner){
+  ME = {role, owner, email: document.getElementById('loggedInAs').textContent};
+  const r = document.getElementById('loggedInRole');
+  if(r) r.textContent = (ROLE_LABEL[role] || role) + (owner ? ' · tài khoản chính' : '');
+  document.querySelectorAll('.a-nav-item[data-min-role]').forEach(el=>{
+    el.style.display = (ROLE_RANK[role]||0) >= (ROLE_RANK[el.dataset.minRole]||2) ? '' : 'none';
+  });
+  document.body.classList.toggle('role-sales', role === 'sales');
+}
+
+/* ============ TÀI KHOẢN ============ */
+async function accApi(body){
+  const res = await fetch('/api/accounts', {method: body ? 'POST' : 'GET', credentials:'same-origin',
+    headers:{'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || 'Có lỗi xảy ra');
+  return data;
+}
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function loadAccounts(){
+  const manager = ME.role === 'manager';
+  document.getElementById('accListCard').style.display = manager ? '' : 'none';
+  document.getElementById('accAddCard').style.display = manager ? '' : 'none';
+  const pwBody = document.getElementById('accPwBody');
+  if(ME.owner){
+    document.getElementById('accPwHint').textContent = 'Đây là tài khoản chính của web — mật khẩu đổi trong Cloudflare (Pages → Settings → biến ADMIN_PASSWORD).';
+    pwBody.style.display = 'none';
+  }
+  if(!manager) return;
+  const tb = document.getElementById('accRows');
+  try{
+    const {accounts, me} = await accApi();
+    document.getElementById('accCount').textContent = accounts.length + ' tài khoản · mỗi người nên có tài khoản riêng.';
+    const isMe = a => a.email.toLowerCase() === (me.email||'').toLowerCase();
+    const list = [...accounts.filter(isMe), ...accounts.filter(a=>!isMe(a))];
+    tb.innerHTML = list.map(a=>{
+      const self = isMe(a), locked = self || a.owner;
+      const roleCell = locked ? `<span class="acc-muted">${ROLE_LABEL[a.role]||a.role}</span>` :
+        `<select onchange="accSetRole(${a.id}, this)">${['manager','staff','sales'].map(r=>`<option value="${r}" ${r===a.role?'selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select>`;
+      return `<tr><td><b>${escHtml(a.email)}</b>${self?'<span class="acc-pill">Đang đăng nhập</span>':''}${a.owner?'<span class="acc-pill acc-pill-soft">Tài khoản chính</span>':''}</td>
+        <td>${roleCell}</td>
+        <td style="text-align:right;">${locked?'':`<button class="a-btn a-btn-danger" onclick="accDelete(${a.id}, '${escHtml(a.email)}')">Xoá</button>`}</td></tr>`;
+    }).join('');
+  }catch(e){ tb.innerHTML = `<tr><td colspan="3" class="a-empty">${escHtml(e.message)}</td></tr>`; }
+}
+async function accCreate(btn){
+  const email = document.getElementById('accEmail').value.trim(), password = document.getElementById('accPass').value, role = document.getElementById('accRole').value;
+  btn.disabled = true;
+  try{
+    await accApi({action:'create', email, password, role});
+    showToast('Đã thêm tài khoản ' + email);
+    document.getElementById('accEmail').value = ''; document.getElementById('accPass').value = '';
+    loadAccounts();
+  }catch(e){ showToast('Lỗi: ' + e.message); }
+  finally{ btn.disabled = false; }
+}
+async function accSetRole(id, sel){
+  try{ await accApi({action:'role', id, role: sel.value}); showToast('Đã đổi quyền'); }
+  catch(e){ showToast('Lỗi: ' + e.message); loadAccounts(); }
+}
+async function accDelete(id, email){
+  if(!confirm('Xoá tài khoản ' + email + '? Người này sẽ không vào trang quản trị được nữa.')) return;
+  try{ await accApi({action:'delete', id}); showToast('Đã xoá tài khoản'); loadAccounts(); }
+  catch(e){ showToast('Lỗi: ' + e.message); }
+}
+async function accChangePw(btn){
+  const current = document.getElementById('accPwCur').value, password = document.getElementById('accPwNew').value;
+  if(password !== document.getElementById('accPwNew2').value){ showToast('Hai lần nhập mật khẩu mới chưa giống nhau'); return; }
+  btn.disabled = true;
+  try{
+    await accApi({action:'password', current, password});
+    showToast('Đã đổi mật khẩu');
+    ['accPwCur','accPwNew','accPwNew2'].forEach(id=> document.getElementById(id).value = '');
+  }catch(e){ showToast('Lỗi: ' + e.message); }
+  finally{ btn.disabled = false; }
+}
+
+/* ============================================================
+   CHỮ & TRANG — sửa mọi câu chữ (js/i18n.js) + trang chính sách + phí ship/ưu đãi.
+   Lưu vào site_content: t.vi.<key> / t.en.<key> (chữ), page.<id> (HTML trang), set.<tên> (số).
+   Web đọc lại ở applyAdminOverrides() trong js/home.js. Ô trống = dùng mặc định.
+============================================================ */
+const TX_PAGES = [
+  ['orderGuide','Quy trình đăng ký & nhận hàng'], ['shipping','Chính sách giao hàng'], ['return','Chính sách đổi trả'],
+  ['privacy','Chính sách bảo mật'], ['terms','Điều khoản sử dụng'], ['brandStory','Câu chuyện thương hiệu']
+];
+let TX = null; // {defaults:{vi,en}, pages:{id:{vi,en}}, content:{}, edits:{}}
+function txMarkDirty(){ document.getElementById('txDirtyBadge').classList.add('show'); }
+function txTab(tab){
+  document.querySelectorAll('.tx-tab').forEach(b=> b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('txPaneWords').classList.toggle('active', tab==='words');
+  document.getElementById('txPanePages').classList.toggle('active', tab==='pages');
+  document.getElementById('txPaneSettings').classList.toggle('active', tab==='settings');
+}
+async function loadTexts(){
+  if(TX) return;
+  try{
+    const [src, html, content] = await Promise.all([
+      fetch('js/i18n.js', {cache:'no-cache'}).then(r=>r.text()),
+      fetch('index.html', {cache:'no-cache'}).then(r=>r.text()),
+      API.getSiteContent()
+    ]);
+    const defaults = new Function(src + '\n;return I18N;')();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const pages = {};
+    TX_PAGES.forEach(([id])=>{
+      const vi = doc.getElementById(id+'Vi'), en = doc.getElementById(id+'En');
+      pages[id] = {vi: vi ? vi.innerHTML.trim() : '', en: en ? en.innerHTML.trim() : ''};
+    });
+    TX = {defaults, pages, content, edits:{}};
+    document.getElementById('txPageSel').innerHTML = TX_PAGES.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
+    renderTextRows(); renderPageEditor();
+    const set = (id, key) => { document.getElementById(id).value = content['set.'+key] || ''; };
+    set('stShipFee','ship_fee'); set('stFreeShipQty','free_ship_qty'); set('stDiscountPct','discount_pct'); set('stDiscountQty','discount_qty');
+    ['stShipFee','stFreeShipQty','stDiscountPct','stDiscountQty'].forEach(id=> document.getElementById(id).oninput = txMarkDirty);
+  }catch(e){ document.getElementById('txList').innerHTML = `<div class="a-empty">Lỗi tải: ${escHtml(e.message)}</div>`; }
+}
+const txStrip = s => String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');
+function txVal(lang, key){
+  const k = 't.'+lang+'.'+key;
+  return k in TX.edits ? TX.edits[k] : (TX.content[k] || '');
+}
+function renderTextRows(){
+  if(!TX) return;
+  const q = document.getElementById('txSearch').value.trim().toLowerCase();
+  const only = document.getElementById('txOnlyChanged').checked;
+  const keys = Object.keys(TX.defaults.vi);
+  const rows = [];
+  for(const key of keys){
+    const dvi = TX.defaults.vi[key], den = (TX.defaults.en||{})[key] || '';
+    if(typeof dvi !== 'string') continue;
+    const vi = txVal('vi', key), en = txVal('en', key);
+    if(only && !vi && !en) continue;
+    if(q && !(key+' '+dvi+' '+den+' '+vi+' '+en).toLowerCase().includes(q)) continue;
+    rows.push(key);
+    if(rows.length >= 120) break;
+  }
+  const field = (lang, key, def) => {
+    const v = txVal(lang, key), long = def.length > 70;
+    const attrs = `data-k="t.${lang}.${key}" placeholder="${escHtml(txStrip(def))}" oninput="txEdit(this)"`;
+    return long ? `<textarea rows="3" ${attrs}>${escHtml(v)}</textarea>` : `<input ${attrs} value="${escHtml(v)}">`;
+  };
+  document.getElementById('txList').innerHTML = rows.length ? rows.map(key=>`
+    <div class="tx-row${txVal('vi',key)||txVal('en',key)?' is-changed':''}">
+      <div class="tx-key">${escHtml(key)}</div>
+      <div class="tx-fields">
+        <label><span>VI</span>${field('vi', key, TX.defaults.vi[key])}</label>
+        <label><span>EN</span>${field('en', key, (TX.defaults.en||{})[key] || '')}</label>
+      </div>
+    </div>`).join('') + (rows.length>=120 ? '<div class="a-empty">Còn nhiều chữ khác — gõ vào ô tìm kiếm để lọc.</div>' : '')
+    : '<div class="a-empty">Không tìm thấy chữ nào.</div>';
+}
+function txEdit(el){ TX.edits[el.dataset.k] = el.value; el.closest('.tx-row').classList.add('is-changed'); txMarkDirty(); }
+function renderPageEditor(){
+  if(!TX) return;
+  const id = document.getElementById('txPageSel').value;
+  ['vi','en'].forEach(lang=>{
+    const k = 'page.'+id+(lang==='vi'?'Vi':'En');
+    const ed = document.getElementById(lang==='vi'?'txPageVi':'txPageEn');
+    ed.innerHTML = (k in TX.edits ? TX.edits[k] : TX.content[k]) || TX.pages[id][lang];
+    ed.oninput = ()=>{ TX.edits[k] = ed.innerHTML; txMarkDirty(); };
+  });
+}
+function resetPage(){
+  const id = document.getElementById('txPageSel').value;
+  if(!confirm('Khôi phục trang này về nội dung gốc?')) return;
+  TX.edits['page.'+id+'Vi'] = ''; TX.edits['page.'+id+'En'] = '';
+  txMarkDirty(); renderPageEditor();
+}
+async function saveTexts(btn){
+  if(!TX) return;
+  const payload = {...TX.edits};
+  // trang: nếu giống hệt bản gốc thì lưu rỗng (= dùng mặc định, sau này sửa code vẫn tự cập nhật)
+  Object.keys(payload).forEach(k=>{
+    if(k.startsWith('page.')){
+      const id = k.slice(5, -2), lang = k.endsWith('Vi') ? 'vi' : 'en';
+      if(TX.pages[id] && payload[k].trim() === TX.pages[id][lang]) payload[k] = '';
+    } else payload[k] = String(payload[k]).trim();
+  });
+  const num = (id, key) => { const v = document.getElementById(id).value.trim(); if(v !== '' && !(+v >= 0)) throw new Error('Số không hợp lệ'); payload['set.'+key] = v; };
+  try{
+    num('stShipFee','ship_fee'); num('stFreeShipQty','free_ship_qty'); num('stDiscountPct','discount_pct'); num('stDiscountQty','discount_qty');
+    btn.disabled = true;
+    await API.saveSiteContent(payload);
+    Object.assign(TX.content, payload); TX.edits = {};
+    document.getElementById('txDirtyBadge').classList.remove('show');
+    showToast('Đã lưu — khách tải lại trang sẽ thấy chữ mới');
+  }catch(e){ showToast('Lỗi: ' + e.message); }
+  finally{ btn.disabled = false; }
 }
 </script>
 </body>

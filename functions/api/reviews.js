@@ -33,7 +33,7 @@ export async function onRequestGet({request, env}){
   }
 
   // Không truyền productId -> admin đang xem toàn bộ đánh giá (yêu cầu đăng nhập)
-  const authFail = await requireAdmin(request, env);
+  const authFail = await requireAdmin(request, env, 'sales');
   if(authFail) return authFail;
   const {results} = await env.DB.prepare('SELECT * FROM reviews ORDER BY createdAt DESC').all();
   return json(results.map(rowToReview));

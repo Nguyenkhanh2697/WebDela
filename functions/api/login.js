@@ -1,9 +1,10 @@
 /* ============================================================
    POST /api/login  { email, password }
-   Kiểm tra với ADMIN_EMAIL / ADMIN_PASSWORD (Cloudflare secrets) — thay cho
-   Firebase Authentication. Đúng thì trả cookie phiên đăng nhập (httpOnly).
+   - Tài khoản chính: ADMIN_EMAIL / ADMIN_PASSWORD (Cloudflare secrets), luôn là Quản lý.
+   - Tài khoản thêm trong trang quản trị (bảng admins): so mật khẩu băm PBKDF2.
+   Đúng thì trả cookie phiên đăng nhập (httpOnly).
 ============================================================ */
-import { createSessionCookie, json } from '../_lib/auth.js';
+import { createSessionCookie, getAccount, hashPassword, json } from '../_lib/auth.js';
 
 export async function onRequestPost({request, env}){
   let body;
@@ -15,10 +16,12 @@ export async function onRequestPost({request, env}){
     return json({error:'server_not_configured', message:'Chưa cấu hình ADMIN_EMAIL/ADMIN_PASSWORD/ADMIN_SESSION_SECRET trong Cloudflare Pages secrets.'}, {status:500});
   }
 
-  if(email !== env.ADMIN_EMAIL.toLowerCase() || password !== env.ADMIN_PASSWORD){
-    return json({error:'invalid_credentials'}, {status:401});
-  }
+  const acc = await getAccount(env, email);
+  let ok = false;
+  if(acc && acc.owner) ok = password === env.ADMIN_PASSWORD;
+  else if(acc && acc.row) ok = (await hashPassword(password, acc.row.salt)) === acc.row.pass_hash;
+  if(!ok) return json({error:'invalid_credentials'}, {status:401});
 
-  const cookie = await createSessionCookie(env, email);
-  return json({ok:true, email}, {headers:{'Set-Cookie': cookie}});
+  const cookie = await createSessionCookie(env, acc.email, acc.ver);
+  return json({ok:true, email:acc.email, role:acc.role}, {headers:{'Set-Cookie': cookie}});
 }

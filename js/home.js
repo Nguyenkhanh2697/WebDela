@@ -361,6 +361,31 @@ async function loadSiteContent(){
 
   setText('ctaEyebrow', 'cta_eyebrow'); setText('ctaTitle', 'cta_title'); setText('ctaBody', 'cta_body');
   applyContactContent(c);
+  applyAdminOverrides(c);
+}
+/* Trang quản trị → "Chữ & trang": t.vi.<key> / t.en.<key> ghi đè chữ trong js/i18n.js, page.<id> ghi đè
+   nội dung các trang chính sách (HTML), set.* ghi đè phí ship / ưu đãi trong js/config.js.
+   Giá trị rỗng = dùng mặc định. */
+function applyAdminOverrides(c){
+  let textChanged = false;
+  Object.keys(c).forEach(k=>{
+    const v = c[k];
+    if(!v) return;
+    const m = k.match(/^t\.(vi|en)\.(.+)$/);
+    if(m && I18N[m[1]]){ I18N[m[1]][m[2]] = v; textChanged = true; return; }
+    if(k.startsWith('page.')){ const el = document.getElementById(k.slice(5)); if(el) el.innerHTML = v; }
+  });
+  const num = k => { const v = c['set.'+k]; return v !== undefined && v !== '' && !isNaN(+v) ? +v : null; };
+  if(num('ship_fee') !== null) CONFIG.shippingFee = num('ship_fee');
+  if(num('free_ship_qty') !== null) CONFIG.freeShipMinQty = num('free_ship_qty');
+  if(num('discount_pct') !== null) CONFIG.discountPct = num('discount_pct');
+  if(num('discount_qty') !== null) CONFIG.discountMinQty = num('discount_qty');
+  fillPolicyShipFee();
+  if(textChanged) setLang(currentLang);
+}
+/* Số phí ship trong trang "Chính sách giao hàng" (span #shippingFeeVi / #shippingFeeEn) */
+function fillPolicyShipFee(){
+  ['shippingFeeVi','shippingFeeEn'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = fmtVND(CONFIG.shippingFee); });
 }
 /* Liên hệ & liên kết (Trang quản trị → "Liên hệ & liên kết"): ghi đè vào CONFIG để mọi chỗ dùng
    CONFIG.hotline / link Messenger (form, tin nhắn đặt hàng, trang sản phẩm) lấy giá trị mới,
@@ -392,7 +417,7 @@ function init(){
   const steps = [
     renderMegaMenu, renderHomeGrid, renderColorGrid, renderIgGrid, updateCounts,
     updateHeaderHeightVar, initTrustbarMarquee, initAnnounceRotator, initHeroCarousel,
-    initPromoPopupTimer, initMegaMenuHover, initFooterAccordion, initFooterLegalHotline
+    initPromoPopupTimer, initMegaMenuHover, initFooterAccordion, initFooterLegalHotline, fillPolicyShipFee
   ];
   steps.forEach(fn=>{
     try{ fn(); }
