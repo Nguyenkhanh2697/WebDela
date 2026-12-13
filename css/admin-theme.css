@@ -543,3 +543,24 @@ body{background:var(--a-bg); color:var(--a-ink); font-family:'Inter',sans-serif;
 .ai-input textarea:focus{border-color:#9A55FF;}
 .ai-mini{background:linear-gradient(135deg,#9A55FF,#DA8CFF) !important; color:#fff !important; border:0 !important;}
 @media (max-width:600px){ .ai-panel{right:12px; bottom:12px;} .ai-fab{right:14px; bottom:14px;} .ai-fab span{display:none;} }
+
+/* ---- Sửa ảnh bằng AI (Gemini) ---- */
+.media-item{position:relative;}
+.ie-btn{position:absolute; left:6px; bottom:6px; border:0; border-radius:99px; padding:5px 9px; font:600 11px/1 inherit; color:#fff; background:linear-gradient(135deg,#9A55FF,#DA8CFF); box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer; opacity:.95;}
+.ie-btn:hover{opacity:1;}
+.ie-bg{position:fixed; inset:0; z-index:1000; background:rgba(20,10,40,.45); display:none; align-items:center; justify-content:center; padding:16px;}
+.ie-bg.show{display:flex;}
+.ie-box{width:860px; max-width:100%; max-height:calc(100vh - 32px); overflow:auto; background:var(--a-surface,#fff); border-radius:18px; padding:18px 20px; box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.ie-head{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+.ie-head b{font-size:16px;} .ie-head small{flex:1; color:var(--a-ink-soft); font-size:12px;}
+.ie-head button{border:0; background:var(--a-bg,#f4f2f8); width:32px; height:32px; border-radius:50%; cursor:pointer;}
+.ie-imgs{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.ie-imgs figure{margin:0; background:var(--a-bg,#f4f2f8); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;}
+.ie-imgs img{width:100%; height:min(46vh,420px); object-fit:contain; display:block; background:#eee;}
+.ie-ph{height:min(46vh,420px); display:grid; place-items:center; padding:20px; text-align:center; color:var(--a-ink-soft); font-size:13px;}
+.ie-imgs figcaption{padding:8px 12px; font-size:12px; font-weight:600; color:var(--a-ink-soft);}
+.ie-chips{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 8px;}
+.ie-chips button{border:1px solid #d9c8fb; background:#fff; color:#6d35c9; border-radius:99px; padding:6px 11px; font:500 12px inherit; cursor:pointer;}
+#iePrompt{width:100%; box-sizing:border-box; border:1px solid var(--a-line,#e5e5e5); border-radius:12px; padding:10px 12px; font:inherit; font-size:13.5px; resize:vertical;}
+.ie-actions{display:flex; gap:8px; margin-top:12px; align-items:center;}
+@media (max-width:640px){ .ie-imgs{grid-template-columns:1fr;} .ie-imgs img,.ie-ph{height:34vh;} }

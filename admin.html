@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132111">
-<link rel="stylesheet" href="css/admin.css?v=202612132111">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132111">
-<link rel="stylesheet" href="css/toast.css?v=202612132111">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132111">
+<link rel="stylesheet" href="css/loader.css?v=202612132115">
+<link rel="stylesheet" href="css/admin.css?v=202612132115">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132115">
+<link rel="stylesheet" href="css/toast.css?v=202612132115">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132115">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132111"></script>
-<script src="js/api.js?v=202612132111"></script>
+<script src="js/toast.js?v=202612132115"></script>
+<script src="js/api.js?v=202612132115"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132111"></script>
+<script src="js/loader.js?v=202612132115"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -1125,6 +1125,7 @@ function renderImgGrid(){
       <img src="${it.previewSrc || it.url}" draggable="false">
       ${i===0?'<div class="cover-tag">Ảnh bìa</div>':`<div class="order-tag">${i+1}</div>`}
       <button class="remove-x" onclick="removeImgItem(${i})">✕</button>
+      <button type="button" class="ie-btn" onclick="ieOpen(${i})" title="Sửa ảnh bằng AI">✨ Sửa AI</button>
     </div>
   `).join('');
   document.getElementById('imgDropText').textContent = imageItems.length
@@ -3743,6 +3744,96 @@ async function aiDescribe(btn){
     showToast('AI đã viết xong — đọc lại và sửa nếu cần');
   }catch(e){ showToast('AI: ' + e.message); }
   finally{ btn.disabled = false; btn.textContent = old; }
+}
+</script>
+<div class="ie-bg" id="ieBg" onclick="if(event.target===this) ieClose()">
+  <div class="ie-box">
+    <div class="ie-head"><b>✨ Sửa ảnh bằng AI</b><small>Gemini · ảnh chỉ được thay khi bạn bấm "Dùng ảnh này"</small><button onclick="ieClose()">✕</button></div>
+    <div class="ie-imgs">
+      <figure><img id="ieOrig"><figcaption>Ảnh hiện tại</figcaption></figure>
+      <figure id="ieOutFig"><div class="ie-ph" id="iePh">Ảnh sau khi sửa sẽ hiện ở đây</div><img id="ieOut" hidden><figcaption>Sau khi sửa</figcaption></figure>
+    </div>
+    <div class="ie-chips" id="ieChips"></div>
+    <textarea id="iePrompt" rows="2" placeholder="Ghi rõ muốn sửa gì, vd: xoá cái ghế phía sau, giữ nguyên mọi thứ khác"></textarea>
+    <div class="ie-actions">
+      <button class="a-btn" id="ieAgain" onclick="ieContinue()" hidden>↻ Sửa tiếp trên ảnh mới</button>
+      <span style="flex:1"></span>
+      <button class="a-btn a-btn-primary" id="ieRun" onclick="ieRun()">✨ Sửa ảnh</button>
+      <button class="a-btn a-btn-primary" id="ieUse" onclick="ieUse()" hidden>✓ Dùng ảnh này</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   SỬA ẢNH BẰNG GEMINI — /api/image-edit. Không tự thay ảnh: admin xem trước rồi mới bấm dùng.
+============================================================ */
+const IE_CHIPS = ['Xoá chữ / logo / watermark trên ảnh', 'Xoá vật thừa ở phía sau', 'Làm ảnh sáng và rõ hơn, màu tự nhiên', 'Đổi nền thành nền studio trắng', 'Đổi nền thành nền be nhạt tối giản', 'Làm phẳng nếp nhăn trên vải'];
+let IE = {idx:-1, src:'', out:'', aspect:''};
+function ieNearestRatio(w, h){
+  const list = [['1:1',1],['2:3',2/3],['3:2',3/2],['3:4',3/4],['4:3',4/3],['4:5',4/5],['5:4',5/4],['9:16',9/16],['16:9',16/9]];
+  const r = w / h; return list.reduce((a,b)=> Math.abs(Math.log(b[1]/r)) < Math.abs(Math.log(a[1]/r)) ? b : a)[0];
+}
+function ieShrink(src, max){
+  return new Promise((res)=>{
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload = ()=>{
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      try{ res({data: c.toDataURL('image/jpeg', 0.9), aspect: ieNearestRatio(img.width, img.height)}); }catch(e){ res(null); }
+    };
+    img.onerror = ()=> res(null); img.src = src;
+  });
+}
+async function ieOpen(i){
+  const it = imageItems[i]; if(!it) return;
+  if(window.IE_ON === undefined){ try{ const r = await fetch('/api/image-edit', {credentials:'same-origin'}); window.IE_ON = r.ok && !!(await r.json()).enabled; }catch(e){ window.IE_ON = false; } }
+  if(!window.IE_ON){ alert('Chưa gắn Gemini cho web.\nCần khoá Gemini API (tạo ở aistudio.google.com → Get API key, bật thanh toán để dùng model sửa ảnh). Gắn vào Cloudflare với tên GEMINI_API_KEY.'); return; }
+  IE = {idx:i, src: it.previewSrc || it.url, out:'', aspect:''};
+  document.getElementById('ieOrig').src = IE.src;
+  document.getElementById('ieOut').hidden = true; document.getElementById('iePh').hidden = false;
+  document.getElementById('iePh').textContent = 'Ảnh sau khi sửa sẽ hiện ở đây';
+  document.getElementById('iePrompt').value = '';
+  document.getElementById('ieChips').innerHTML = IE_CHIPS.map(c=>`<button type="button" onclick="document.getElementById('iePrompt').value=this.textContent">${escHtml(c)}</button>`).join('');
+  ['ieUse','ieAgain'].forEach(id=> document.getElementById(id).hidden = true);
+  document.getElementById('ieBg').classList.add('show');
+}
+function ieClose(){ document.getElementById('ieBg').classList.remove('show'); }
+async function ieRun(){
+  const prompt = document.getElementById('iePrompt').value.trim();
+  if(!prompt){ showToast('Ghi muốn sửa gì trước nhé'); return; }
+  const btn = document.getElementById('ieRun'); btn.disabled = true; btn.textContent = '⏳ Đang sửa… (10–40 giây)';
+  document.getElementById('iePh').textContent = '⏳ AI đang sửa ảnh…';
+  try{
+    const sh = await ieShrink(IE.src, 2048);
+    if(!sh) throw new Error('Không đọc được ảnh');
+    IE.aspect = IE.aspect || sh.aspect;
+    const r = await fetch('/api/image-edit', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({image: sh.data, prompt, aspect: IE.aspect})});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error || 'Lỗi');
+    IE.out = j.image;
+    const o = document.getElementById('ieOut'); o.src = IE.out; o.hidden = false; document.getElementById('iePh').hidden = true;
+    ['ieUse','ieAgain'].forEach(id=> document.getElementById(id).hidden = false);
+  }catch(e){ document.getElementById('iePh').textContent = 'Chưa sửa được: ' + e.message; showToast('Sửa ảnh: ' + e.message); }
+  finally{ btn.disabled = false; btn.textContent = '✨ Sửa ảnh'; }
+}
+function ieContinue(){
+  if(!IE.out) return;
+  IE.src = IE.out; IE.out = '';
+  document.getElementById('ieOrig').src = IE.src;
+  document.getElementById('ieOut').hidden = true; document.getElementById('iePh').hidden = false;
+  document.getElementById('iePh').textContent = 'Ghi yêu cầu tiếp theo rồi bấm Sửa ảnh';
+  document.getElementById('iePrompt').value = '';
+  ['ieUse','ieAgain'].forEach(id=> document.getElementById(id).hidden = true);
+}
+async function ieUse(){
+  if(!IE.out || !imageItems[IE.idx]) return;
+  const blob = await (await fetch(IE.out)).blob();
+  const file = new File([blob], 'ai-edit-' + Date.now() + '.jpg', {type: blob.type || 'image/jpeg'});
+  imageItems[IE.idx] = {source:'file', file, previewSrc: IE.out};
+  renderImgGrid(); if(typeof pfUpdate === 'function') pfUpdate();
+  ieClose(); showToast('Đã thay ảnh — bấm Lưu sản phẩm để cập nhật lên web');
 }
 </script>
 </body>
