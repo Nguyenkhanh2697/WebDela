@@ -177,3 +177,9 @@ html.dark .pp-plus::after{background:var(--card, #1E1C1A);}
   .pp-mast .promo-popup-logo-img{height:19px;}
   .pp-mast .pp-eyebrow{padding-left:12px; line-height:19px; font-size:8.5px; letter-spacing:.18em;}
 }
+
+/* Bớt chữ: ưu đãi chỉ nói 1 lần (tiêu đề + 2 ô). Ẩn đoạn văn lặp lại, danh sách 3 cam kết
+   (đã có ở thanh trên cùng/chân trang) và chữ trang trí trên ảnh minh hoạ. */
+.pp-body .promo-popup-text, .pp-perks, .pp-art .pp-t, .pp-caption{display:none !important;}
+.pp-offers{margin-bottom:26px;}
+@media (max-width:640px){ .pp-offers{margin-bottom:20px;} }
