@@ -37,3 +37,10 @@ html.hdr-clear header.site nav.main>.navitem{text-shadow:0 1px 3px rgba(0,0,0,.4
 
 /* 5 */
 html.hdr-home:not(.past-hero) .promo-tab{opacity:0 !important; pointer-events:none !important;}
+
+/* 6 — Banner cao kín màn hình (từ dưới thanh đen trên cùng tới đáy màn hình), header nằm đè lên.
+   Thanh đen cao 40px (máy tính) / 36px (điện thoại) — xem mục 2 ở trên. */
+html.hdr-home .hero.hf{height:calc(100vh - 40px) !important; height:calc(100svh - 40px) !important; min-height:520px !important; max-height:none !important;}
+@media (max-width:720px){
+  html.hdr-home .hero.hf{height:calc(100vh - 36px) !important; height:calc(100svh - 36px) !important; min-height:480px !important;}
+}
