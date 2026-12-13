@@ -32,9 +32,10 @@
     ]});
   }
   var DATA = {
-    v:'5.7.0', fr:60, ip:0, op:LAST, w:140, h:140, nm:'heart', ddd:0, assets:[],
+    v:'5.7.0', fr:60, ip:0, op:LAST+1,   // op phải > LAST: khung LAST (tim đã thích) nằm ngoài đoạn vẽ thì tim biến mất
+    w:140, h:140, nm:'heart', ddd:0, assets:[],
     layers:[
-      { ddd:0, ind:1, ty:4, nm:'heart', sr:1, ao:0, ip:0, op:LAST, st:0, bm:0,
+      { ddd:0, ind:1, ty:4, nm:'heart', sr:1, ao:0, ip:0, op:LAST+1, st:0, bm:0,
         ks:{ o:{a:0,k:100}, r:{a:0,k:0}, p:{a:0,k:[C,C,0]}, a:{a:0,k:[0,0,0]},
              s:{a:1,k:[ kf(3,0,[100,100,100]), kf(3,6,[78,78,100]), kf(3,16,[118,118,100]), kf(3,24,[96,96,100]), {t:LAST,s:[100,100,100]} ]} },
         shapes:[{ ty:'gr', nm:'g', it:[
@@ -43,7 +44,7 @@
           {ty:'st', nm:'stroke', c:{a:0,k:INK}, o:{a:1,k:[ kf(1,0,[100]), {t:7,s:[0]} ]}, w:{a:0,k:5}, lc:2, lj:2},
           tr()
         ]}] },
-      { ddd:0, ind:2, ty:4, nm:'burst', sr:1, ao:0, ip:0, op:LAST, st:0, bm:0,
+      { ddd:0, ind:2, ty:4, nm:'burst', sr:1, ao:0, ip:0, op:LAST+1, st:0, bm:0,
         ks:{ o:{a:0,k:100}, r:{a:0,k:0}, p:{a:0,k:[C,C,0]}, a:{a:0,k:[0,0,0]}, s:{a:0,k:[100,100,100]} },
         shapes:dots }
     ]
