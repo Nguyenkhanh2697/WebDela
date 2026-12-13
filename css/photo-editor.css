@@ -51,3 +51,5 @@
   .pe-tabs{grid-template-columns:repeat(3,1fr);} .pe-tabs button{text-align:center; padding:9px 4px; font-size:12px;}
   .pe-zoom{display:none;}
 }
+/* Thuộc tính hidden phải thắng display:grid/flex ở trên (lỗi: khung "Đang mở ảnh…" không bao giờ tắt) */
+.pe-root [hidden]{display:none !important;}

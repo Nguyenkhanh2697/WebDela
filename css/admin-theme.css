@@ -578,3 +578,4 @@ body{background:var(--a-bg); color:var(--a-ink); font-family:'Inter',sans-serif;
 .ph-acts{display:flex; gap:6px; padding:8px 12px 12px;}
 .ph-acts .a-btn{padding:7px 10px; font-size:12.5px;}
 .ph-acts .a-btn-primary{flex:1;}
+.ie-box [hidden], .ai-panel [hidden]{display:none !important;}
