@@ -57,20 +57,37 @@ html.dark .card .card-info .card-wish:not(.active) .heart-lottie{filter:invert(1
   .card .card-info h3, .card .card-info .card-tag{padding-right:32px;}
 }
 
-/* 8 — Logo header: thi thoảng có vệt ánh kim trắng lướt qua (chỉ trong nét chữ, nhờ mask theo file logo). */
+/* 8 — Logo header màu bạc ánh kim (dải sáng/tối chéo như kim loại) + thi thoảng có vệt sáng chạy chéo qua.
+   ::before = lớp bạc, ::after = vệt sáng; cả hai mask theo đúng file logo nên chỉ nằm trong nét chữ.
+   Ảnh logo thật vẫn nằm dưới (làm bóng đổ). Khi loader đang cho logo bay (ảnh opacity 0) thì ẩn luôn lớp bạc. */
 header.site .logo{position:relative;}
+header.site .logo::before,
 header.site .logo::after{
   content:''; position:absolute; inset:0; pointer-events:none;
   -webkit-mask:url(../images/logo-dela.png) center/100% 100% no-repeat;
           mask:url(../images/logo-dela.png) center/100% 100% no-repeat;
-  background:linear-gradient(105deg, transparent 38%, rgba(235,240,247,.55) 45%, #fff 50%, rgba(220,226,235,.6) 55%, transparent 62%) no-repeat;
+  transition:opacity .45s ease;
+}
+/* nền trắng (header đặc): bạc đậm để vẫn đọc rõ */
+header.site .logo::before{
+  background:linear-gradient(120deg, #3d4248 0%, #8d939b 18%, #d5d9de 30%, #6b7078 44%, #b9bec5 58%, #555a61 72%, #a4aab2 86%, #3f444a 100%);
+}
+/* trên banner / dark mode: bạc sáng */
+html.hdr-clear header.site .logo::before,
+html.dark header.site .logo::before{
+  background:linear-gradient(120deg, #9aa0a8 0%, #f3f5f7 18%, #ffffff 28%, #b7bcc3 44%, #eef0f3 58%, #a2a8b0 72%, #f7f8fa 86%, #c3c8ce 100%);
+}
+/* vệt sáng chạy chéo */
+header.site .logo::after{
+  background:linear-gradient(120deg, transparent 40%, rgba(255,255,255,.35) 46%, #fff 50%, rgba(255,255,255,.35) 54%, transparent 60%) no-repeat;
   background-size:300% 100%; background-position:120% 0;
-  animation:logoGleam 7s ease-in-out 2.4s infinite;
-  filter:drop-shadow(0 0 2px rgba(255,255,255,.6));
+  animation:logoGleam 6s ease-in-out 2.4s infinite;
 }
 @keyframes logoGleam{
   0%{background-position:120% 0;}
-  22%{background-position:-20% 0;}
+  25%{background-position:-20% 0;}
   100%{background-position:-20% 0;}
 }
+header.site .logo:has(.logo-img[style*="opacity: 0"])::before,
+header.site .logo:has(.logo-img[style*="opacity: 0"])::after{opacity:0;}
 @media (prefers-reduced-motion:reduce){ header.site .logo::after{animation:none; display:none;} }
