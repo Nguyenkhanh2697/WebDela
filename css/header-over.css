@@ -1,0 +1,34 @@
+/* ============ MENU TRONG SUỐT TRÊN BANNER (trang chủ) — đi cùng js/header-over.js ============
+   Ở đầu trang chủ, chưa cuộn: header trong suốt, chữ/icon/logo trắng, hoà vào video banner.
+   Cuộn xuống (hoặc rê chuột vào menu trên máy tính) → về màu nền như bình thường.
+   html.hdr-home  = đang ở trang chủ → banner được kéo lên nằm DƯỚI header (bù thêm chiều cao)
+   html.hdr-clear = đang ở đầu trang → header trong suốt */
+header.site{transition:background-color .35s ease, border-color .35s ease, box-shadow .35s ease;}
+header.site::before{content:''; position:absolute; left:0; right:0; top:0; bottom:-36px; z-index:-1; pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,0)); opacity:0; transition:opacity .35s ease;}
+.logo-img, .icon-btn, .hamburger-btn, nav.main>.navitem, .lang-switch .lang-btn{transition:color .35s ease, filter .35s ease;}
+
+html.hdr-home #heroCarousel{margin-top:calc(-1 * var(--hdr-row-h, 64px));}
+@media (min-width:721px){
+  html.hdr-home .hf{height:calc(100vh - 140px + var(--hdr-row-h, 64px)); min-height:calc(540px + var(--hdr-row-h, 64px)); max-height:calc(980px + var(--hdr-row-h, 64px));}
+}
+@media (max-width:720px){
+  html.hdr-home .hero.hf{height:calc(78vh + var(--hdr-row-h, 52px)); height:calc(78svh + var(--hdr-row-h, 52px));
+    min-height:calc(500px + var(--hdr-row-h, 52px)); max-height:calc(780px + var(--hdr-row-h, 52px));}
+}
+
+html.hdr-clear header.site{background:transparent; border-bottom-color:transparent; box-shadow:none;}
+html.hdr-clear header.site::before{opacity:1;}
+html.hdr-clear header.site .logo-img{filter:brightness(0) invert(1);}
+html.hdr-clear header.site .icon-btn,
+html.hdr-clear header.site .hamburger-btn,
+html.hdr-clear header.site nav.main>.navitem,
+html.hdr-clear header.site .lang-switch,
+html.hdr-clear header.site .lang-switch .lang-btn.active{color:#fff;}
+html.hdr-clear header.site .lang-switch .lang-btn{color:rgba(255,255,255,.7);}
+html.hdr-clear header.site nav.main>.navitem::after{background:#fff;}
+
+/* Banner đã kéo lên dưới header → đẩy dòng "Film N°26" + chữ Déla lớn xuống bù đúng chiều cao header */
+html.hdr-home .hf-top{top:calc(22px + var(--hdr-row-h, 64px));}
+html.hdr-home .hf-mark{top:calc(50% + var(--hdr-row-h, 64px) / 2);}
+@media (max-width:720px){ html.hdr-home .hf-top{top:calc(16px + var(--hdr-row-h, 52px));} }
