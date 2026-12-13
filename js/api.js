@@ -189,6 +189,16 @@ const API = {
     return res.json();
   },
 
+  async translate(texts, html=false){
+    const res = await fetch('/api/translate', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
+      body: JSON.stringify({texts, html})
+    });
+    const j = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(j.error || 'Dịch thất bại');
+    return j.translations || [];
+  },
+
   async saveSiteContent(data){
     const res = await fetch('/api/site-content', {
       method: 'PUT',

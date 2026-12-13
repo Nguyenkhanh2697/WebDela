@@ -15,3 +15,7 @@ database_id = "ee11e454-0ef3-4493-8d5a-f37891a162ac"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "dela-media"
+
+# Workers AI — dùng cho /api/translate (tự dịch tiếng Việt → tiếng Anh trong admin)
+[ai]
+binding = "AI"

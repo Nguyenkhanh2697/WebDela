@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132104">
-<link rel="stylesheet" href="css/admin.css?v=202612132104">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132104">
-<link rel="stylesheet" href="css/toast.css?v=202612132104">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132104">
+<link rel="stylesheet" href="css/loader.css?v=202612132107">
+<link rel="stylesheet" href="css/admin.css?v=202612132107">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132107">
+<link rel="stylesheet" href="css/toast.css?v=202612132107">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132107">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132104"></script>
-<script src="js/api.js?v=202612132104"></script>
+<script src="js/toast.js?v=202612132107"></script>
+<script src="js/api.js?v=202612132107"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132104"></script>
+<script src="js/loader.js?v=202612132107"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -635,7 +635,7 @@
         </div>
         <div class="tx-pane" id="txPanePages">
           <div class="tx-page-pick"><label class="tx-lbl">Chọn trang:</label><select id="txPageSel" onchange="renderPageEditor()"></select></div>
-          <p class="hc-hint" style="margin:0 0 12px">Bấm vào khung bên dưới và sửa như soạn văn bản bình thường.</p>
+          <p class="hc-hint" style="margin:0 0 12px">Bấm vào khung bên dưới và sửa như soạn văn bản bình thường. Sửa bản tiếng Việt xong, bản tiếng Anh sẽ tự dịch theo. <span id="txPageAuto"></span></p>
           <div class="tx-page-cols">
             <div><div class="tx-page-lang">Tiếng Việt</div><div class="tx-page-ed" id="txPageVi" contenteditable="true"></div></div>
             <div><div class="tx-page-lang">English</div><div class="tx-page-ed" id="txPageEn" contenteditable="true"></div></div>
@@ -804,7 +804,7 @@ https://.../video2.mp4" oninput="syncVideoUrlTextarea()"></textarea>
           <textarea id="fMaterial" rows="3" placeholder="🧵 Chất liệu: ..."></textarea>
         </div>
         <details class="pf-en">
-          <summary>🌐 Bản tiếng Anh <span class="pf-opt">không bắt buộc — để trống web sẽ hiện bản tiếng Việt</span></summary>
+          <summary>🌐 Bản tiếng Anh <span class="pf-opt">tự dịch khi bạn viết xong phần tiếng Việt — muốn sửa thì mở ra sửa</span></summary>
           <div class="a-field" style="margin-top:12px;"><label>Description (English)</label><textarea id="fDescEn" rows="4" placeholder="✨ Design: ...&#10;👗 Occasions: ..."></textarea></div>
           <div class="a-field"><label>Materials &amp; Care (English)</label><textarea id="fMaterialEn" rows="3" placeholder="🧵 Material: ..."></textarea></div>
         </details>
@@ -1246,6 +1246,7 @@ function renderVideoGrid(skipTextareaSync){
   }
 }
 async function saveProduct(){
+  await trWait();
   const name = document.getElementById('fName').value.trim();
   const price = +document.getElementById('fPrice').value;
   const oldPrice0 = +document.getElementById('fOldPrice').value || 0;
@@ -1353,6 +1354,7 @@ function resetForm(){
   document.getElementById('fDescEn').value = '';
   document.getElementById('fMaterial').value = '';
   document.getElementById('fMaterialEn').value = '';
+  trResetProduct();
   document.getElementById('fPrice').value = '';
   document.getElementById('fOldPrice').value = '';
   updatePricePreview();
@@ -1395,6 +1397,7 @@ function editProduct(id){
   document.getElementById('fDescEn').value = p.descEn || '';
   document.getElementById('fMaterial').value = p.material || '';
   document.getElementById('fMaterialEn').value = p.materialEn || '';
+  trResetProduct();
   document.querySelectorAll('.catCheck').forEach(c=> c.checked = (p.cats && p.cats.length ? p.cats : [p.cat]).includes(c.value));
   document.querySelectorAll('.collectionCheck').forEach(c=> c.checked = (p.collections||[]).includes(c.value));
   document.querySelectorAll('.patternCheck').forEach(c=> c.checked = (p.patterns||[]).includes(c.value));
@@ -1450,6 +1453,7 @@ function duplicateProduct(id){
   document.getElementById('fDescEn').value = p.descEn || '';
   document.getElementById('fMaterial').value = p.material || '';
   document.getElementById('fMaterialEn').value = p.materialEn || '';
+  trResetProduct();
   document.querySelectorAll('.catCheck').forEach(c=> c.checked = (p.cats && p.cats.length ? p.cats : [p.cat]).includes(c.value));
   document.querySelectorAll('.collectionCheck').forEach(c=> c.checked = (p.collections||[]).includes(c.value));
   document.querySelectorAll('.patternCheck').forEach(c=> c.checked = (p.patterns||[]).includes(c.value));
@@ -3480,6 +3484,7 @@ function txRowHTML(key, showEn, label){
       <div class="tx-cur"><span>Đang hiện</span>${escHtml(cur)}</div>
       <div class="tx-fields${showEn?'':' one'}"><label>${field('vi')}</label>${showEn?`<label><span>EN</span>${field('en')}</label>`:''}</div>
       ${showEn && curEn ? `<div class="tx-cur-en">EN đang hiện: ${escHtml(curEn)}</div>` : ''}
+      <div class="tx-auto" data-key="${escHtml(key)}">${!showEn && txVal('vi',key) && txVal('en',key) ? '🌐 Tiếng Anh: ' + escHtml(txVal('en',key)) : ''}</div>
     </div>`;
 }
 function txCartHint(){
@@ -3514,7 +3519,29 @@ function renderTextRows(){
     ? `<div class="tx-sec"><h4>Kết quả tìm “${escHtml(q)}”</h4><div class="tx-group-body">${keys.map(k=>txRowHTML(k, showEn)).join('')}</div></div>`
     : '<div class="a-empty">Không tìm thấy. Thử gõ ngắn hơn.</div>';
 }
-function txEdit(el){ TX.edits[el.dataset.k] = el.value; el.closest('.tx-row').classList.add('is-changed'); txMarkDirty(); }
+function txEdit(el){
+  const k = el.dataset.k; TX.edits[k] = el.value; el.closest('.tx-row').classList.add('is-changed'); txMarkDirty();
+  const m = k.match(/^t\.(vi|en)\.(.+)$/); if(!m) return;
+  if(m[1]==='en'){ (TX.manualEn = TX.manualEn || new Set()).add(m[2]); }
+  else { TX._tr = TX._tr || {}; clearTimeout(TX._tr[m[2]]); TX._tr[m[2]] = setTimeout(()=>txDoEn(m[2]), 900); }
+}
+/* Sửa tiếng Việt -> tự dịch sang tiếng Anh (trừ khi admin đã tự gõ ô tiếng Anh của chữ đó) */
+function txDoEn(key){
+  if(TX._tr){ clearTimeout(TX._tr[key]); delete TX._tr[key]; }
+  if(TX.manualEn && TX.manualEn.has(key)) return Promise.resolve();
+  const vi = String(TX.edits['t.vi.'+key] || '').trim();
+  const put = v => {
+    TX.edits['t.en.'+key] = v;
+    document.querySelectorAll(`[data-k="t.en.${key}"]`).forEach(i=> i.value = v);
+    document.querySelectorAll(`.tx-auto[data-key="${key}"]`).forEach(d=> d.textContent = v ? '🌐 Tiếng Anh (tự dịch): ' + v : '');
+  };
+  if(!vi){ put(''); return Promise.resolve(); }
+  TX._seq = TX._seq || {}; const n = TX._seq[key] = (TX._seq[key] || 0) + 1;
+  document.querySelectorAll(`.tx-auto[data-key="${key}"]`).forEach(d=> d.textContent = '🌐 Đang tự dịch sang tiếng Anh…');
+  return trTrack(API.translate([vi])).then(([r])=>{
+    if(TX._seq[key]===n && !(TX.manualEn && TX.manualEn.has(key))) put(r || '');
+  }).catch(e=>{ put(TX.edits['t.en.'+key] || ''); showToast('Không tự dịch được: ' + e.message); });
+}
 function renderPageEditor(){
   if(!TX) return;
   const id = document.getElementById('txPageSel').value;
@@ -3522,8 +3549,27 @@ function renderPageEditor(){
     const k = 'page.'+id+(lang==='vi'?'Vi':'En');
     const ed = document.getElementById(lang==='vi'?'txPageVi':'txPageEn');
     ed.innerHTML = (k in TX.edits ? TX.edits[k] : TX.content[k]) || TX.pages[id][lang];
-    ed.oninput = ()=>{ TX.edits[k] = ed.innerHTML; txMarkDirty(); };
+    ed.oninput = ()=>{
+      TX.edits[k] = ed.innerHTML; txMarkDirty();
+      TX.manualPage = TX.manualPage || new Set();
+      if(lang==='en') TX.manualPage.add(id);
+      else { clearTimeout(TX._pg); TX._pg = setTimeout(()=>txPageEn(id), 2000); }
+    };
   });
+}
+/* Sửa trang tiếng Việt -> tự dịch cả trang sang tiếng Anh (giữ định dạng) */
+function txPageEn(id){
+  clearTimeout(TX._pg); TX._pg = null;
+  if(TX.manualPage && TX.manualPage.has(id)) return Promise.resolve();
+  const vi = TX.edits['page.'+id+'Vi']; if(vi == null) return Promise.resolve();
+  const n = TX._pgSeq = (TX._pgSeq || 0) + 1;
+  const hint = document.getElementById('txPageAuto'); if(hint) hint.textContent = '🌐 Đang tự dịch trang sang tiếng Anh…';
+  return trTrack(API.translate([vi], true)).then(([r])=>{
+    if(TX._pgSeq!==n || (TX.manualPage && TX.manualPage.has(id))) return;
+    TX.edits['page.'+id+'En'] = r || '';
+    if(document.getElementById('txPageSel').value===id) document.getElementById('txPageEn').innerHTML = r || '';
+    if(hint) hint.textContent = '🌐 Đã tự dịch sang tiếng Anh.';
+  }).catch(e=>{ if(hint) hint.textContent = ''; showToast('Không tự dịch được: ' + e.message); });
 }
 function resetPage(){
   const id = document.getElementById('txPageSel').value;
@@ -3533,6 +3579,9 @@ function resetPage(){
 }
 async function saveTexts(btn){
   if(!TX) return;
+  if(TX._tr) Object.keys(TX._tr).forEach(k=> txDoEn(k));
+  if(TX._pg) txPageEn(document.getElementById('txPageSel').value);
+  await trWait();
   const payload = {...TX.edits};
   // trang: nếu giống hệt bản gốc thì lưu rỗng (= dùng mặc định, sau này sửa code vẫn tự cập nhật)
   Object.keys(payload).forEach(k=>{
@@ -3554,6 +3603,37 @@ async function saveTexts(btn){
   }catch(e){ showToast('Lỗi: ' + e.message); }
   finally{ btn.disabled = false; }
 }
+
+/* ============================================================
+   TỰ DỊCH VI → EN (qua /api/translate). Ô tiếng Anh nào admin tự gõ thì không ghi đè nữa.
+============================================================ */
+const TR_PENDING = new Set();
+function trTrack(p){ TR_PENDING.add(p); p.finally(()=> TR_PENDING.delete(p)).catch(()=>{}); return p; }
+async function trWait(){
+  if(!TR_PENDING.size) return;
+  showToast('Đang dịch sang tiếng Anh, chờ chút…');
+  await Promise.allSettled([...TR_PENDING]);
+}
+const TR_PRODUCT = [['fDesc','fDescEn'],['fMaterial','fMaterialEn']];
+function trResetProduct(){ TR_PRODUCT.forEach(([,en])=>{ const e = document.getElementById(en); if(e) delete e.dataset.manual; }); }
+function trProduct(v, e){
+  if(e.dataset.manual==='1') return;
+  const text = v.value.trim();
+  if(!text){ e.value = ''; return; }
+  const n = e._trSeq = (e._trSeq || 0) + 1;
+  const ph = e.dataset.ph || (e.dataset.ph = e.placeholder);
+  e.placeholder = '⏳ Đang tự dịch sang tiếng Anh…'; e.style.opacity = '.5';
+  trTrack(API.translate([text])).then(([r])=>{
+    if(e._trSeq===n && e.dataset.manual!=='1'){ e.value = r || ''; if(typeof pfUpdate==='function') pfUpdate(); }
+  }).catch(err=> showToast('Không tự dịch được: ' + err.message))
+    .finally(()=>{ e.placeholder = ph; e.style.opacity = ''; });
+}
+TR_PRODUCT.forEach(([vi, en])=>{
+  const v = document.getElementById(vi), e = document.getElementById(en);
+  if(!v || !e) return;
+  e.addEventListener('input', ()=> e.dataset.manual = '1');
+  v.addEventListener('change', ()=> trProduct(v, e));
+});
 </script>
 </body>
 </html>
