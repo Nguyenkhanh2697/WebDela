@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132009">
-<link rel="stylesheet" href="css/admin.css?v=202612132009">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132009">
-<link rel="stylesheet" href="css/toast.css?v=202612132009">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132009">
+<link rel="stylesheet" href="css/loader.css?v=202612132029">
+<link rel="stylesheet" href="css/admin.css?v=202612132029">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132029">
+<link rel="stylesheet" href="css/toast.css?v=202612132029">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132029">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132009"></script>
-<script src="js/api.js?v=202612132009"></script>
+<script src="js/toast.js?v=202612132029"></script>
+<script src="js/api.js?v=202612132029"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132009"></script>
+<script src="js/loader.js?v=202612132029"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -293,6 +293,7 @@
             <a class="hc-quicknav-item" data-target="hcSecPicks"><span class="hc-quicknav-num">5</span>Tuyển chọn cho bạn</a>
             <a class="hc-quicknav-item" data-target="hcSecBrand"><span class="hc-quicknav-num">6</span>Câu chuyện thương hiệu</a>
             <a class="hc-quicknav-item" data-target="hcSecCta"><span class="hc-quicknav-num">7</span>Dải kêu gọi hành động</a>
+            <a class="hc-quicknav-item" data-target="hcSecContact"><span class="hc-quicknav-num">8</span>Liên hệ &amp; liên kết</a>
           </nav>
 
           <div class="hc-main">
@@ -534,6 +535,24 @@
                 <div class="a-field"><label>Chữ nhỏ phía trên</label><input id="hcCtaEyebrow" placeholder="Tham gia cùng Déla"></div>
                 <div class="a-field"><label>Tiêu đề</label><input id="hcCtaTitle" placeholder="Đừng bỏ lỡ điều gì"></div>
                 <div class="a-field" style="margin-bottom:0;"><label>Nội dung</label><textarea id="hcCtaBody" rows="2"></textarea></div>
+              </div>
+            </div>
+
+            <div class="hc-card" id="hcSecContact">
+              <div class="hc-card-head">
+                <span class="hc-num">8</span>
+                <div>
+                  <h4>Liên hệ &amp; liên kết</h4>
+                  <p class="hc-hint">Số điện thoại, link Facebook/Messenger/Zalo dùng trên toàn web (nút gọi, chân trang, nút nhắn tin đặt hàng…) và câu ở thanh đen trên cùng. Để trống ô nào thì web giữ giá trị đang dùng.</p>
+                </div>
+              </div>
+              <div class="hc-card-body">
+                <div class="a-field"><label>Số hotline</label><input id="hcHotline" inputmode="tel" placeholder="0981410897"></div>
+                <div class="a-field"><label>Số Zalo <span class="hc-hint" style="display:inline">(để trống = dùng số hotline)</span></label><input id="hcZalo" inputmode="tel" placeholder="0981410897"></div>
+                <div class="a-field"><label>Link Fanpage Facebook</label><input id="hcFanpage" inputmode="url" placeholder="https://www.facebook.com/profile.php?id=61588452441319"></div>
+                <div class="a-field"><label>Link Messenger (nút nhắn tin đặt hàng trên điện thoại)</label><input id="hcMessenger" inputmode="url" placeholder="https://m.me/61588452441319"></div>
+                <div class="a-field"><label>Link hộp chat Fanpage (nút nhắn tin trên máy tính)</label><input id="hcFbChat" inputmode="url" placeholder="https://www.facebook.com/messages/t/1040432755812740"></div>
+                <div class="a-field" style="margin-bottom:0;"><label>Câu ở thanh đen trên cùng</label><input id="hcAnnounce" placeholder="Bộ sưu tập Thu Đông 2026 | Khám phá ngay"></div>
               </div>
             </div>
 
@@ -3053,6 +3072,12 @@ async function loadHomepageContent(){
     document.getElementById('hcCtaEyebrow').value = c.cta_eyebrow || '';
     document.getElementById('hcCtaTitle').value = c.cta_title || '';
     document.getElementById('hcCtaBody').value = c.cta_body || '';
+    document.getElementById('hcHotline').value = c.contact_hotline || '';
+    document.getElementById('hcZalo').value = c.contact_zalo || '';
+    document.getElementById('hcFanpage').value = c.contact_fanpage || '';
+    document.getElementById('hcMessenger').value = c.contact_messenger || '';
+    document.getElementById('hcFbChat').value = c.contact_fb_chat || '';
+    document.getElementById('hcAnnounce').value = c.announce_text || '';
     HC_IMAGE_KEYS.forEach(hcRenderPreview);
     hcLoaded = true;
   }catch(err){ showToast('Lỗi tải nội dung: '+err.message); }
@@ -3129,6 +3154,20 @@ async function saveHomepageContent(){
     payload.cta_eyebrow = document.getElementById('hcCtaEyebrow').value.trim();
     payload.cta_title = document.getElementById('hcCtaTitle').value.trim();
     payload.cta_body = document.getElementById('hcCtaBody').value.trim();
+    // Liên hệ & liên kết — số điện thoại chỉ giữ chữ số; link phải bắt đầu bằng http(s)
+    const phone = id => document.getElementById(id).value.replace(/[^\d+]/g,'');
+    const link = (id, label) => {
+      const v = document.getElementById(id).value.trim();
+      if(v && !/^https?:\/\//i.test(v)) throw new Error(label + ' phải bắt đầu bằng https://');
+      return v;
+    };
+    payload.contact_hotline = phone('hcHotline');
+    if(payload.contact_hotline && !/^\+?\d{9,12}$/.test(payload.contact_hotline)) throw new Error('Số hotline không hợp lệ');
+    payload.contact_zalo = phone('hcZalo');
+    payload.contact_fanpage = link('hcFanpage', 'Link Fanpage');
+    payload.contact_messenger = link('hcMessenger', 'Link Messenger');
+    payload.contact_fb_chat = link('hcFbChat', 'Link hộp chat Fanpage');
+    payload.announce_text = document.getElementById('hcAnnounce').value.trim();
 
     // Bỏ field rỗng — không ghi đè giá trị cũ trong DB bằng chuỗi rỗng nếu admin không sửa gì
     Object.keys(payload).forEach(k=>{ if(!payload[k]) delete payload[k]; });

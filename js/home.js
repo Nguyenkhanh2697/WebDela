@@ -360,6 +360,28 @@ async function loadSiteContent(){
   /* brandImg: dùng ảnh xưởng may cố định (Pexels #7147465), không lấy brand_image từ admin để tránh hiểu nhầm người mẫu là người sáng lập */ setText('brandTitle', 'brand_title'); setText('brandBody', 'brand_body');
 
   setText('ctaEyebrow', 'cta_eyebrow'); setText('ctaTitle', 'cta_title'); setText('ctaBody', 'cta_body');
+  applyContactContent(c);
+}
+/* Liên hệ & liên kết (Trang quản trị → "Liên hệ & liên kết"): ghi đè vào CONFIG để mọi chỗ dùng
+   CONFIG.hotline / link Messenger (form, tin nhắn đặt hàng, trang sản phẩm) lấy giá trị mới,
+   rồi cập nhật các link đã có sẵn trên trang (nút gọi tel:, link Fanpage, Zalo, thanh đen trên cùng). */
+function applyContactContent(c){
+  const oldHotline = CONFIG.hotline;
+  if(c.contact_hotline) CONFIG.hotline = c.contact_hotline;
+  if(c.contact_zalo) CONFIG.zalo = c.contact_zalo;
+  if(c.contact_fanpage) CONFIG.fanpageUrl = c.contact_fanpage;
+  if(c.contact_messenger) CONFIG.messengerChat = c.contact_messenger;
+  if(c.contact_fb_chat) CONFIG.fbPageChat = c.contact_fb_chat;
+  if(CONFIG.hotline !== oldHotline){
+    document.querySelectorAll('a[href^="tel:"]').forEach(a=>{ a.href = 'tel:' + CONFIG.hotline; });
+    initFooterLegalHotline();
+  }
+  if(CONFIG.fanpageUrl) document.querySelectorAll('a[data-link="fanpage"]').forEach(a=>{ a.href = CONFIG.fanpageUrl; });
+  document.querySelectorAll('a[data-link="zalo"]').forEach(a=>{ a.href = 'https://zalo.me/' + (CONFIG.zalo || CONFIG.hotline); });
+  if(c.announce_text){
+    const ann = document.querySelector('#announceTrack .announce-slide');
+    if(ann){ ann.textContent = c.announce_text; ann.removeAttribute('data-i18n'); } // giữ câu admin nhập khi đổi VI/EN
+  }
 }
 
 /* ============ INIT ============
