@@ -34,13 +34,17 @@ function showThankYou(order){
           <div>${t('order_subtotal')}</div>
           <div class="mono">${fmtVND(order.subtotal)}</div>
         </div>
+        ${order.discount ? `<div class="ty-receipt-item ty-receipt-item-sum">
+          <div>${discountLabel()}</div>
+          <div class="mono">-${fmtVND(order.discount)}</div>
+        </div>` : ''}
         <div class="ty-receipt-item ty-receipt-item-sum">
           <div>${t('order_shipping')}</div>
           <div class="mono">${fmtShip(order.shippingFee||0)}</div>
         </div>
       `;
       set('tyReceiptTotalLabel', t('order_total'));
-      set('tyReceiptTotal', fmtVND((order.subtotal||0) + (order.shippingFee||0)));
+      set('tyReceiptTotal', fmtVND((order.subtotal||0) - (order.discount||0) + (order.shippingFee||0)));
       receipt.style.display = 'block';
     } else {
       receipt.style.display = 'none';
@@ -73,7 +77,8 @@ function showThankYou(order){
 function orderReviewHTML(items){
   const subtotal = items.reduce((s,l)=>s+findProduct(l.pid).price*l.qty,0);
   const ship = shipFeeFor(items);
-  const total = subtotal + ship;
+  const disc = discountFor(items, subtotal);
+  const total = subtotal - disc + ship;
   return `<div class="order-review">
     <div class="order-review-items">
       ${items.map(l=>{
@@ -90,6 +95,7 @@ function orderReviewHTML(items){
       }).join('')}
     </div>
     <div class="ln"><span>${t('order_subtotal')}</span><span class="mono">${fmtVND(subtotal)}</span></div>
+    ${disc ? `<div class="ln"><span>${discountLabel()}</span><span class="mono">-${fmtVND(disc)}</span></div>` : ''}
     <div class="ln"><span>${t('order_shipping')}</span><span class="mono">${fmtShip(ship)}</span></div>
     <div class="ln" style="border-top:1px solid var(--line); padding-top:8px; margin-top:6px;"><b>${t('order_total')}</b><b class="mono" style="font-size:16px;">${fmtVND(total)}</b></div>
   </div>`;
@@ -132,7 +138,7 @@ function openOrderForm(mode){
     showToast(t('toast_size_required')); return;
   }
   const subtotal = items.reduce((s,l)=>s+findProduct(l.pid).price*l.qty,0);
-  const total = subtotal + shipFeeFor(items);
+  const total = subtotal - discountFor(items, subtotal) + shipFeeFor(items);
   document.getElementById('orderFormBody').innerHTML = `
     <h3 style="font-weight:400; text-transform:uppercase; letter-spacing:.08em; font-size:15px; margin-top:0;">${t('order_title')}</h3>
     ${orderReviewHTML(items)}
@@ -217,7 +223,8 @@ function submitOrder(subtotal){
   const now = new Date();
   const timeStr = now.toLocaleString('vi-VN');
   const ship = shipFeeFor(items);   // đơn từ CONFIG.freeShipMinQty sản phẩm → 0đ
-  const total = subtotal + ship;
+  const disc = discountFor(items, subtotal); // đơn từ CONFIG.discountMinQty sản phẩm → giảm CONFIG.discountPct%
+  const total = subtotal - disc + ship;
 
   const colVi = {order:'Mã đơn', time:'Thời gian', product:'Sản phẩm', color:'Màu', size:'Size', qty:'Số lượng', unitPrice:'Đơn giá', total:'Thành tiền', customer:'Khách hàng', phone:'Số điện thoại', address:'Địa chỉ', note:'Ghi chú'};
   const colEn = {order:'Order No', time:'Date/Time', product:'Product', color:'Color', size:'Size', qty:'Qty', unitPrice:'Unit Price', total:'Total', customer:'Customer', phone:'Phone', address:'Address', note:'Note'};
@@ -266,6 +273,7 @@ function submitOrder(subtotal){
       }; 
     }),
     subtotal,
+    discount: disc,     // trường mới: số tiền được giảm (0 nếu không đủ điều kiện)
     shippingFee: ship,
     total,
     lang: currentLang,
@@ -308,6 +316,7 @@ function submitOrder(subtotal){
           orderNo,
           subtotal,
           shippingFee: ship,
+          discount: disc,
           items: items.map(l=>{
             const p = findProduct(l.pid);
             return {name: productName(p), color: colorName(l.color), size: l.size, qty: l.qty, price: p.price};
@@ -330,8 +339,8 @@ function submitOrder(subtotal){
 
   const itemsText = items.map(l=>{ const p=findProduct(l.pid); return `${productName(p)} (${colorName(l.color)}/${l.size}) x${l.qty}`; }).join(', ');
   const message = currentLang==='en'
-    ? `Hello ${CONFIG.shopName}, I'd like to order: ${itemsText}. Subtotal: ${fmtVND(subtotal)} + Shipping: ${fmtShip(ship)} = Total: ${fmtVND(total)}. Order No: ${orderNo}. Recipient: ${name} - ${phone}. Address: ${address}.${note?' Note: '+note:''}`
-    : `Xin chào ${CONFIG.shopName}, tôi muốn đặt: ${itemsText}. Tạm tính: ${fmtVND(subtotal)} + Phí ship: ${fmtShip(ship)} = Tổng cộng: ${fmtVND(total)}. Mã đơn: ${orderNo}. Người nhận: ${name} - ${phone}. Địa chỉ: ${address}.${note?' Ghi chú: '+note:''}`;
+    ? `Hello ${CONFIG.shopName}, I'd like to order: ${itemsText}. Subtotal: ${fmtVND(subtotal)}${disc?` - Discount ${CONFIG.discountPct}%: ${fmtVND(disc)}`:''} + Shipping: ${fmtShip(ship)} = Total: ${fmtVND(total)}. Order No: ${orderNo}. Recipient: ${name} - ${phone}. Address: ${address}.${note?' Note: '+note:''}`
+    : `Xin chào ${CONFIG.shopName}, tôi muốn đặt: ${itemsText}. Tạm tính: ${fmtVND(subtotal)}${disc?` - Giảm ${CONFIG.discountPct}%: ${fmtVND(disc)}`:''} + Phí ship: ${fmtShip(ship)} = Tổng cộng: ${fmtVND(total)}. Mã đơn: ${orderNo}. Người nhận: ${name} - ${phone}. Địa chỉ: ${address}.${note?' Ghi chú: '+note:''}`;
   window._pendingMessage = message;
 
   if(orderFormMode==='cart'){ cart = []; updateCounts(); }

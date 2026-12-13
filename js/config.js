@@ -23,6 +23,14 @@ function shipFeeFor(items){
   const qty = (items || []).reduce((s,l)=>s + (Number(l && l.qty) || 0), 0);
   return CONFIG.freeShipMinQty && qty >= CONFIG.freeShipMinQty ? 0 : CONFIG.shippingFee;
 }
+// Ưu đãi "mua từ 3 sản phẩm: giảm 5% toàn đơn" — tính trên tiền hàng (chưa gồm ship). Đặt 0 để tắt.
+CONFIG.discountMinQty = 3;
+CONFIG.discountPct = 5;
+function discountFor(items, subtotal){
+  const qty = (items || []).reduce((s,l)=>s + (Number(l && l.qty) || 0), 0);
+  return CONFIG.discountPct && qty >= CONFIG.discountMinQty ? Math.round(subtotal * CONFIG.discountPct / 100) : 0;
+}
+function discountLabel(){ return t('order_discount') + ' ' + CONFIG.discountPct + '%'; }
 function fmtShip(fee){ return fee ? fmtVND(fee) : (currentLang==='en' ? 'Free' : 'Miễn phí'); }
 // Nút hotline đã bỏ khỏi header (cả desktop lẫn mobile) theo yêu cầu — không còn phần tử nào
 // để gán số điện thoại vào nữa. Giữ nguyên CONFIG.hotline (vẫn có thể dùng ở chỗ khác sau này

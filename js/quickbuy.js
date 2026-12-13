@@ -95,7 +95,7 @@ function renderQuickBuyPage(){
 
     <div class="qb-sticky-bar">
       <button class="btn btn-solid btn-block order-submit-btn" id="orderConfirmBtn" onclick="qbSubmitOrder(${subtotal})">
-        <span>${t('order_confirm')}</span><span class="mono order-submit-price" id="qbSubmitPrice">${fmtVND(subtotal + shipFeeFor([{qty:qbState.qty}]))}</span>
+        <span>${t('order_confirm')}</span><span class="mono order-submit-price" id="qbSubmitPrice">${fmtVND(subtotal - discountFor([{qty:qbState.qty}], subtotal) + shipFeeFor([{qty:qbState.qty}]))}</span>
       </button>
     </div>
   `;
@@ -111,7 +111,7 @@ function qbQty(delta){
   document.getElementById('qbQtyVal').textContent = qbState.qty;
   const subtotal = qbState.product.price * qbState.qty;
   document.getElementById('qbOrderReview').innerHTML = orderReviewHTML([{pid:qbState.product.id, color:qbState.color, size:qbState.size||qbState.product.sizes[0], qty:qbState.qty}]);
-  document.getElementById('qbSubmitPrice').textContent = fmtVND(subtotal + shipFeeFor([{qty:qbState.qty}]));
+  document.getElementById('qbSubmitPrice').textContent = fmtVND(subtotal - discountFor([{qty:qbState.qty}], subtotal) + shipFeeFor([{qty:qbState.qty}]));
   document.querySelector('#orderConfirmBtn').setAttribute('onclick', `qbSubmitOrder(${subtotal})`);
   qbAddOrUpdateCart(false);
 }

@@ -31,7 +31,7 @@ async function notifyTelegram(env, o){
 
 ${items}
 
-💰 Tạm tính: <b>${vnd(o.subtotal)}</b>
+💰 Tạm tính: <b>${vnd(o.subtotal)}</b>${o.discount ? `\n🎁 Ưu đãi giảm: -${vnd(o.discount)}` : ''}${o.shippingFee != null ? `\n🚚 Phí ship: ${+o.shippingFee ? vnd(o.shippingFee) : 'Miễn phí'}` : ''}${o.total != null ? `\n💵 <b>Khách trả: ${vnd(o.total)}</b>` : ''}
 📣 Nguồn: ${tgEscape(src)}
 
 👉 Gọi khách xác nhận sớm nhé!`;
@@ -154,6 +154,10 @@ export async function onRequestPost({request, env, waitUntil}){
       createdAt: now,
       items: body.items || [],
       subtotal: +body.subtotal || 0,
+      // Ưu đãi từ 3 SP (giảm 5% + freeship) — thêm cột discount/shippingFee/total trên Apps Script nếu muốn hiện
+      discount: +body.discount || 0,
+      shippingFee: +body.shippingFee || 0,
+      total: +body.total || 0,
       lang: body.lang || 'vi',
       // Nguồn quảng cáo — thêm cột tương ứng trên Google Apps Script/Sheet nếu muốn hiện các
       // trường này thành cột riêng (utmSource, utmMedium, utmCampaign, utmContent, utmTerm,
