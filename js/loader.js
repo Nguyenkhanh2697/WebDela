@@ -87,6 +87,10 @@
     root.classList.remove('dl-lock');
     if(!t){ el.classList.add('is-done'); cleanup(1000); return; }
 
+    // Logo đích là ẢNH (trang chủ): chữ "Déla" hoá thành đúng logo chữ ký ngay tại chỗ, rồi logo bay
+    // lên header và đổi dần sang đúng màu logo thật (vd. trắng khi menu trong suốt trên banner).
+    if(t.tagName === 'IMG' && (t.currentSrc || t.src)){ flyLogo(word, t); return; }
+
     // Bay chữ "Déla" về giữa logo, thu nhỏ theo chiều cao logo; logo thật ẩn trong lúc bay rồi hiện lại
     var a = word.getBoundingClientRect(), b = t.getBoundingClientRect();
     var scale = Math.min(1, (b.height * 1.15) / a.height);
@@ -103,6 +107,39 @@
       setTimeout(function(){ t.style.transition = prevTransition; }, 500);
     }, 820);
     cleanup(1300);
+  }
+
+  function flyLogo(word, t){
+    var a = word.getBoundingClientRect(), b = t.getBoundingClientRect();
+    var endFilter = getComputedStyle(t).filter;              // màu logo thật lúc hạ cánh (trắng/đen/đảo màu)
+    var startH = Math.min(a.height * 1.25, 64);              // logo lúc mới hiện: cao cỡ chữ "Déla"
+    var s0 = startH / b.height;
+    var dx = (a.left + a.width/2) - (b.left + b.width/2);
+    var dy = (a.top + a.height/2) - (b.top + b.height/2);
+    var img = document.createElement('img');
+    img.src = t.currentSrc || t.src; img.alt = ''; img.className = 'dl-logo';
+    img.style.cssText = 'left:' + b.left + 'px;top:' + b.top + 'px;width:' + b.width + 'px;height:' + b.height + 'px;' +
+      'transform:translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + s0.toFixed(3) + ');';
+    el.appendChild(img);
+    var prevOpacity = t.style.opacity, prevTransition = t.style.transition;
+    t.style.transition = 'none'; t.style.opacity = '0';
+    // 1) chữ mờ đi, logo hiện ra đúng chỗ chữ (nền màn chờ vẫn còn → logo đen)
+    word.classList.add('is-morph');
+    raf(function(){ img.classList.add('is-in'); });
+    setTimeout(function(){
+      // 2) nền tan ra lộ trang, logo bay lên header + đổi sang màu logo thật
+      el.classList.add('is-handoff');
+      img.classList.add('is-fly');
+      img.style.transform = 'none';
+      img.style.filter = endFilter && endFilter !== 'none' ? endFilter : '';
+    }, 380);
+    setTimeout(function(){
+      // 3) hạ cánh: logo thật hiện lại, bản bay biến mất (cùng vị trí, cùng màu → không chớp)
+      t.style.opacity = prevOpacity || '';
+      img.style.opacity = '0';
+      setTimeout(function(){ t.style.transition = prevTransition; }, 50);
+    }, 380 + 1000);
+    cleanup(380 + 1300);
   }
 
   function finish(){

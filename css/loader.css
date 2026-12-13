@@ -56,6 +56,15 @@ html.dl-lock, html.dl-lock body{overflow:hidden;}
 .dl.is-handoff .dl-art, .dl.is-handoff .dl-sub, .dl.is-handoff .dl-bar, .dl.is-handoff .dl-tip{animation:dl-out .35s ease forwards;}
 .dl.is-landed .dl-word{opacity:0;}
 
+/* ---- Kết thúc kiểu logo (trang chủ): chữ "Déla" hoá thành logo chữ ký rồi bay lên header,
+   đổi màu dần theo logo thật (trắng trên banner) — xem flyLogo() trong js/loader.js ---- */
+.dl-word.is-morph{opacity:0 !important; transform:scale(1.06); transition:opacity .35s ease, transform .35s ease;}
+.dl-logo{position:fixed; z-index:2; margin:0; max-width:none; opacity:0; transform-origin:center; pointer-events:none;
+  filter:brightness(0) invert(0); will-change:transform, filter;
+  transition:opacity .35s ease, transform 1s cubic-bezier(.65,0,.35,1), filter .8s ease .15s;}
+.dl-logo.is-in{opacity:1;}
+.dl-logo.is-fly{transition:opacity .3s ease, transform 1s cubic-bezier(.65,0,.35,1), filter .8s ease .15s;}
+
 @keyframes dl-draw{to{stroke-dashoffset:0}}
 @keyframes dl-fade{to{opacity:1}}
 @keyframes dl-out{from{opacity:1}to{opacity:0}}
