@@ -61,6 +61,7 @@ export async function onRequestPost({request, env}){
     const st = res.status;
     const vi = st === 400 && /api key/i.test(msg) ? 'Khoá Gemini không đúng.'
       : st === 403 ? 'Khoá Gemini không có quyền dùng model sửa ảnh (cần bật thanh toán ở Google AI Studio).'
+      : st === 429 && /free tier|limit: 0/i.test(msg) ? 'Tài khoản Gemini đang ở gói miễn phí — gói này không cho sửa ảnh. Vào aistudio.google.com bật thanh toán (Billing) cho khoá này.'
       : st === 429 ? 'Gemini đang giới hạn lượt dùng, đợi 1 phút rồi thử lại.'
       : 'Gemini báo lỗi: ' + msg;
     return json({error: vi}, {status:502});
