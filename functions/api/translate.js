@@ -4,6 +4,7 @@
    Giữ nguyên emoji, mã sản phẩm, xuống dòng, thẻ HTML (khi html=true).
 ============================================================ */
 import { requireAdmin, json } from '../_lib/auth.js';
+import { askClaude, hasClaude } from '../_lib/claude.js';
 
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const SYSTEM = `You translate Vietnamese text for "Déla Studio", a minimalist women's fashion shop, into natural, concise English for the website.
@@ -13,6 +14,11 @@ Write like a real fashion e-commerce site, not word-for-word: e.g. "Mua từ 3 s
 async function translateOne(env, text, html){
   if(!text || !text.trim()) return '';
   const sys = SYSTEM + (html ? ' The input is HTML: keep every tag and attribute exactly, translate only the visible text.' : '');
+  // Có khoá Claude thì dịch bằng Claude (hay hơn); lỗi thì dùng Workers AI dự phòng
+  if(hasClaude(env)){
+    try{ return await askClaude(env, {system: sys, messages:[{role:'user', content: text}], maxTokens: Math.min(16000, text.length * 3 + 256), effort: 'low'}); }
+    catch(e){ if(!env.AI) throw e; }
+  }
   const out = await env.AI.run(MODEL, {
     messages: [{role:'system', content: sys}, {role:'user', content: text}],
     max_tokens: Math.min(4096, Math.ceil(text.length * 1.5) + 64),
@@ -27,7 +33,7 @@ async function translateOne(env, text, html){
 export async function onRequestPost({request, env}){
   const authFail = await requireAdmin(request, env);
   if(authFail) return authFail;
-  if(!env.AI) return json({error:'Chưa bật Workers AI (binding AI).'}, {status:500});
+  if(!env.AI && !hasClaude(env)) return json({error:'Chưa bật dịch tự động.'}, {status:500});
   let body; try{ body = await request.json(); }catch(e){ return json({error:'bad_json'}, {status:400}); }
   const texts = Array.isArray(body.texts) ? body.texts.slice(0, 20).map(t=> String(t||'').slice(0, 12000)) : [];
   try{

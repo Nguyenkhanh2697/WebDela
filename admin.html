@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132108">
-<link rel="stylesheet" href="css/admin.css?v=202612132108">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132108">
-<link rel="stylesheet" href="css/toast.css?v=202612132108">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132108">
+<link rel="stylesheet" href="css/loader.css?v=202612132111">
+<link rel="stylesheet" href="css/admin.css?v=202612132111">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132111">
+<link rel="stylesheet" href="css/toast.css?v=202612132111">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132111">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132108"></script>
-<script src="js/api.js?v=202612132108"></script>
+<script src="js/toast.js?v=202612132111"></script>
+<script src="js/api.js?v=202612132111"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132108"></script>
+<script src="js/loader.js?v=202612132111"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -796,7 +796,7 @@ https://.../video2.mp4" oninput="syncVideoUrlTextarea()"></textarea>
         <div class="pf-sec-head"><span class="pf-num">5</span><div><h4>Mô tả &amp; chất liệu</h4><p>Copy từ câu trả lời nhanh trên Pancake là chuẩn nhất — đúng lời đang tư vấn khách.</p></div></div>
         <div class="pf-tip"><b>💡 Khung mô tả chuẩn:</b> <b>✨ Thiết kế</b> (dáng, cổ, tay, điểm nhấn) → <b>👗 Phù hợp</b> (đi đâu, dịp gì). Set có giá lẻ thì ghi thêm dòng <b>💰 Giá set … — lẻ …</b>. Bấm nút <b>"Chèn khung mẫu"</b> để có sẵn bố cục.</div>
         <div class="a-field">
-          <div class="a-field-label-row"><label style="margin:0;">Mô tả (Tiếng Việt) <span class="pf-opt">nên có</span></label><button type="button" class="a-btn a-btn-mini" onclick="pfTemplate('fDesc')">📝 Chèn khung mẫu</button></div>
+          <div class="a-field-label-row"><label style="margin:0;">Mô tả (Tiếng Việt) <span class="pf-opt">nên có</span></label><span style="display:flex;gap:6px;"><button type="button" class="a-btn a-btn-mini ai-mini" id="aiDescBtn" onclick="aiDescribe(this)">✨ AI viết mô tả</button><button type="button" class="a-btn a-btn-mini" onclick="pfTemplate('fDesc')">📝 Chèn khung mẫu</button></span></div>
           <textarea id="fDesc" rows="5" placeholder="✨ Thiết kế: ...&#10;👗 Phù hợp: ..."></textarea>
         </div>
         <div class="a-field">
@@ -3634,6 +3634,116 @@ TR_PRODUCT.forEach(([vi, en])=>{
   e.addEventListener('input', ()=> e.dataset.manual = '1');
   v.addEventListener('change', ()=> trProduct(v, e));
 });
+</script>
+<button class="ai-fab" id="aiFab" onclick="aiToggle()" title="Trợ lý AI">✨ <span>Trợ lý AI</span></button>
+<div class="ai-panel" id="aiPanel" aria-hidden="true">
+  <div class="ai-head"><b>✨ Trợ lý AI</b><small>Claude · biết sản phẩm &amp; đơn hàng của shop</small>
+    <button onclick="aiClear()" title="Cuộc trò chuyện mới">↺</button><button onclick="aiToggle(false)" title="Đóng">✕</button></div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-chips" id="aiChips"></div>
+  <form class="ai-input" onsubmit="aiSend(); return false;">
+    <textarea id="aiText" rows="1" placeholder="Hỏi hoặc nhờ AI viết gì đó…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();aiSend();}"></textarea>
+    <button class="a-btn a-btn-primary" id="aiSendBtn">Gửi</button>
+  </form>
+</div>
+<script>
+/* ============================================================
+   TRỢ LÝ AI (Claude) — /api/ai. Lịch sử chat giữ trong tab (sessionStorage).
+============================================================ */
+const AI_CHIPS = [
+  'Tuần này bán thế nào? Nhận xét giúp tôi',
+  'Sản phẩm nào nên đẩy quảng cáo?',
+  'Viết caption Facebook cho sản phẩm mới nhất',
+  'Gợi ý chương trình khuyến mãi tháng này',
+  'Viết tin nhắn trả lời khách hỏi đổi size',
+  'Sản phẩm nào sắp hết hàng?'
+];
+let AI_MSGS = []; try{ AI_MSGS = JSON.parse(sessionStorage.getItem('dela_ai') || '[]'); }catch(e){}
+let AI_ON = null;
+function aiSave(){ try{ sessionStorage.setItem('dela_ai', JSON.stringify(AI_MSGS.slice(-30))); }catch(e){} }
+function aiMd(t){
+  let h = escHtml(t);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>');
+  h = h.replace(/^\s*[-•*]\s+(.+)$/gm, '<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, '<ul>$1</ul>');
+  h = h.replace(/<\/li>\n/g, '</li>').replace(/\n/g, '<br>');
+  return h;
+}
+function aiRender(){
+  const body = document.getElementById('aiBody');
+  if(AI_ON === false){
+    body.innerHTML = `<div class="ai-msg ai-bot"><b>Chưa gắn Claude cho web.</b><br>Cần một khoá Claude API (tạo ở console.anthropic.com → API Keys, nạp tiền trả theo lượng dùng). Gói Claude Pro/Max trên claude.ai không dùng được cho web. Gửi khoá cho người làm web để gắn vào Cloudflare.</div>`;
+    document.getElementById('aiChips').innerHTML = ''; return;
+  }
+  body.innerHTML = (AI_MSGS.length ? '' : `<div class="ai-msg ai-bot">Chào bạn 👋 Mình là trợ lý AI của Déla. Mình xem được danh sách sản phẩm và số liệu đơn hàng 60 ngày gần nhất (không xem tên/SĐT khách). Bạn cần mình giúp gì?</div>`)
+    + AI_MSGS.map((m,i)=> m.role==='user'
+      ? `<div class="ai-msg ai-me">${escHtml(m.content).replace(/\n/g,'<br>')}</div>`
+      : `<div class="ai-msg ai-bot">${aiMd(m.content)}<button class="ai-copy" onclick="aiCopy(${i})">Sao chép</button></div>`).join('')
+    + (aiBusy ? '<div class="ai-msg ai-bot ai-typing"><i></i><i></i><i></i></div>' : '');
+  body.scrollTop = body.scrollHeight;
+  document.getElementById('aiChips').innerHTML = AI_MSGS.length ? '' : AI_CHIPS.map(c=>`<button onclick="aiAsk(this.textContent)">${escHtml(c)}</button>`).join('');
+}
+async function aiToggle(open){
+  const p = document.getElementById('aiPanel');
+  const show = open === undefined ? !p.classList.contains('show') : open;
+  p.classList.toggle('show', show); p.setAttribute('aria-hidden', show ? 'false' : 'true');
+  document.getElementById('aiFab').classList.toggle('hide', show);
+  if(show){
+    if(AI_ON === null){ try{ const r = await fetch('/api/ai', {credentials:'same-origin'}); AI_ON = r.ok ? !!(await r.json()).enabled : false; }catch(e){ AI_ON = false; } }
+    aiRender(); setTimeout(()=> document.getElementById('aiText').focus(), 50);
+  }
+}
+let aiBusy = false;
+function aiAsk(t){ document.getElementById('aiText').value = t; aiSend(); }
+async function aiSend(){
+  const ta = document.getElementById('aiText'); const q = ta.value.trim();
+  if(!q || aiBusy || AI_ON === false) return;
+  AI_MSGS.push({role:'user', content:q}); ta.value = ''; aiBusy = true; aiRender();
+  document.getElementById('aiSendBtn').disabled = true;
+  try{
+    const r = await fetch('/api/ai', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({task:'chat', messages: AI_MSGS})});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error || 'Lỗi');
+    AI_MSGS.push({role:'assistant', content: j.reply || '(không có trả lời)'});
+  }catch(e){
+    AI_MSGS.pop(); ta.value = q; showToast('Trợ lý AI: ' + e.message);
+  }finally{ aiBusy = false; document.getElementById('aiSendBtn').disabled = false; aiSave(); aiRender(); }
+}
+function aiClear(){ AI_MSGS = []; aiSave(); aiRender(); }
+function aiCopy(i){ navigator.clipboard.writeText(AI_MSGS[i].content).then(()=> showToast('Đã sao chép')); }
+
+/* Ảnh sản phẩm -> data URL JPEG nhỏ (≤1024px) để gửi AI */
+function aiShrink(src){
+  return new Promise((res)=>{
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload = ()=>{
+      const k = Math.min(1, 1024 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      try{ res(c.toDataURL('image/jpeg', 0.82)); }catch(e){ res(null); }
+    };
+    img.onerror = ()=> res(null); img.src = src;
+  });
+}
+async function aiDescribe(btn){
+  const name = document.getElementById('fName').value.trim();
+  const srcs = imageItems.slice(0, 4).map(it=> it.previewSrc || it.url).filter(Boolean);
+  if(!name && !srcs.length){ showToast('Thêm ảnh hoặc tên sản phẩm trước để AI viết'); return; }
+  const d = document.getElementById('fDesc'), m = document.getElementById('fMaterial');
+  if((d.value.trim() || m.value.trim()) && !confirm('AI sẽ viết lại ô Mô tả và Chất liệu. Tiếp tục?')) return;
+  btn.disabled = true; const old = btn.textContent; btn.textContent = '⏳ AI đang xem ảnh…';
+  try{
+    const images = (await Promise.all(srcs.map(aiShrink))).filter(Boolean);
+    const r = await fetch('/api/ai', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({task:'describe', name, code: document.getElementById('fCode').value.trim(), images})});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error || 'Lỗi');
+    d.value = j.desc; m.value = j.material;
+    TR_PRODUCT.forEach(([vi,en])=> trProduct(document.getElementById(vi), document.getElementById(en)));
+    if(typeof pfUpdate === 'function') pfUpdate();
+    showToast('AI đã viết xong — đọc lại và sửa nếu cần');
+  }catch(e){ showToast('AI: ' + e.message); }
+  finally{ btn.disabled = false; btn.textContent = old; }
+}
 </script>
 </body>
 </html>

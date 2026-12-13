@@ -1,0 +1,8 @@
+{
+  "name": "dela-web",
+  "private": true,
+  "description": "Chỉ dùng để Cloudflare Pages Functions bundle thư viện Claude (functions/_lib/claude.js).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
