@@ -564,3 +564,17 @@ body{background:var(--a-bg); color:var(--a-ink); font-family:'Inter',sans-serif;
 #iePrompt{width:100%; box-sizing:border-box; border:1px solid var(--a-line,#e5e5e5); border-radius:12px; padding:10px 12px; font:inherit; font-size:13.5px; resize:vertical;}
 .ie-actions{display:flex; gap:8px; margin-top:12px; align-items:center;}
 @media (max-width:640px){ .ie-imgs{grid-template-columns:1fr;} .ie-imgs img,.ie-ph{height:34vh;} }
+
+/* ---- Mục Chỉnh ảnh ---- */
+.ph-drop{display:flex; flex-direction:column; align-items:center; gap:6px; padding:40px 20px !important; text-align:center; cursor:pointer;}
+.ph-drop-ic{font-size:34px;}
+.ph-drop small{color:var(--a-ink-soft); font-size:12px;}
+.ph-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px;}
+.ph-item{background:var(--a-surface); border:1px solid var(--a-line); border-radius:var(--a-radius); overflow:hidden; display:flex; flex-direction:column;}
+.ph-item img{width:100%; aspect-ratio:3/4; object-fit:cover; background:#eee; display:block;}
+.ph-meta{display:flex; justify-content:space-between; gap:8px; padding:10px 12px 4px; font-size:13px;}
+.ph-meta b{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ph-meta span{flex:none; font-size:11.5px; color:var(--a-ink-soft);} .ph-meta span.ok{color:#1d8a4a; font-weight:600;}
+.ph-acts{display:flex; gap:6px; padding:8px 12px 12px;}
+.ph-acts .a-btn{padding:7px 10px; font-size:12.5px;}
+.ph-acts .a-btn-primary{flex:1;}
