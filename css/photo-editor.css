@@ -1,0 +1,53 @@
+/* ============ TRÌNH CHỈNH ẢNH (js/photo-editor.js) ============ */
+.pe-root{position:fixed; inset:0; z-index:2000; display:none; flex-direction:column; background:#18161d; color:#eee; font-family:inherit;}
+.pe-root.show{display:flex;}
+.pe-root button{font:inherit; cursor:pointer;}
+.pe-root button:disabled{opacity:.35; cursor:default;}
+.pe-top{display:flex; align-items:center; gap:8px; padding:10px 14px; background:#211e28; border-bottom:1px solid #2f2b38; flex-wrap:wrap;}
+.pe-top > b{font-size:15px; margin-right:10px;}
+.pe-ic{width:34px; height:34px; border-radius:8px; border:1px solid #3a3545; background:#2a2633; color:#fff; font-size:16px;}
+.pe-ghost{padding:8px 12px; border-radius:8px; border:1px solid #3a3545; background:#2a2633; color:#eee; font-size:13px;}
+.pe-ghost:hover,.pe-ic:hover{background:#353041;}
+.pe-save{padding:9px 18px; border-radius:8px; border:0; background:linear-gradient(135deg,#9A55FF,#DA8CFF); color:#fff; font-weight:600; font-size:14px;}
+.pe-zoom{display:inline-flex; align-items:center; gap:6px; margin-left:8px;}
+.pe-zoom > span{min-width:46px; text-align:center; font-size:12.5px; color:#bbb;}
+.pe-main{flex:1; display:flex; min-height:0;}
+.pe-side{width:280px; flex:none; overflow:auto; background:#211e28; border-right:1px solid #2f2b38; padding:14px;}
+.pe-tabs{display:grid; gap:6px; margin-bottom:16px;}
+.pe-tabs button{text-align:left; padding:11px 12px; border-radius:10px; border:1px solid transparent; background:#2a2633; color:#ddd; font-size:13.5px; font-weight:600;}
+.pe-tabs button.active{background:rgba(154,85,255,.22); border-color:#9A55FF; color:#fff;}
+.pe-pane{display:none;} .pe-pane.active{display:block;}
+.pe-hint{font-size:12.5px; line-height:1.5; color:#aaa; margin:0 0 12px;}
+.pe-lbl{display:flex; justify-content:space-between; font-size:12.5px; color:#ccc; margin:12px 0 6px; font-weight:600;}
+.pe-lbl span{color:#9A55FF;}
+.pe-pane input[type=range]{width:100%; accent-color:#9A55FF;}
+.pe-row{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0;}
+.pe-primary{width:100%; margin-top:10px; padding:11px; border-radius:10px; border:0; background:#9A55FF; color:#fff; font-weight:600; font-size:14px;}
+.pe-primary:hover{background:#8a45ef;}
+.pe-status{font-size:12px; color:#8fd19e; margin:10px 0 0; min-height:1em;}
+.pe-chips{display:flex; flex-wrap:wrap; gap:6px;}
+.pe-chips button{padding:6px 10px; border-radius:99px; border:1px solid #3a3545; background:#2a2633; color:#ddd; font-size:12px;}
+.pe-chips button.active{background:#9A55FF; border-color:#9A55FF; color:#fff;}
+.pe-stage{flex:1; position:relative; overflow:auto; display:flex; background:#121016 repeating-conic-gradient(#1a1820 0 25%, #141218 0 50%) 0 0/24px 24px;}
+.pe-wrap{position:relative; margin:auto; flex:none; box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.pe-wrap canvas{position:absolute; left:0; top:0; display:block;}
+.pe-mask{opacity:.45;}
+.pe-stage.pe-brush .pe-mask{cursor:none;}
+.pe-cursor{position:absolute; pointer-events:none; border:2px solid #fff; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 1px rgba(0,0,0,.6);}
+.pe-crop{position:absolute; border:2px solid #fff; box-shadow:0 0 0 9999px rgba(0,0,0,.55); cursor:move; touch-action:none;}
+.pe-crop::before,.pe-crop::after{content:''; position:absolute; inset:0; pointer-events:none; border:1px solid rgba(255,255,255,.35);}
+.pe-crop::before{left:33.33%; right:33.33%; border-top:0; border-bottom:0;}
+.pe-crop::after{top:33.33%; bottom:33.33%; border-left:0; border-right:0;}
+.pe-crop i{position:absolute; width:16px; height:16px; background:#fff; border-radius:3px;}
+.pe-crop i[data-h=nw]{left:-8px; top:-8px; cursor:nwse-resize;} .pe-crop i[data-h=ne]{right:-8px; top:-8px; cursor:nesw-resize;}
+.pe-crop i[data-h=sw]{left:-8px; bottom:-8px; cursor:nesw-resize;} .pe-crop i[data-h=se]{right:-8px; bottom:-8px; cursor:nwse-resize;}
+.pe-busy{position:absolute; inset:0; display:grid; place-items:center; background:rgba(10,8,14,.6); z-index:5;}
+.pe-busy > div{display:flex; align-items:center; gap:12px; padding:16px 22px; border-radius:12px; background:#2a2633; font-size:14px;}
+.pe-spin{width:20px; height:20px; border-radius:50%; border:3px solid #5b4b7a; border-top-color:#DA8CFF; animation:peSpin .8s linear infinite;}
+@keyframes peSpin{to{transform:rotate(360deg);}}
+@media (max-width:760px){
+  .pe-main{flex-direction:column-reverse;}
+  .pe-side{width:auto; max-height:42vh; border-right:0; border-top:1px solid #2f2b38;}
+  .pe-tabs{grid-template-columns:repeat(3,1fr);} .pe-tabs button{text-align:center; padding:9px 4px; font-size:12px;}
+  .pe-zoom{display:none;}
+}
