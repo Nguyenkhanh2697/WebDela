@@ -56,3 +56,21 @@ html.dark .card .card-info .card-wish:not(.active) .heart-lottie{filter:invert(1
   .card .card-info .card-wish{top:2px !important; right:0 !important; width:38px !important; height:38px !important;}
   .card .card-info h3, .card .card-info .card-tag{padding-right:32px;}
 }
+
+/* 8 — Logo header: thi thoảng có vệt ánh kim trắng lướt qua (chỉ trong nét chữ, nhờ mask theo file logo). */
+header.site .logo{position:relative;}
+header.site .logo::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  -webkit-mask:url(../images/logo-dela.png) center/100% 100% no-repeat;
+          mask:url(../images/logo-dela.png) center/100% 100% no-repeat;
+  background:linear-gradient(105deg, transparent 38%, rgba(235,240,247,.55) 45%, #fff 50%, rgba(220,226,235,.6) 55%, transparent 62%) no-repeat;
+  background-size:300% 100%; background-position:120% 0;
+  animation:logoGleam 7s ease-in-out 2.4s infinite;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.6));
+}
+@keyframes logoGleam{
+  0%{background-position:120% 0;}
+  22%{background-position:-20% 0;}
+  100%{background-position:-20% 0;}
+}
+@media (prefers-reduced-motion:reduce){ header.site .logo::after{animation:none; display:none;} }
