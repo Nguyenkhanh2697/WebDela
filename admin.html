@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132044">
-<link rel="stylesheet" href="css/admin.css?v=202612132044">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132044">
-<link rel="stylesheet" href="css/toast.css?v=202612132044">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132044">
+<link rel="stylesheet" href="css/loader.css?v=202612132101">
+<link rel="stylesheet" href="css/admin.css?v=202612132101">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612132101">
+<link rel="stylesheet" href="css/toast.css?v=202612132101">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612132101">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132044"></script>
-<script src="js/api.js?v=202612132044"></script>
+<script src="js/toast.js?v=202612132101"></script>
+<script src="js/api.js?v=202612132101"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -55,7 +55,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132044"></script>
+<script src="js/loader.js?v=202612132101"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -615,7 +615,7 @@
         <div class="hc-toolbar">
           <div class="hc-toolbar-text">
             <h3>Sửa chữ trên web</h3>
-            <p>Bấm mở một mục → sửa chữ trong ô → bấm <b>Lưu thay đổi</b>. Ô để trống = giữ chữ đang hiện.</p>
+            <p>Gõ chữ mới vào ô rồi bấm <b>Lưu thay đổi</b>. Ô để trống = giữ nguyên. Banner &amp; ảnh trang chủ sửa ở mục <b>Trang chủ</b>.</p>
           </div>
           <div class="hc-toolbar-actions">
             <span class="hc-dirty-badge" id="txDirtyBadge">● Chưa lưu</span>
@@ -628,8 +628,7 @@
         </div>
         <div class="tx-pane active" id="txPaneWords">
           <div class="tx-search">
-            <input id="txSearch" placeholder="🔍 Gõ chữ đang thấy trên web để tìm, vd: miễn phí ship" oninput="renderTextRows()">
-            <label class="tx-only"><input type="checkbox" id="txOnlyChanged" onchange="renderTextRows()"> Chỉ chữ đã sửa</label>
+            <input id="txSearch" placeholder="🔍 Không thấy chữ cần sửa? Gõ chữ đang thấy trên web để tìm" oninput="renderTextRows()">
             <label class="tx-only"><input type="checkbox" id="txShowEn" onchange="renderTextRows()"> Sửa cả tiếng Anh</label>
           </div>
           <div class="tx-list" id="txList"><div class="a-empty">Đang tải…</div></div>
@@ -3460,23 +3459,14 @@ function txVal(lang, key){
   return k in TX.edits ? TX.edits[k] : (TX.content[k] || '');
 }
 const TX_CART_KEYS = ['cart_title','cart_empty','cart_subtotal','cart_submit','pd_add_cart','pd_buy_now','pd_buy_now_short'];
-/* Nhóm chữ theo vị trí trên web (theo tiền tố của key) cho dễ tìm */
-const TX_GROUPS = [
-  ['🔝 Đầu trang, menu & thanh thông báo', ['nav','hotline','announce','mega','mnav','tt','bottom','search']],
-  ['🎁 Popup & nhãn ưu đãi', ['promo']],
-  ['🏠 Trang chủ', ['hero','hero2','hero3','split','section','tab','shelf','autoscroll','cat','lv','fest','home','trust','brand','xmas']],
-  ['🛍️ Danh sách sản phẩm & bộ lọc', ['coll','breadcrumb','filter','sort','results','no','badge','quick','quickview','wishlist']],
-  ['👗 Trang chi tiết sản phẩm', ['pd','size','sg','review','voucher','fb','fbod','qb']],
-  ['🧾 Giỏ hàng, đặt hàng & cảm ơn', ['cart','order','quickbuy','ty']],
-  ['📎 Chân trang & trang chính sách', ['footer','privacy','shipping','return','terms']],
-  ['💬 Thông báo nhỏ hiện lên', ['toast']],
+/* Chỉ những chữ chính khách hay thấy (trang chủ đã có mục "Trang chủ" riêng) */
+const TX_MAIN = [
+  ['🎁 Popup ưu đãi', [['promo_popup_head','Dòng tiêu đề'],['promo_popup_pct','Ô ưu đãi 1'],['promo_popup_ship','Ô ưu đãi 2'],['promo_popup_cta','Nút bấm'],['promo_tab','Nhãn nổi góc màn hình']]],
+  ['🛒 Nút mua hàng (trang sản phẩm)', [['pd_buy_now','Nút mua chính'],['pd_add_cart','Nút thêm vào giỏ'],['pd_call_order','Nút gọi điện'],['pd_ask_fb','Nút nhắn Facebook']]],
+  ['🧾 Giỏ hàng & đặt hàng', [['cart_title','Tiêu đề giỏ hàng'],['cart_submit','Nút gửi trong giỏ'],['order_title','Tiêu đề form đặt hàng'],['ty_eyebrow','Dòng báo đã đặt xong']]],
+  ['📎 Chân trang', [['footer_about_title','Tiêu đề giới thiệu'],['footer_about_desc','Đoạn giới thiệu shop']]],
 ];
-function txGroupOf(key){
-  const p = key.split('_')[0];
-  const i = TX_GROUPS.findIndex(g=> g[1].includes(p));
-  return i < 0 ? TX_GROUPS.length : i;
-}
-function txRowHTML(key, showEn){
+function txRowHTML(key, showEn, label){
   const field = (lang) => {
     const def = (TX.defaults[lang]||{})[key] || '', v = txVal(lang, key), long = def.length > 60;
     const ph = lang==='vi' ? 'Nhập chữ mới…' : 'English text…';
@@ -3486,6 +3476,7 @@ function txRowHTML(key, showEn){
   const cur = txStrip(TX.defaults.vi[key] || '').trim() || '(trống)';
   const curEn = txStrip((TX.defaults.en||{})[key] || '').trim();
   return `<div class="tx-row${txVal('vi',key)||txVal('en',key)?' is-changed':''}" title="${escHtml(key)}">
+      ${label ? `<div class="tx-label">${escHtml(label)}</div>` : ''}
       <div class="tx-cur"><span>Đang hiện</span>${escHtml(cur)}</div>
       <div class="tx-fields${showEn?'':' one'}"><label>${field('vi')}</label>${showEn?`<label><span>EN</span>${field('en')}</label>`:''}</div>
       ${showEn && curEn ? `<div class="tx-cur-en">EN đang hiện: ${escHtml(curEn)}</div>` : ''}
@@ -3503,26 +3494,25 @@ function txCartHint(){
 function renderTextRows(){
   if(!TX) return;
   const q = document.getElementById('txSearch').value.trim().toLowerCase();
-  const only = document.getElementById('txOnlyChanged').checked;
   const showEn = document.getElementById('txShowEn').checked;
-  const buckets = TX_GROUPS.map(()=>[]).concat([[]]);
-  let total = 0;
+  const box = document.getElementById('txList');
+  if(!q){
+    box.innerHTML = TX_MAIN.map(([title, items])=>`
+      <div class="tx-sec"><h4>${title}</h4>
+        <div class="tx-group-body">${items.filter(([k])=> typeof TX.defaults.vi[k]==='string').map(([k,l])=>txRowHTML(k, showEn, l)).join('')}</div>
+      </div>`).join('');
+    return;
+  }
+  const keys = [];
   for(const key of Object.keys(TX.defaults.vi)){
     const dvi = TX.defaults.vi[key], den = (TX.defaults.en||{})[key] || '';
     if(typeof dvi !== 'string') continue;
-    const vi = txVal('vi', key), en = txVal('en', key);
-    if(only && !vi && !en) continue;
-    if(q && !(key+' '+txStrip(dvi)+' '+txStrip(den)+' '+vi+' '+en).toLowerCase().includes(q)) continue;
-    buckets[txGroupOf(key)].push(key); total++;
+    if((key+' '+txStrip(dvi)+' '+txStrip(den)+' '+txVal('vi',key)+' '+txVal('en',key)).toLowerCase().includes(q)) keys.push(key);
+    if(keys.length >= 30) break;
   }
-  const filtering = !!q || only;
-  const names = TX_GROUPS.map(g=>g[0]).concat(['⚙️ Khác']);
-  const html = buckets.map((keys, i)=> !keys.length ? '' : `
-    <details class="tx-group"${filtering ? ' open' : ''}>
-      <summary>${names[i]} <em>${keys.length} chữ</em></summary>
-      <div class="tx-group-body">${keys.map(k=>txRowHTML(k, showEn)).join('')}</div>
-    </details>`).join('');
-  document.getElementById('txList').innerHTML = total ? html : '<div class="a-empty">Không tìm thấy chữ nào. Thử gõ ngắn hơn.</div>';
+  box.innerHTML = keys.length
+    ? `<div class="tx-sec"><h4>Kết quả tìm “${escHtml(q)}”</h4><div class="tx-group-body">${keys.map(k=>txRowHTML(k, showEn)).join('')}</div></div>`
+    : '<div class="a-empty">Không tìm thấy. Thử gõ ngắn hơn.</div>';
 }
 function txEdit(el){ TX.edits[el.dataset.k] = el.value; el.closest('.tx-row').classList.add('is-changed'); txMarkDirty(); }
 function renderPageEditor(){

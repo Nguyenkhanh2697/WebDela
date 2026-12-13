@@ -510,3 +510,6 @@ body{background:var(--a-bg); color:var(--a-ink); font-family:'Inter',sans-serif;
   .sp-body,.sp-preview,.sp-note{margin-left:0; padding-left:20px;} .sp-preview{margin:0 20px;} .sp-note{margin:12px 20px 20px;}
   .sp-radios{grid-template-columns:1fr;}
 }
+.tx-sec{background:var(--a-surface); border:1px solid var(--a-line); border-radius:var(--a-radius); padding:16px 4px 4px;}
+.tx-sec > h4{margin:0 0 12px; padding:0 16px; font-size:15px;}
+.tx-label{font-weight:600; font-size:13px; margin-bottom:4px;}
