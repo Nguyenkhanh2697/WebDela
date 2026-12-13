@@ -128,3 +128,27 @@ html.dark .pp-media{background:#2C2A27; color:#EDEBE6;}
   .pp-d{stroke-dashoffset:0; animation:none !important;}
   .pp-fabric, .pp-measure{opacity:1; animation:none !important;}
 }
+
+/* ============ Khối ưu đãi mới: nhãn khung mảnh + tiêu đề + 2 ô "5%" và "Miễn phí vận chuyển" ============ */
+.pp-eyebrow{display:inline-flex; align-self:flex-start; gap:0; margin:22px 0 14px; padding:7px 12px 6px; border:1px solid var(--line);
+  font-size:9.5px; letter-spacing:.26em; color:var(--ink);}
+.pp-eyebrow::before{display:none;}
+.pp-head{margin:0 0 16px; font-family:'Playfair Display',serif; font-weight:500; font-size:26px; line-height:1.2; letter-spacing:.01em; color:var(--ink);}
+.pp-offers{display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; margin:0 0 16px; border:1px solid var(--ink);}
+.pp-offer{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:18px 10px 16px; text-align:center;}
+.pp-offer span{font-size:9.5px; font-weight:500; letter-spacing:.2em; line-height:1.5; text-transform:uppercase; color:var(--ink-soft);}
+.pp-offer-big{font-family:'Playfair Display',serif; font-weight:500; font-size:40px; line-height:1; color:var(--ink); letter-spacing:-.01em;}
+.pp-offer-ico{width:40px; height:40px; color:var(--ink);}
+.pp-plus{display:block; width:1px; background:var(--line); position:relative; font-style:normal; font-size:0;}
+.pp-plus::after{content:'+'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%;
+  background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; font:400 14px/1 'Inter',sans-serif; color:var(--ink);}
+.pp-body .promo-popup-text{font-size:12.5px;}
+@media (max-width:640px){
+  .pp-eyebrow{margin:14px 0 10px;}
+  .pp-head{font-size:21px; margin-bottom:12px;}
+  .pp-offer{padding:14px 8px 12px; gap:6px;}
+  .pp-offer-big{font-size:32px;} .pp-offer-ico{width:32px; height:32px;}
+  .pp-offer span{font-size:8.5px; letter-spacing:.16em;}
+}
+html.dark .pp-plus::after{background:var(--card, #1E1C1A);}
+.promo-popup.show .pp-body > :nth-child(7){transition-delay:.42s}
