@@ -57,7 +57,7 @@ html.dark .card .card-info .card-wish:not(.active) .heart-lottie{filter:invert(1
   .card .card-info h3, .card .card-info .card-tag{padding-right:32px;}
 }
 
-/* 8 — Logo header màu bạc ánh kim (dải sáng/tối chéo như kim loại) + thi thoảng có vệt sáng chạy chéo qua.
+/* 8 — Logo header màu vàng ánh kim (dải sáng/tối chéo như kim loại) + thi thoảng có vệt sáng chạy chéo qua.
    ::before = lớp bạc, ::after = vệt sáng; cả hai mask theo đúng file logo nên chỉ nằm trong nét chữ.
    Ảnh logo thật vẫn nằm dưới (làm bóng đổ). Khi loader đang cho logo bay (ảnh opacity 0) thì ẩn luôn lớp bạc. */
 header.site .logo{position:relative;}
@@ -68,24 +68,24 @@ header.site .logo::after{
           mask:url(../images/logo-dela.png) center/100% 100% no-repeat;
   transition:opacity .45s ease;
 }
-/* nền trắng (header đặc): bạc đậm để vẫn đọc rõ */
+/* nền trắng (header đặc): vàng ánh kim đậm để vẫn đọc rõ */
 header.site .logo::before{
-  background:linear-gradient(120deg, #3d4248 0%, #8d939b 18%, #d5d9de 30%, #6b7078 44%, #b9bec5 58%, #555a61 72%, #a4aab2 86%, #3f444a 100%);
+  background:linear-gradient(120deg, #7a5a14 0%, #b8892b 16%, #f3d98b 30%, #a87a22 44%, #e6c56a 58%, #8c6519 72%, #d9b45a 86%, #6e500f 100%);
 }
-/* trên banner / dark mode: bạc sáng */
+/* trên banner / dark mode: vàng sáng */
 html.hdr-clear header.site .logo::before,
 html.dark header.site .logo::before{
-  background:linear-gradient(120deg, #9aa0a8 0%, #f3f5f7 18%, #ffffff 28%, #b7bcc3 44%, #eef0f3 58%, #a2a8b0 72%, #f7f8fa 86%, #c3c8ce 100%);
+  background:linear-gradient(120deg, #c9a24a 0%, #f7e3a1 18%, #fff4cf 28%, #d4ad55 44%, #f5dc8f 58%, #bf9640 72%, #fbecb8 86%, #caa24e 100%);
 }
 /* vệt sáng chạy chéo */
 header.site .logo::after{
-  background:linear-gradient(120deg, transparent 40%, rgba(255,255,255,.35) 46%, #fff 50%, rgba(255,255,255,.35) 54%, transparent 60%) no-repeat;
+  background:linear-gradient(120deg, transparent 40%, rgba(255,248,220,.4) 46%, #fffbe8 50%, rgba(255,248,220,.4) 54%, transparent 60%) no-repeat;
   background-size:300% 100%; background-position:120% 0;
-  animation:logoGleam 6s ease-in-out 2.4s infinite;
+  animation:logoGleam 3.2s ease-in-out 2.4s infinite;
 }
 @keyframes logoGleam{
   0%{background-position:120% 0;}
-  25%{background-position:-20% 0;}
+  40%{background-position:-20% 0;}
   100%{background-position:-20% 0;}
 }
 header.site .logo:has(.logo-img[style*="opacity: 0"])::before,
