@@ -16,6 +16,14 @@ const CONFIG = {
   orderMode: 'form'
 };
 if(CONFIG.orderMode === 'chat') document.documentElement.classList.add('order-chat');
+// Ưu đãi "mua từ 3 sản phẩm: miễn phí vận chuyển" (popup ưu đãi, js/i18n.js promo_*) — tính theo
+// TỔNG SỐ LƯỢNG trong đơn. Đổi số dưới nếu đổi điều kiện; đặt 0 để tắt freeship.
+CONFIG.freeShipMinQty = 3;
+function shipFeeFor(items){
+  const qty = (items || []).reduce((s,l)=>s + (Number(l && l.qty) || 0), 0);
+  return CONFIG.freeShipMinQty && qty >= CONFIG.freeShipMinQty ? 0 : CONFIG.shippingFee;
+}
+function fmtShip(fee){ return fee ? fmtVND(fee) : (currentLang==='en' ? 'Free' : 'Miễn phí'); }
 // Nút hotline đã bỏ khỏi header (cả desktop lẫn mobile) theo yêu cầu — không còn phần tử nào
 // để gán số điện thoại vào nữa. Giữ nguyên CONFIG.hotline (vẫn có thể dùng ở chỗ khác sau này
 // nếu cần, ví dụ trong tin nhắn đặt hàng) nhưng bỏ hẳn đoạn gán DOM gây lỗi "phần tử không tồn

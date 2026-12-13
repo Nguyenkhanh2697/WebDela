@@ -36,7 +36,7 @@ function showThankYou(order){
         </div>
         <div class="ty-receipt-item ty-receipt-item-sum">
           <div>${t('order_shipping')}</div>
-          <div class="mono">${fmtVND(order.shippingFee||0)}</div>
+          <div class="mono">${fmtShip(order.shippingFee||0)}</div>
         </div>
       `;
       set('tyReceiptTotalLabel', t('order_total'));
@@ -72,7 +72,8 @@ function showThankYou(order){
    sửa 1 chỗ, đồng bộ cả 2 nơi, không phải chỉnh trùng lặp. */
 function orderReviewHTML(items){
   const subtotal = items.reduce((s,l)=>s+findProduct(l.pid).price*l.qty,0);
-  const total = subtotal + CONFIG.shippingFee;
+  const ship = shipFeeFor(items);
+  const total = subtotal + ship;
   return `<div class="order-review">
     <div class="order-review-items">
       ${items.map(l=>{
@@ -89,7 +90,7 @@ function orderReviewHTML(items){
       }).join('')}
     </div>
     <div class="ln"><span>${t('order_subtotal')}</span><span class="mono">${fmtVND(subtotal)}</span></div>
-    <div class="ln"><span>${t('order_shipping')}</span><span class="mono">${fmtVND(CONFIG.shippingFee)}</span></div>
+    <div class="ln"><span>${t('order_shipping')}</span><span class="mono">${fmtShip(ship)}</span></div>
     <div class="ln" style="border-top:1px solid var(--line); padding-top:8px; margin-top:6px;"><b>${t('order_total')}</b><b class="mono" style="font-size:16px;">${fmtVND(total)}</b></div>
   </div>`;
 }
@@ -131,7 +132,7 @@ function openOrderForm(mode){
     showToast(t('toast_size_required')); return;
   }
   const subtotal = items.reduce((s,l)=>s+findProduct(l.pid).price*l.qty,0);
-  const total = subtotal + CONFIG.shippingFee;
+  const total = subtotal + shipFeeFor(items);
   document.getElementById('orderFormBody').innerHTML = `
     <h3 style="font-weight:400; text-transform:uppercase; letter-spacing:.08em; font-size:15px; margin-top:0;">${t('order_title')}</h3>
     ${orderReviewHTML(items)}
@@ -215,7 +216,8 @@ function submitOrder(subtotal){
   const orderNo = 'DL'+Math.floor(100000+Math.random()*900000);
   const now = new Date();
   const timeStr = now.toLocaleString('vi-VN');
-  const total = subtotal + CONFIG.shippingFee;
+  const ship = shipFeeFor(items);   // đơn từ CONFIG.freeShipMinQty sản phẩm → 0đ
+  const total = subtotal + ship;
 
   const colVi = {order:'Mã đơn', time:'Thời gian', product:'Sản phẩm', color:'Màu', size:'Size', qty:'Số lượng', unitPrice:'Đơn giá', total:'Thành tiền', customer:'Khách hàng', phone:'Số điện thoại', address:'Địa chỉ', note:'Ghi chú'};
   const colEn = {order:'Order No', time:'Date/Time', product:'Product', color:'Color', size:'Size', qty:'Qty', unitPrice:'Unit Price', total:'Total', customer:'Customer', phone:'Phone', address:'Address', note:'Note'};
@@ -264,7 +266,7 @@ function submitOrder(subtotal){
       }; 
     }),
     subtotal,
-    shippingFee: CONFIG.shippingFee,
+    shippingFee: ship,
     total,
     lang: currentLang,
     // Gắn kèm UTM từ link quảng cáo (nếu có, xem js/utm.js) — để biết đúng đơn này ra từ
@@ -305,7 +307,7 @@ function submitOrder(subtotal){
         showThankYou({
           orderNo,
           subtotal,
-          shippingFee: CONFIG.shippingFee,
+          shippingFee: ship,
           items: items.map(l=>{
             const p = findProduct(l.pid);
             return {name: productName(p), color: colorName(l.color), size: l.size, qty: l.qty, price: p.price};
@@ -328,8 +330,8 @@ function submitOrder(subtotal){
 
   const itemsText = items.map(l=>{ const p=findProduct(l.pid); return `${productName(p)} (${colorName(l.color)}/${l.size}) x${l.qty}`; }).join(', ');
   const message = currentLang==='en'
-    ? `Hello ${CONFIG.shopName}, I'd like to order: ${itemsText}. Subtotal: ${fmtVND(subtotal)} + Shipping: ${fmtVND(CONFIG.shippingFee)} = Total: ${fmtVND(total)}. Order No: ${orderNo}. Recipient: ${name} - ${phone}. Address: ${address}.${note?' Note: '+note:''}`
-    : `Xin chào ${CONFIG.shopName}, tôi muốn đặt: ${itemsText}. Tạm tính: ${fmtVND(subtotal)} + Phí ship: ${fmtVND(CONFIG.shippingFee)} = Tổng cộng: ${fmtVND(total)}. Mã đơn: ${orderNo}. Người nhận: ${name} - ${phone}. Địa chỉ: ${address}.${note?' Ghi chú: '+note:''}`;
+    ? `Hello ${CONFIG.shopName}, I'd like to order: ${itemsText}. Subtotal: ${fmtVND(subtotal)} + Shipping: ${fmtShip(ship)} = Total: ${fmtVND(total)}. Order No: ${orderNo}. Recipient: ${name} - ${phone}. Address: ${address}.${note?' Note: '+note:''}`
+    : `Xin chào ${CONFIG.shopName}, tôi muốn đặt: ${itemsText}. Tạm tính: ${fmtVND(subtotal)} + Phí ship: ${fmtShip(ship)} = Tổng cộng: ${fmtVND(total)}. Mã đơn: ${orderNo}. Người nhận: ${name} - ${phone}. Địa chỉ: ${address}.${note?' Ghi chú: '+note:''}`;
   window._pendingMessage = message;
 
   if(orderFormMode==='cart'){ cart = []; updateCounts(); }

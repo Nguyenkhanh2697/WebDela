@@ -183,3 +183,9 @@ html.dark .pp-plus::after{background:var(--card, #1E1C1A);}
 .pp-body .promo-popup-text, .pp-perks, .pp-art .pp-t, .pp-caption{display:none !important;}
 .pp-offers{margin-bottom:26px;}
 @media (max-width:640px){ .pp-offers{margin-bottom:20px;} }
+
+/* Dấu "+" nhỏ (không khung) giữa 2 ưu đãi → đọc ra là được CẢ HAI */
+.pp-plus{width:auto; background:none; font:300 22px/1 'Inter',sans-serif; color:var(--ink-soft); display:flex; align-items:center; padding:0 4px;}
+.pp-offer + .pp-plus + .pp-offer{padding-left:22px;}
+.pp-offer{padding-right:22px;}
+@media (max-width:640px){ .pp-plus{font-size:18px;} .pp-offer{padding-right:16px;} .pp-offer + .pp-plus + .pp-offer{padding-left:16px;} }
