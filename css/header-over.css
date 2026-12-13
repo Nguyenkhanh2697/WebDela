@@ -36,8 +36,5 @@ html.hdr-home .hf-mark{top:calc(50% + var(--hdr-row-h, 64px) / 2);}
 /* Thanh chữ chạy trên cùng cũng nằm đè lên banner, trong suốt chữ trắng → cả cụm đầu trang
    hoà vào banner thành 1 khối (nền tối mờ nối liền với lớp mờ sau header). */
 .announce{transition:background-color .35s ease, color .35s ease, border-color .35s ease;}
-html.hdr-home .announce{z-index:61;}
-html.hdr-clear .announce{background:rgba(0,0,0,.32); color:#fff; border-bottom-color:transparent;}
-html.hdr-clear .announce-close{color:#fff; opacity:.7;}
 /* Tim Lottie trong header (ảnh vẽ sẵn màu đen) → đảo thành trắng khi menu trong suốt */
 html.hdr-clear header.site .icon-btn.js-heart:not(.active) .heart-lottie--page{filter:brightness(0) invert(1);}

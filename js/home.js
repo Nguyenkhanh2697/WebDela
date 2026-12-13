@@ -11,7 +11,7 @@ function initAnnounceRotator(){
   const track = document.getElementById('announceTrack');
   if(!track || track.dataset.marquee) return;
   const slides = [...track.querySelectorAll('.announce-slide')];
-  if(!slides.length) return;
+  if(slides.length < 2) return; // 1 câu duy nhất → đứng yên, không chạy chữ
   track.dataset.marquee = '1';
   const group = document.createElement('div'); group.className = 'announce-group';
   slides.forEach(s => { s.classList.add('active'); group.appendChild(s); });

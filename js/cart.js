@@ -28,10 +28,11 @@ function changeCartQty(i, delta){ cart[i].qty=Math.max(1,cart[i].qty+delta); upd
 function removeCartLine(i){ cart.splice(i,1); updateCounts(); renderCartDrawer(); }
 function updateCounts(){
   const cartTotal = cart.reduce((s,l)=>s+l.qty,0);
-  document.getElementById('cartCount').textContent = cartTotal;
-  const stickyCartCount = document.getElementById('stickyCartCount');
-  if(stickyCartCount) stickyCartCount.textContent = cartTotal; // icon giỏ hàng ở thanh sticky (trang chi tiết sản phẩm)
-  document.getElementById('wishCount').textContent = wishlist.length;
+  // Số = 0 thì ẩn hẳn chấm số (class is-zero) — hiện "0" trông rối và kém chuyên nghiệp
+  const setBadge = (el, n)=>{ if(!el) return; el.textContent = n; el.classList.toggle('is-zero', !n); };
+  setBadge(document.getElementById('cartCount'), cartTotal);
+  setBadge(document.getElementById('stickyCartCount'), cartTotal); // icon giỏ hàng ở thanh sticky (trang chi tiết sản phẩm)
+  setBadge(document.getElementById('wishCount'), wishlist.length);
   const mnavWish = document.getElementById('mnavWishCount');
   if(mnavWish) mnavWish.textContent = wishlist.length ? String(wishlist.length) : ''; // số yêu thích ở chân menu mobile
   // Tim ở header: đầy khi có ít nhất 1 sản phẩm yêu thích (js/heart-lottie.js phát animation)

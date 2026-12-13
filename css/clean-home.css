@@ -1,0 +1,43 @@
+/* ============ TRANG CHỦ GỌN — tối giản kiểu nhà mốt ============
+   1) Ẩn số "0" trên tim/giỏ   2) Thanh trên cùng: nền đen, 1 câu viết hoa đứng yên
+   3) Menu mobile: ☰ trái · logo giữa · tìm kiếm + giỏ phải (Yêu thích chuyển vào menu ☰),
+      bỏ trang trí Noel trên icon   4) Banner: chỉ tiêu đề + 1 nút viền
+   5) Tab "Giảm 5%" chỉ hiện khi đã cuộn qua banner (class past-hero, js/header-over.js) */
+
+/* 1 */
+.badge-count.is-zero{display:none !important;}
+.mnav-wish-count:empty{display:none;}
+.mnav-wish-count{font-size:.85em; opacity:.6;}
+
+/* 2 */
+.announce, html.dark .announce, html.hdr-clear .announce{background:#000 !important; color:#fff !important; border-bottom:0 !important;}
+.announce{height:40px; padding:0 16px !important; display:flex; align-items:center; justify-content:center;}
+.announce-track{width:100%; height:auto;}
+.announce-slide{position:static !important; display:block; opacity:1 !important; transform:none !important; color:inherit; text-align:center;
+  font:500 11px/1 'Inter',sans-serif; letter-spacing:.26em; text-transform:uppercase;}
+.announce-close{display:none !important;}
+@media (max-width:720px){ .announce{height:36px;} .announce-slide{font-size:10px; letter-spacing:.2em;} }
+@media (max-width:360px){ .announce-slide{letter-spacing:.12em;} }
+
+/* 3 — bỏ xe tuần lộc trên kính lúp + mũ Noel trên ☰ (Noel trong menu ☰ vẫn giữ) */
+header.site .icon-btn[onclick*="openSearch"]::before, header.site .hamburger-btn::before{display:none !important;}
+@media (max-width:900px){
+  header.site .header-row{padding:10px 12px;}
+  header.site .logo{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);}
+  header.site .logo-img{height:24px;}
+  header.site .icons{flex:1; margin-left:0; gap:6px; justify-content:flex-end;}
+  header.site .hamburger-btn{order:-1; margin-right:auto; margin-left:-8px;}
+  header.site .icon-btn.js-heart{display:none;}
+  header.site .icon-btn{padding:10px;}
+}
+
+/* 4 */
+.hf .hf-mark, .hf .hf-top, .hf .hero-eyebrow{display:none !important;}
+.hf .hero-links #heroLink1, .hf .hero-links #heroLink2{display:none !important;}
+.hf .hero-links #heroLink3{display:inline-block !important; text-decoration:none; border:1px solid #fff; padding:14px 34px;
+  font-size:11px; letter-spacing:.24em; transition:background-color .3s ease, color .3s ease;}
+@media (hover:hover){ .hf .hero-links #heroLink3:hover{background:#fff; color:#111; opacity:1;} }
+@media (max-width:720px){ .hf .hero-links #heroLink3{padding:13px 30px; font-size:10.5px;} }
+
+/* 5 */
+html.hdr-home:not(.past-hero) .promo-tab{opacity:0 !important; pointer-events:none !important;}

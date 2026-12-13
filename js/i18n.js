@@ -12,6 +12,7 @@ const I18N = {
   vi: {
     nav_home:'Trang chủ', nav_women:'Nữ', nav_new:'Mới Về', nav_best:'Bán Chạy', nav_sale:'Sale',
     hotline:'Gọi ngay',
+    announce_main:'Bộ sưu tập Thu Đông 2026 | Khám phá ngay',
     announce:'Giao hàng COD toàn quốc, kiểm tra hàng trước khi thanh toán',
     announce_2:'Mua từ 3 sản phẩm, giảm ngay 5% toàn đơn',
     announce_3:'Bộ sưu tập Thu Đông 2026 đã có mặt', announce_4:'Miễn phí đổi size toàn quốc',
@@ -19,7 +20,7 @@ const I18N = {
     mega_lookbook_title:'Lookbook Thu Đông', mega_lookbook_desc:'Khám phá câu chuyện thời trang mùa này qua ống kính Déla.',
     mega_all_link:'Tất cả sản phẩm', mega_hot_link:'Tổng hợp tất cả mẫu hot', mega_sale_link:'Giá đặc biệt: Sale',
     hero_eyebrow:'Bộ sưu tập Thu Đông 2026',
-    hero_link_dam:'Xem Đầm', hero_link_set:'Xem Set đồ', hero_link_more:'Khám phá thêm',
+    hero_link_dam:'Xem Đầm', hero_link_set:'Xem Set đồ', hero_link_more:'Xem bộ sưu tập',
     hero_title:'Vẻ đẹp tối giản,<br>tinh thần rõ ràng.',
     hero_cta:'Khám phá bộ sưu tập',
     split_collection_title:'Bộ sưu tập Hè', split_new_title:'Bộ sưu tập Đông', split_shop_now:'Khám phá',
@@ -106,6 +107,7 @@ const I18N = {
   en: {
     nav_home:'Home', nav_women:'Women', nav_new:'New In', nav_best:'Best Sellers', nav_sale:'Sale',
     hotline:'Call now',
+    announce_main:'Fall Winter 2026 Collection | Explore now',
     announce:'Cash on delivery nationwide, inspect before you pay',
     announce_2:'Buy 3 or more items, get 5% off your order',
     announce_3:'The Fall Winter 2026 Collection is here', announce_4:'Free size exchange nationwide',
@@ -113,7 +115,7 @@ const I18N = {
     mega_lookbook_title:'Fall/Winter Lookbook', mega_lookbook_desc:'Discover this season\'s story through the lens of Déla.',
     mega_all_link:'All Products', mega_hot_link:'All Hot Styles', mega_sale_link:'Special Prices: Sale',
     hero_eyebrow:'Fall Winter 2026 Collection',
-    hero_link_dam:'Shop Dresses', hero_link_set:'Shop Sets', hero_link_more:'Discover More',
+    hero_link_dam:'Shop Dresses', hero_link_set:'Shop Sets', hero_link_more:'Shop the collection',
     split_collection_title:'The Summer Collection', split_new_title:'The Winter Collection', split_shop_now:'Discover',
     hero2_eyebrow:'Special Offer', hero2_title:'Save up to 20%<br>on your first order', hero2_cta:'Explore',
     hero3_eyebrow:'New Arrivals Every Week', hero3_title:"Discover Déla's<br>latest designs",

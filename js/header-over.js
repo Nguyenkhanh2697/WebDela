@@ -8,10 +8,11 @@
   function sync(){
     raf = 0;
     var onHome = home.classList.contains('active');
-    /* banner kéo lên nằm dưới CẢ thanh chữ chạy + header (thanh chữ chạy bị đóng → offsetHeight = 0) */
-    root.style.setProperty('--hdr-row-h', (hdr.offsetHeight + (ann ? ann.offsetHeight : 0)) + 'px');
+    /* banner kéo lên nằm dưới header (thanh đen trên cùng là nền đặc nên đứng riêng phía trên) */
+    root.style.setProperty('--hdr-row-h', hdr.offsetHeight + 'px');
     root.classList.toggle('hdr-home', onHome);
     root.classList.toggle('hdr-clear', onHome && !hover && scrollY <= 8);
+    root.classList.toggle('past-hero', !onHome || hero.getBoundingClientRect().bottom < 0);
   }
   function req(){ if(!raf) raf = requestAnimationFrame(sync); }
   addEventListener('scroll', req, {passive:true});
