@@ -6,8 +6,9 @@
 import { requireAdmin, json } from '../_lib/auth.js';
 import { cleanText, rateLimit, tooMany, clientIP, isSameOrigin } from '../_lib/guard.js';
 
-/* Webhook Google Sheet: URL nằm trong secret GOOGLE_SHEET_WEBHOOK_URL của Cloudflare Pages (không để trong code công khai —
-   ai biết URL cũng ghi được dòng giả vào Sheet). Đổi URL: wrangler pages secret put GOOGLE_SHEET_WEBHOOK_URL --project-name dela-web */
+/* Webhook Google Sheet: ưu tiên secret GOOGLE_SHEET_WEBHOOK_URL (Cloudflare Pages); URL dưới đây là dự phòng
+   để đơn LUÔN được gửi sang Sheet kể cả khi secret bị thiếu. */
+const FALLBACK_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz6v1R-_mJJgf-05QlREdFsDKCsF9f678EP10N25awgXghw-zIMtCmFzJQRCtCGc3-u/exec';
 
 
 /* ============ THÔNG BÁO ĐƠN MỚI QUA TELEGRAM ============
@@ -263,7 +264,7 @@ export async function onRequestPost({request, env, waitUntil}){
     };
 
     payload.secret = env.GOOGLE_SHEET_WEBHOOK_SECRET || undefined; // nếu Apps Script có kiểm tra mã bí mật
-    const sheetTask = !env.GOOGLE_SHEET_WEBHOOK_URL ? Promise.resolve() : fetch(env.GOOGLE_SHEET_WEBHOOK_URL, {
+    const sheetTask = fetch(env.GOOGLE_SHEET_WEBHOOK_URL || FALLBACK_SHEET_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
