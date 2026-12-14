@@ -14,7 +14,7 @@ afterEach(() => { globalThis.fetch = realFetch; });
 
 /* env có DB giả biết sản phẩm, cài đặt giá và đơn trùng */
 function shopEnv({settings = [], dupOrderNos = [], extra = {}} = {}){
-  return mkEnv(extra, (sql, args, mode) => {
+  return mkEnv({GOOGLE_SHEET_WEBHOOK_URL: 'https://sheet.test/hook', ...extra}, (sql, args, mode) => {
     if(/FROM products WHERE/i.test(sql)){ const p = PRODUCTS[String(args[0]).toUpperCase()]; return p ? [p] : []; }
     if(/FROM site_content/i.test(sql)) return settings;
     if(/SELECT id FROM orders WHERE orderNo/i.test(sql)) return dupOrderNos.includes(args[0]) ? {id: 'old-id'} : null;

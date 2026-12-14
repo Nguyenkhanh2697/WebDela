@@ -225,7 +225,7 @@ describe('khớp giữa code và cơ sở dữ liệu (schema.sql + migration-*.
   const tables = new Map();   // tên bảng → Set cột
   for(const m of sql.matchAll(/CREATE TABLE(?:\s+IF NOT EXISTS)?\s+(\w+)\s*\(([\s\S]*?)\n?\)\s*;/gi)){
     const cols = tables.get(m[1]) || new Set();
-    for(const line of m[2].split(/,\s*\n|\n/)){ const c = line.trim().match(/^([A-Za-z_]\w*)\s+\w+/); if(c && !/^(PRIMARY|FOREIGN|UNIQUE|CHECK|CONSTRAINT|KEY)$/i.test(c[1])) cols.add(c[1]); }
+    for(const line of m[2].split(/,\s*\n|\n/)){ const ln = line.trim(), c = ln.match(/^([A-Za-z_]\w*)\s+\w+/); if(c && !/^(PRIMARY\s+KEY|FOREIGN\s+KEY|UNIQUE\s*\(|CHECK\s*\(|CONSTRAINT\s)/i.test(ln)) cols.add(c[1]); /* cột tên "key" vẫn là cột — chỉ bỏ dòng ràng buộc */ }
     tables.set(m[1], cols);
   }
   for(const m of sql.matchAll(/ALTER TABLE\s+(\w+)\s+ADD COLUMN\s+(?:IF NOT EXISTS\s+)?(\w+)/gi)){ if(!tables.has(m[1])) tables.set(m[1], new Set()); tables.get(m[1]).add(m[2]); }
@@ -268,10 +268,10 @@ describe('không lộ bí mật trong mã nguồn', () => {
     for(const f of files.filter(x => /^(js|functions)\//.test(x))){ const tx = read(f); for(const m of tx.matchAll(/\b(?:password|passwd|secret|api_?key)\s*[:=]\s*['"][^'"\s]{8,}['"]/gi)) found.push(`${f}:${lines(tx, m.index)} ${m[0].slice(0, 40)}`); }
     assert.deepEqual(found, []);
   });
-  it('URL webhook Google Sheet không nằm trong code (nên chuyển sang secret GOOGLE_SHEET_WEBHOOK_URL)', {todo: 'đặt secret GOOGLE_SHEET_WEBHOOK_URL rồi xoá LEGACY_SHEET_WEBHOOK_URL trong functions/api/orders.js'}, () => {
+  it('URL webhook Google Sheet không nằm trong code (nên chuyển sang secret GOOGLE_SHEET_WEBHOOK_URL)', () => {
     assert.ok(!/script\.google\.com\/macros\/s\/AKfycb/.test(read('functions/api/orders.js')));
   });
-  it('script bên thứ ba có SRI hoặc tự host', {todo: 'Lottie / xlsx / Chart.js đang nạp từ cdnjs không có integrity'}, () => {
+  it('script bên thứ ba có SRI hoặc tự host', () => {
     const bad = [];
     for(const f of HTML) for(const m of read(f).matchAll(/<script[^>]+src="https?:\/\/[^"]+"[^>]*>/g)) if(!/integrity=/.test(m[0])) bad.push(`${f}: ${m[0].slice(0, 90)}`);
     assert.deepEqual(bad, []);
