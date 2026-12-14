@@ -1,5 +1,5 @@
 /* ============================================================
-   STUDIO AI (admin) — Gemini: tạo ảnh bán hàng, tạo video, lập báo giá.
+   STUDIO AI (admin) — Gemini: tạo ảnh bán hàng, tạo video, viết bài đăng bán, lập báo giá.
    Chỉ chạy trong admin.html. Gọi /api/gemini (xem functions/api/gemini.js).
    - Ảnh/video AI chỉ là bản xem trước: bấm "Thêm vào sản phẩm" mới đưa lên web.
    - Báo giá tính tiền ngay trên trình duyệt (không do AI tính); AI chỉ viết lời, và là tuỳ chọn.
@@ -36,6 +36,7 @@
   const S = {
     tab: 'image', enabled: null, models: {}, built: false,
     img: {refs: [], preset: 'model', aspect: '3:4', size: '2K', count: 1, results: [], busy: false},
+    cap: {refs: [], busy: false},
     vid: {refs: [], preset: 'runway', aspect: '9:16', dur: 8, results: [], busy: false, timer: 0},
     q: {lines: [], customer: '', phone: '', mode: 'retail', valid: 7, discType: 'pct', discVal: 0, ship: 0, notes: '', filter: '',
         no: '', greeting: '', closing: '', terms: [], shop: {name: 'Déla Studio', phone: '0981410897', web: 'delastudio.com.vn'}}
@@ -87,13 +88,15 @@
       <div class="ais-tabs" id="aisTabs">
         <button data-t="image" class="active">🖼 Tạo ảnh bán hàng</button>
         <button data-t="video">🎬 Tạo video</button>
+        <button data-t="caption">✍️ Viết bài đăng bán</button>
         <button data-t="quote">🧾 Báo giá</button>
       </div>
       <div class="ais-pane active" data-p="image" id="aisImage"></div>
       <div class="ais-pane" data-p="video" id="aisVideo"></div>
+      <div class="ais-pane" data-p="caption" id="aisCaption"></div>
       <div class="ais-pane" data-p="quote" id="aisQuote"></div>`;
     $('aisTabs').onclick = e => { const b = e.target.closest('button'); if(b) setTab(b.dataset.t); };
-    buildMedia('img'); buildMedia('vid'); buildQuote();
+    buildMedia('img'); buildMedia('vid'); buildCaption(); buildQuote();
     loadStatus();
   }
   function setTab(t){
@@ -262,6 +265,60 @@
       toast('Video đã xong. Xem thử rồi bấm “Thêm vào sản phẩm” nếu ưng.');
     }catch(e){ toast('Tạo video: ' + e.message); }
     finally{ clearInterval(st.timer); st.busy = false; renderResults('vid'); $('vidGo').disabled = false; }
+  }
+
+  /* ============================================================
+     VIẾT BÀI ĐĂNG BÁN — AI nhìn ảnh, viết theo khuôn mẫu của shop (tên, giá, chất liệu, thiết kế, ứng dụng)
+  ============================================================ */
+  function buildCaption(){
+    $('aisCaption').innerHTML = `
+      <div class="ais-grid">
+        <div class="ais-col">
+          <h4><span>1</span> Ảnh sản phẩm <small>1–3 ảnh, nhiều góc càng tốt</small></h4>
+          <div class="ais-refs" id="capRefs"></div>
+          <div class="ais-row">
+            <button class="a-btn" id="capAdd">＋ Tải ảnh từ máy</button>
+            <select id="capProd"><option value="">— hoặc lấy ảnh từ sản phẩm —</option></select>
+            <input type="file" id="capFile" accept="image/*" multiple hidden>
+          </div>
+          <div class="ais-pics" id="capPics"></div>
+          <h4><span>2</span> Giá bán <small>để trống thì AI dùng giá chuẩn: váy ngắn 545.000đ · maxi 685.000đ · set 685.000đ</small></h4>
+          <input id="capPrice" placeholder="VD: 685.000đ/SET ( lẻ áo: 525.000đ - lẻ váy: 450.000đ )">
+          <h4><span>3</span> Thông tin thêm <small>không bắt buộc, AI ưu tiên thông tin này hơn đoán từ ảnh</small></h4>
+          <input id="capName" placeholder="Tên muốn đặt (VD: LEOPARD MUSE MAXI DRESS)">
+          <textarea id="capNotes" rows="3" placeholder="VD: vải voan lụa, có lót trong, 2 màu đen/be, size S M L"></textarea>
+          <button class="a-btn a-btn-primary ais-go" id="capGo">✍️ Viết bài</button>
+          <p class="ais-note">AI đoán chất liệu từ ảnh, nên đọc lại và sửa cho đúng trước khi đăng.</p>
+        </div>
+        <div class="ais-col ais-out">
+          <h4>Bài đăng <small>sửa trực tiếp được</small></h4>
+          <textarea id="capOut" rows="16" placeholder="Bài viết sẽ hiện ở đây."></textarea>
+          <div class="ais-row"><button class="a-btn a-btn-primary" id="capCopy">📋 Sao chép</button><button class="a-btn" id="capAgain">↻ Viết lại</button></div>
+        </div>
+      </div>`;
+    const prodSel = $('capProd');
+    prodSel.onfocus = () => fillProdSelect('cap');
+    prodSel.onchange = () => showProdPics('cap');
+    $('capAdd').onclick = () => $('capFile').click();
+    $('capFile').onchange = async e => { const fs = Array.from(e.target.files || []); e.target.value = ''; await addRefFiles('cap', fs); };
+    if(typeof initFileDropZone === 'function') initFileDropZone('capRefs', 'image/', e => addRefFiles('cap', Array.from(e.target.files)));
+    $('capGo').onclick = $('capAgain').onclick = genCaption;
+    $('capCopy').onclick = async () => {
+      const t = $('capOut').value.trim(); if(!t){ toast('Chưa có bài để sao chép'); return; }
+      try{ await navigator.clipboard.writeText(t); toast('Đã sao chép, dán vào Facebook/Zalo là xong'); }
+      catch(e){ $('capOut').select(); document.execCommand('copy'); toast('Đã sao chép'); }
+    };
+    renderRefs('cap');
+  }
+  async function genCaption(){
+    const st = S.cap; if(st.busy || needKey()) return;
+    if(!st.refs.length){ toast('Thêm ít nhất 1 ảnh sản phẩm ở bước 1'); return; }
+    st.busy = true; const b = $('capGo'), old = b.textContent; b.disabled = $('capAgain').disabled = true; b.textContent = '⏳ AI đang xem ảnh và viết… (khoảng 30–60 giây)';
+    try{
+      const j = await api('caption', {refs: st.refs.map(r => r.url), price: $('capPrice').value.trim(), name: $('capName').value.trim(), notes: $('capNotes').value.trim()});
+      $('capOut').value = j.caption;
+    }catch(e){ toast('Viết bài: ' + e.message); }
+    finally{ st.busy = false; b.disabled = $('capAgain').disabled = false; b.textContent = old; }
   }
 
   /* ---------- đưa vào sản phẩm ---------- */

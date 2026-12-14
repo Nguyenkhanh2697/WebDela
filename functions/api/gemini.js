@@ -3,6 +3,7 @@
    GET  -> {enabled, models}
    POST {task:'prompt', kind:'image'|'video', idea}                 -> {prompt}     viết prompt tiếng Anh từ ý tưởng tiếng Việt
         {task:'quote', customer, items[], totals, ...}              -> {greeting, closing, terms[]}   chữ cho bảng báo giá
+        {task:'caption', refs[], name?, price?, notes?}             -> {caption}    bài đăng bán từ ảnh (khuôn mẫu của shop)
         {task:'image', preset, prompt, refs[], aspect, size}        -> {image: dataURL}               tạo ảnh bán hàng
         {task:'video', prompt, refs[], aspect, duration}            -> {video: dataURL}               tạo video (trả dần dấu cách giữ kết nối,
                                                                        vì video có thể mất 1–2 phút, tránh Cloudflare ngắt ở 100 giây)
@@ -95,6 +96,53 @@ Trả về đúng JSON (không thêm chữ nào khác): {"greeting":"lời chào
   };
 }
 
+/* Bài đăng bán từ ảnh sản phẩm — đúng khuôn mẫu shop đang dùng trên Facebook/Zalo */
+const CAPTION_EXAMPLE = `🖤 BLACK SPARKLE MAXI DRESS
+
+💰 GIÁ — 685.000đ/VÁY
+
+🧵 Chất liệu: Thun dính đá li ti, bề mặt có các hạt đá nhỏ lấp lánh, chất vải mềm, co giãn và có độ rũ ôm theo cơ thể.
+
+✨ Thiết kế: Váy maxi dáng dài ôm nhẹ cơ thể. Phần thân trên thiết kế hai lớp, lớp ngoài xếp rủ tạo độ phồng mềm mại, phối tay dài mềm mại, tạo điểm nhấn nữ tính và sang trọng.
+
+📸 Ứng dụng: Thích hợp dự tiệc, hẹn hò, sự kiện hoặc những buổi tối cần outfit quyến rũ, thanh lịch.
+
+---
+
+🤎 BROWN LEATHER CORSET SET
+
+💰 GIÁ — 685.000đ/SET ( lẻ áo: 525.000đ - lẻ váy: 450.000đ )
+
+🧵 Chất liệu: Áo da tổng hợp mềm, bề mặt mịn, giữ form; chân váy phối lớp vải voan mỏng nhẹ, họa tiết da báo nổi bật.
+
+✨ Thiết kế: Áo corset quây ngực ôm dáng, tạo hiệu ứng vòng eo thon gọn. Chân váy ngắn họa tiết da báo phối lớp voan dài bất đối xứng, tạo độ bay và chuyển động mềm mại khi diện.
+
+📸 Ứng dụng: Phù hợp đi tiệc, dạo phố, du lịch hoặc chụp ảnh theo phong cách cá tính, quyến rũ và thời thượng.`;
+
+async function taskCaption(env, b){
+  const refs = refBlocks(b.refs, 3);
+  if(!refs.length) throw new GeminiError('Thêm ít nhất 1 ảnh sản phẩm.', 400);
+  const name = cleanText(b.name, 80), price = cleanText(b.price, 160), notes = cleanText(b.notes, 500);
+  const sys = `Bạn viết BÀI ĐĂNG BÁN cho ${SHOP}
+Nhìn kỹ ảnh sản phẩm (chỉ tả MÓN ĐỒ shop bán, bỏ qua túi, giày, phụ kiện, người mẫu, chữ trên ảnh) rồi viết đúng khuôn mẫu sau, bằng tiếng Việt, giọng sang trọng, nữ tính, thân thiện:
+- Dòng 1: 1 emoji hợp màu sản phẩm + TÊN SẢN PHẨM tiếng Anh viết HOA, 3-5 từ, kết thúc bằng loại đồ (DRESS / MAXI DRESS / MINI DRESS / SET / TOP / SKIRT...).
+- Dòng giá: "💰 GIÁ — <giá>đ/<VÁY|SET|ÁO|CHÂN VÁY>".
+- "🧵 Chất liệu:" 1-2 câu: loại vải, bề mặt, độ co giãn, độ rũ.
+- "✨ Thiết kế:" 2-3 câu: dáng, cổ, tay, eo, chi tiết nổi bật, hiệu ứng tôn dáng.
+- "📸 Ứng dụng:" 1 câu: dịp mặc và phong cách.
+Mỗi phần cách nhau 1 dòng trống. Không markdown, không dấu *, không hashtag, không thêm lời chào hay câu nào ngoài khuôn mẫu.
+GIÁ: ${price ? 'dùng ĐÚNG giá shop ghi: ' + price + '. Không đổi số.' : 'shop chưa ghi giá, dùng giá chuẩn: váy ngắn/mini 545.000đ; váy maxi/dài 685.000đ; set 685.000đ/SET. KHÔNG tự bịa giá lẻ áo/lẻ váy.'}
+${name ? 'Tên shop muốn đặt: ' + name + ' (giữ ý này, viết HOA).' : ''}
+${notes ? 'Thông tin shop cung cấp (ưu tiên hơn những gì đoán từ ảnh): ' + notes : 'Chất liệu đoán từ ảnh, viết thận trọng, không khẳng định thành phần % vải.'}
+
+VÍ DỤ ĐÚNG KHUÔN MẪU (chỉ để học cách viết, không chép nội dung):
+${CAPTION_EXAMPLE}`;
+  const j = await interact(env, {model: geminiModels(env).text, input: [{type: 'text', text: sys}, ...refs]}, 150000);
+  const caption = findText(j).replace(/^```\w*\s*|```\s*$/g, '').replace(/\*\*/g, '').trim();
+  if(!caption) throw new GeminiError('Gemini không trả lời, bấm thử lại.', 502);
+  return {caption: caption.slice(0, 4000)};
+}
+
 async function taskImage(env, b){
   const preset = Object.prototype.hasOwnProperty.call(PRESETS, b.preset) ? b.preset : 'custom';
   const user = cleanText(b.prompt, 2000);
@@ -149,15 +197,15 @@ export async function onRequestPost({request, env, waitUntil}){
   let b; try{ b = await request.json(); }catch(e){ return err('bad_json'); }
   if(!b || typeof b !== 'object') return err('bad_json');
   const task = String(b.task || '');
-  const LIMITS = {image: [30, 600], video: [6, 600], prompt: [60, 600], quote: [60, 600]};
+  const LIMITS = {image: [30, 600], video: [6, 600], prompt: [60, 600], quote: [60, 600], caption: [60, 600]};
   if(!LIMITS[task]) return err('unknown_task');
   const lim = await rateLimit(env, 'gemini:' + task + ':' + clientIP(request), LIMITS[task][0], LIMITS[task][1]);
   if(!lim.ok) return tooMany(lim.retry);
 
-  const run = {prompt: taskPrompt, quote: taskQuote, image: taskImage, video: taskVideo}[task];
+  const run = {prompt: taskPrompt, quote: taskQuote, caption: taskCaption, image: taskImage, video: taskVideo}[task];
 
-  if(task === 'video'){
-    // Video có thể mất 1–2 phút: trả dần dấu cách để kết nối không bị ngắt, rồi ghi JSON kết quả ở cuối
+  if(task === 'video' || task === 'caption'){
+    // Video (1–2 phút) và viết bài từ ảnh (có thể >1 phút): trả dần dấu cách để kết nối không bị ngắt, rồi ghi JSON kết quả ở cuối
     const {readable, writable} = new TransformStream();
     const w = writable.getWriter(), enc = new TextEncoder();
     const job = (async () => {
