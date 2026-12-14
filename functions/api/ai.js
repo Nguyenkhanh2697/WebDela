@@ -70,6 +70,7 @@ export async function onRequestPost({request, env}){
   const lim = await rateLimit(env, 'ai:' + clientIP(request), 40, 600); // chặn đốt tiền API
   if(!lim.ok) return tooMany(lim.retry);
   let body; try{ body = await request.json(); }catch(e){ return json({error:'bad_json'}, {status:400}); }
+  if(!body || typeof body !== 'object') return json({error:'bad_json'}, {status:400});
   try{
     if(body.task === 'chat'){
       const msgs = (Array.isArray(body.messages) ? body.messages : [])

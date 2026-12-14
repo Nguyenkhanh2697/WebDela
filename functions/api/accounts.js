@@ -33,6 +33,7 @@ export async function onRequestPost({request, env}){
   if(!me) return err('unauthorized', 401);
   let b;
   try{ b = await request.json(); }catch(e){ return err('Dữ liệu không hợp lệ'); }
+  if(!b || typeof b !== 'object' || Array.isArray(b)) return err('Dữ liệu không hợp lệ');
   const action = b.action;
 
   if(action === 'password'){

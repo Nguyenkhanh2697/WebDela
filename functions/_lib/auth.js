@@ -82,7 +82,7 @@ function getCookie(request, name){
   const header = request.headers.get('Cookie') || '';
   const match = header.split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='));
   if(!match) return null;
-  return decodeURIComponent(match.slice(name.length+1));
+  try{ return decodeURIComponent(match.slice(name.length+1)); }catch(e){ return null; } // cookie hỏng → coi như chưa đăng nhập, không để lỗi 500
 }
 
 /* Trả về {email, role, owner} nếu cookie hợp lệ, chưa hết hạn và tài khoản vẫn còn (mật khẩu

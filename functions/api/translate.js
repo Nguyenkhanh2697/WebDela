@@ -38,6 +38,7 @@ export async function onRequestPost({request, env}){
   const lim = await rateLimit(env, 'translate:' + clientIP(request), 60, 600);
   if(!lim.ok) return tooMany(lim.retry);
   let body; try{ body = await request.json(); }catch(e){ return json({error:'bad_json'}, {status:400}); }
+  if(!body || typeof body !== 'object') return json({error:'bad_json'}, {status:400});
   const texts = Array.isArray(body.texts) ? body.texts.slice(0, 20).map(t=> String(t||'').slice(0, 12000)) : [];
   try{
     const translations = await Promise.all(texts.map(t=> translateOne(env, t, !!body.html)));

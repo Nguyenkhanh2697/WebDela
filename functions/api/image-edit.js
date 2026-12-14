@@ -8,7 +8,7 @@
 import { requireAdmin, json } from '../_lib/auth.js';
 import { rateLimit, tooMany, clientIP } from '../_lib/guard.js';
 
-const MODEL = 'gemini-nano-banana-3';
+import { geminiModels } from '../_lib/gemini.js';
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const RATIOS = ['1:1','2:3','3:2','3:4','4:3','4:5','5:4','9:16','16:9'];
 
@@ -41,12 +41,13 @@ export async function onRequestPost({request, env}){
   const lim = await rateLimit(env, 'imgedit:' + clientIP(request), 20, 600); // mỗi lần sửa ảnh tốn tiền
   if(!lim.ok) return tooMany(lim.retry);
   let body; try{ body = await request.json(); }catch(e){ return json({error:'bad_json'}, {status:400}); }
+  if(!body || typeof body !== 'object') return json({error:'bad_json'}, {status:400});
   const m = String(body.image||'').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   const prompt = String(body.prompt||'').trim().slice(0, 2000);
   if(!m) return json({error:'Ảnh không hợp lệ.'}, {status:400});
   if(!prompt) return json({error:'Hãy ghi muốn sửa gì.'}, {status:400});
   const req = {
-    model: MODEL,
+    model: geminiModels(env).image,
     input: [
       {type:'text', text: GUARD + prompt},
       {type:'image', mime_type: m[1], data: m[2]}

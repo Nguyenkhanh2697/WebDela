@@ -6,6 +6,7 @@
     "/p/*",
     "/sitemap.xml",
     "/backups/*",
+    "/tests/*",
     "/*.sql",
     "/*.md",
     "/wrangler.toml",

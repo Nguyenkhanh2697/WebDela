@@ -1,7 +1,14 @@
 {
   "name": "dela-web",
   "private": true,
-  "description": "Chỉ dùng để Cloudflare Pages Functions bundle thư viện Claude (functions/_lib/claude.js).",
+  "type": "module",
+  "description": "Chỉ dùng để Cloudflare Pages Functions bundle thư viện Claude (functions/_lib/claude.js). Có kèm bộ test tự động trong tests/ (npm test).",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:api": "node --test \"tests/api/*.test.mjs\"",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:static": "node --test \"tests/static/*.test.mjs\""
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0"
   }

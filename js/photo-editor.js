@@ -170,8 +170,17 @@
   ============================================================ */
   const TOOLS = [
     ['filter','🎞','Bộ lọc'], ['adjust','🎨','Chỉnh màu'], ['hd','💎','Nét HD'], ['crop','✂️','Cắt & xoay'],
-    ['erase','✨','Xoá vật thể'], ['text','🔤','Chữ & sticker'], ['frame','🖼','Khung & nền'], ['collage','🧩','Ghép ảnh']
+    ['erase','✨','Xoá vật thể'], ['text','🔤','Chữ & sticker'], ['frame','🖼','Khung & nền'], ['collage','🧩','Ghép ảnh'], ['ai','🤖','Sửa bằng AI']
   ];
+  const AI_CHIPS = [
+    ['Làm đẹp ảnh', 'Enhance this fashion photo: improve lighting, skin tone and color balance, keep it natural and realistic.'],
+    ['Xoá phông, nền trắng', 'Remove the background and replace it with a clean pure white studio background, keep the model and garment exactly the same.'],
+    ['Nền studio sang trọng', 'Replace the background with an elegant minimal beige studio backdrop with soft light, keep the model and garment exactly the same.'],
+    ['Nền ngoài trời', 'Replace the background with a soft-focus sunny city street, keep the model and garment exactly the same.'],
+    ['Xoá vật thừa', 'Remove distracting objects and people from the background, keep the model and garment exactly the same.'],
+    ['Ủi phẳng nếp nhăn', 'Smooth out wrinkles on the garment so it looks freshly ironed, keep everything else exactly the same.']
+  ];
+  const nearestRatio = (w, h) => { const r = w / h; return [['1:1',1],['2:3',.6667],['3:2',1.5],['3:4',.75],['4:3',1.3333],['4:5',.8],['5:4',1.25],['9:16',.5625],['16:9',1.7778]].sort((a, b) => Math.abs(a[1] - r) - Math.abs(b[1] - r))[0][0]; };
   const sld = (key, label, min, max, val) => `<label class="pe-lbl">${label} <span id="peV_${key}">${val || 0}</span></label><input type="range" data-adj="${key}" min="${min}" max="${max}" value="${val || 0}">`;
   const RATIOS = [['Giữ nguyên','orig'], ['1:1',1], ['3:4',0.75], ['4:5',0.8], ['9:16',0.5625], ['16:9',1.7778], ['4:3',1.3333]];
   const FONTS = [['Sans','"Segoe UI", Arial, sans-serif'], ['Đậm','Impact, "Arial Black", sans-serif'], ['Serif','Georgia, "Times New Roman", serif'], ['Thanh lịch','"Playfair Display", Georgia, serif'], ['Viết tay','"Brush Script MT", "Comic Sans MS", cursive'], ['Máy chữ','"Courier New", monospace']];
@@ -291,6 +300,16 @@
             <button class="pe-primary" id="peCollApply">✓ Dùng ảnh ghép này</button>
             <p class="pe-hint pe-small">Sau khi dùng, bạn vẫn tiếp tục chỉnh màu, thêm chữ… rồi mới lưu.</p>
           </section>
+          <section data-p="ai" class="pe-pane">
+            <p class="pe-hint">Gemini sửa cả ảnh theo lời bạn mô tả (đổi nền, xoá phông, làm đẹp…). Ảnh được gửi tới Google để xử lý. Chưa ưng thì bấm ↶ hoàn tác.</p>
+            <label class="pe-lbl">Gợi ý nhanh</label>
+            <div class="pe-chips" id="peAiChips">${AI_CHIPS.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('')}</div>
+            <label class="pe-lbl">Bạn muốn sửa gì? (tiếng Việt hoặc Anh)</label>
+            <textarea id="peAiPrompt" rows="4" placeholder="VD: đổi nền thành quán cà phê ấm cúng, giữ nguyên người và váy"></textarea>
+            <button class="pe-primary" id="peAiRun">🤖 Chạy AI (10–40 giây)</button>
+            <p class="pe-status" id="peAiStatus"></p>
+            <p class="pe-hint pe-small">AI có thể thay đổi nhẹ chi tiết vải/màu. Với ảnh bán hàng, hãy so sánh bằng nút <b>👁 Ảnh gốc</b> trước khi lưu.</p>
+          </section>
         </aside>
         <div class="pe-stage" id="peStage">
           <div class="pe-wrap" id="peWrap">
@@ -397,6 +416,8 @@
     $('peCollCur').onclick = () => { if(S.blank && S.hist.length === 1){ toast('Chưa có ảnh đang chỉnh'); return; } flushPending(); collAddCanvas(clone(S.cur), 'Ảnh đang chỉnh'); };
     $('peCollSwap').onclick = () => { S.coll.swap = S.coll.swap === null ? S.coll.sel : null; $('peCollSwap').classList.toggle('active', S.coll.swap !== null); if(S.coll.swap !== null) toast('Bấm vào ô muốn đổi chỗ với ô đang chọn'); };
     $('peCollApply').onclick = applyColl;
+    $('peAiChips').onclick = e => { const b = e.target.closest('button'); if(b) $('peAiPrompt').value = AI_CHIPS[+b.dataset.i][1]; };
+    $('peAiRun').onclick = aiRun;
     $('peTray').onclick = e => { const x = e.target.closest('[data-x]'); if(x){ collRemove(+x.dataset.x); return; } const t = e.target.closest('[data-i]'); if(t) collAssign(+t.dataset.i); };
 
     // kéo chuột / ngón tay trên ảnh
@@ -849,6 +870,13 @@
       drag.o.x = (e.clientX - r.left) / r.width * S.cur.width - drag.dx; drag.o.y = (e.clientY - r.top) / r.height * S.cur.height - drag.dy; drawObjs();
     });
     const up = () => { drag = null; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    // nháy đúp vào chữ để sửa nội dung
+    c.addEventListener('dblclick', e => {
+      if(!S || S.tool !== 'text') return;
+      const r = c.getBoundingClientRect(), p = {x: (e.clientX - r.left) / r.width * S.cur.width, y: (e.clientY - r.top) / r.height * S.cur.height};
+      const o = hit(p); if(!o) return;
+      const t = prompt('Sửa chữ', o.txt); if(t !== null && t.trim()){ o.txt = t; drawObjs(); }
+    });
   }
 
   /* ============================================================
@@ -1013,6 +1041,29 @@
       }catch(e){ console.error(e); toast('Ghép ảnh lỗi: ' + e.message); }
       busy(false);
     }, 30);
+  }
+
+  /* ============================================================
+     SỬA BẰNG AI (Gemini, qua /api/image-edit)
+  ============================================================ */
+  async function aiRun(){
+    const prompt = $('peAiPrompt').value.trim();
+    if(!prompt){ toast('Chọn gợi ý hoặc ghi muốn sửa gì trước nhé'); return; }
+    flushPending();
+    const st = $('peAiStatus'); st.textContent = '';
+    busy('AI đang sửa ảnh… (10–40 giây)');
+    try{
+      const k = Math.min(1, 2048 / Math.max(S.cur.width, S.cur.height)), c = mk(S.cur.width * k, S.cur.height * k), g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high'; g.drawImage(S.cur, 0, 0, c.width, c.height);
+      const r = await fetch('/api/image-edit', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({image: c.toDataURL('image/jpeg', 0.9), prompt, aspect: nearestRatio(S.cur.width, S.cur.height)})});
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok) throw new Error(j.error || ('Lỗi ' + r.status));
+      const out = imgToCanvas(await loadImage(j.image), MAX_SIDE);
+      commit(out); setZoom(fitZoom());
+      st.textContent = 'Xong. Bấm giữ “👁 Ảnh gốc” để so sánh, chưa ưng thì ↶ hoàn tác.';
+    }catch(e){ console.error(e); st.textContent = 'Chưa sửa được: ' + e.message; st.style.color = '#ff8a98'; setTimeout(() => { st.style.color = ''; }, 100); toast('Sửa bằng AI: ' + e.message); }
+    finally{ busy(false); }
   }
 
   /* ============================================================

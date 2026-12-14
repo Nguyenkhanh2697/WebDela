@@ -73,6 +73,7 @@ export async function onRequestPatch({request, env}){
   if(authFail) return authFail;
   let body;
   try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
+  if(!body || typeof body !== 'object') return json({error:'invalid_body'}, {status:400});
   const ids = (Array.isArray(body.ids) ? body.ids : []).map(String).filter(Boolean).slice(0, 90); // D1 giới hạn ~100 tham số mỗi câu lệnh
   const status = body.status ? String(body.status) : '';
   const note = String(body.note || '').trim().slice(0, 1000);

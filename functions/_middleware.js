@@ -8,17 +8,19 @@
    4. Gắn header an toàn cho phản hồi đi qua đây.
 ============================================================ */
 const BLOCKED = [
-  /^\/backups(\/|$)/i,
+  /^\/(backups|tests)(\/|$)/i,
   /\.sql$/i,
-  /^\/(wrangler\.toml|package(-lock)?\.json|deploy\.sh|readme\.md|cloudflare-setup\.md|\.gitignore|_routes\.json)$/i,
+  /^\/(wrangler\.toml|package(-lock)?\.json|deploy\.sh|readme\.md|cloudflare-setup\.md|\.gitignore|_routes\.json)\/?$/i,
   /^\/\.(wrangler|git|ds_store)(\/|$)/i,
-  /\.md$/i
+  /\.(md|sql)\/?$/i
 ];
 
 export async function onRequest(context){
   const {request, next} = context;
   const url = new URL(request.url);
-  const path = decodeURIComponent(url.pathname);
+  let path;
+  try{ path = decodeURIComponent(url.pathname); }
+  catch(e){ return new Response('Bad request', {status:400, headers:{'Cache-Control':'no-store'}}); }  // %xx hỏng không được làm sập hàm
 
   if(BLOCKED.some(re => re.test(path))){
     return new Response('Not found', {status:404, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
@@ -40,7 +42,7 @@ export async function onRequest(context){
   out.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   if(isApi){
     // API công khai chỉ đọc (sản phẩm, nội dung trang, đánh giá) giữ nguyên cache của chính nó; còn lại không lưu
-    if(request.method !== 'GET' || /^\/api\/(me|orders|accounts|ai|image-edit|upload|translate|login|logout)/.test(path)){
+    if(request.method !== 'GET' || /^\/api\/(me|orders|accounts|ai|gemini|image-edit|upload|translate|login|logout)/.test(path)){
       out.headers.set('Cache-Control', 'no-store');
     }
   }
