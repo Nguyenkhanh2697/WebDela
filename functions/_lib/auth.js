@@ -8,6 +8,8 @@
      requireAdmin(request, env) để kiểm tra cookie đó còn hợp lệ hay không.
 ============================================================ */
 
+import { safeEqual } from './guard.js';
+
 const COOKIE_NAME = 'dela_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 ngày
 
@@ -48,7 +50,11 @@ export async function getAccount(env, email){
   email = String(email || '').trim().toLowerCase();
   if(!email) return null;
   if(env.ADMIN_EMAIL && email === env.ADMIN_EMAIL.toLowerCase()){
-    return {email, role:'manager', owner:true, ver:'env'};
+    // "Dấu" của tài khoản chính suy ra từ ADMIN_PASSWORD: đổi mật khẩu trong Cloudflare thì mọi phiên cũ hết hiệu lực
+    const ver = env.ADMIN_SESSION_SECRET && env.ADMIN_PASSWORD
+      ? (await hmac(env.ADMIN_SESSION_SECRET, 'owner:' + env.ADMIN_PASSWORD)).slice(0, 12)
+      : 'env';
+    return {email, role:'manager', owner:true, ver};
   }
   try{
     const row = await env.DB.prepare('SELECT id, email, pass_hash, salt, role FROM admins WHERE lower(email) = ?').bind(email).first();
@@ -64,12 +70,12 @@ export async function createSessionCookie(env, email, ver){
   const payload = `${email}|${exp}|${ver || 'env'}`;
   const sig = await hmac(env.ADMIN_SESSION_SECRET, payload);
   const value = encodeURIComponent(`${payload}|${sig}`);
-  const secure = 'Secure; ';
-  return `${COOKIE_NAME}=${value}; HttpOnly; ${secure}SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_SECONDS}`;
+  // SameSite=Strict: trình duyệt không bao giờ gửi cookie này từ trang của người khác (chặn CSRF triệt để)
+  return `${COOKIE_NAME}=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_SECONDS}`;
 }
 
 export function clearSessionCookie(){
-  return `${COOKIE_NAME}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
+  return `${COOKIE_NAME}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`;
 }
 
 function getCookie(request, name){
@@ -83,18 +89,19 @@ function getCookie(request, name){
    chưa đổi), ngược lại null. Cookie kiểu cũ (email|exp|sig, trước khi có nhiều tài khoản) vẫn
    nhận cho tài khoản chính để không bắt đăng nhập lại. */
 export async function verifySession(request, env){
+  if(!env.ADMIN_SESSION_SECRET) return null;
   const raw = getCookie(request, COOKIE_NAME);
   if(!raw) return null;
+  // Chỉ nhận cookie dạng mới email|hạn|dấu|chữ ký (cookie kiểu cũ 3 phần không thu hồi được nên bỏ)
   const parts = raw.split('|');
-  let email, expStr, ver, sig, payload;
-  if(parts.length === 3){ [email, expStr, sig] = parts; ver = 'env'; payload = `${email}|${expStr}`; }
-  else if(parts.length === 4){ [email, expStr, ver, sig] = parts; payload = `${email}|${expStr}|${ver}`; }
-  else return null;
-  const expectedSig = await hmac(env.ADMIN_SESSION_SECRET, payload);
-  if(sig !== expectedSig) return null;
-  if(Math.floor(Date.now()/1000) > parseInt(expStr, 10)) return null;
+  if(parts.length !== 4) return null;
+  const [email, expStr, ver, sig] = parts;
+  const expectedSig = await hmac(env.ADMIN_SESSION_SECRET, `${email}|${expStr}|${ver}`);
+  if(!safeEqual(sig, expectedSig)) return null;
+  const exp = parseInt(expStr, 10);
+  if(!Number.isFinite(exp) || Math.floor(Date.now()/1000) > exp) return null;
   const acc = await getAccount(env, email);
-  if(!acc || acc.ver !== ver) return null;
+  if(!acc || !safeEqual(acc.ver, ver)) return null;
   return {email:acc.email, role:acc.role, owner:acc.owner};
 }
 

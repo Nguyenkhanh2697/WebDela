@@ -36,12 +36,12 @@ const API = {
      150–300KB, khách tải web nhanh hơn hẳn. Ảnh đã nhỏ / GIF / SVG / video giữ nguyên. Nén mà không
      nhẹ hơn thì cũng giữ ảnh gốc. Lỗi gì cũng quay về ảnh gốc — không bao giờ làm hỏng việc upload. */
   async compressImage(file){
-    const MAX = 1600, Q = 0.85;
+    const MAX = 2400, Q = 0.9;   // đủ nét cho màn hình retina/zoom ảnh sản phẩm, vẫn nhẹ hơn ảnh gốc nhiều
     if(!file || !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)) return file;
     try{
       const bmp = await createImageBitmap(file);
       const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
-      if(scale === 1 && file.size < 350*1024){ bmp.close && bmp.close(); return file; }
+      if(scale === 1 && file.size < 600*1024){ bmp.close && bmp.close(); return file; }
       const w = Math.round(bmp.width*scale), h = Math.round(bmp.height*scale);
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       const ctx = cv.getContext('2d');
@@ -210,3 +210,40 @@ const API = {
     return res.json();
   }
 };
+
+/* ============================================================
+   HÀM LÀM SẠCH DỮ LIỆU TRƯỚC KHI CHÈN VÀO TRANG (chống XSS)
+   dlEsc(s)          : escape để chèn làm CHỮ trong HTML hoặc trong thuộc tính "..."
+   dlJs(s)           : escape để đặt trong chuỗi JS '...' nằm trong thuộc tính onclick="..."
+   dlSafeURL(u)      : chỉ cho qua đường dẫn ảnh/web an toàn (/..., images/..., http(s)://...), còn lại trả ''
+   dlSanitizeHTML(h) : giữ định dạng HTML cơ bản nhưng bỏ <script>, <iframe>, on*=..., javascript:...
+   Đặt tên dl* để không đụng với escHTML có sẵn trong admin.html.
+============================================================ */
+function dlEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+}
+function dlJs(s){
+  return String(s == null ? '' : s).replace(/[^\w\-.\/:?=#%~+@ ]/g, c => {
+    const h = c.charCodeAt(0);
+    return h < 256 ? '\\x' + h.toString(16).padStart(2, '0') : '\\u' + h.toString(16).padStart(4, '0');
+  });
+}
+function dlSafeURL(u){
+  const s = String(u == null ? '' : u).trim();
+  if(!s || /^\s*(javascript|data|vbscript|file|blob):/i.test(s)) return '';
+  if(/^https?:\/\//i.test(s) || /^\/(?!\/)/.test(s) || /^[\w.\-\u00C0-\u1EF9][^:]*$/.test(s)) return s;
+  return '';
+}
+function dlSanitizeHTML(html){
+  const doc = new DOMParser().parseFromString('<body>' + String(html == null ? '' : html) + '</body>', 'text/html');
+  doc.body.querySelectorAll('script,iframe,frame,frameset,object,embed,link,meta,base,form,style,svg,math,template,noscript').forEach(n => n.remove());
+  doc.body.querySelectorAll('*').forEach(el => {
+    Array.from(el.attributes).forEach(a => {
+      const n = a.name.toLowerCase();
+      if(n.startsWith('on') || n === 'srcdoc' || n === 'formaction') return el.removeAttribute(a.name);
+      if((n === 'href' || n === 'src' || n === 'xlink:href' || n === 'action') && !dlSafeURL(a.value) && !/^(mailto:|tel:|#)/i.test(a.value.trim())) el.removeAttribute(a.name);
+    });
+    if(el.tagName === 'A' && el.getAttribute('target') === '_blank') el.setAttribute('rel', 'noopener noreferrer');
+  });
+  return doc.body.innerHTML;
+}

@@ -6,6 +6,7 @@
    GET /api/image-edit -> {enabled}
 ============================================================ */
 import { requireAdmin, json } from '../_lib/auth.js';
+import { rateLimit, tooMany, clientIP } from '../_lib/guard.js';
 
 const MODEL = 'gemini-nano-banana-3';
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
@@ -37,6 +38,8 @@ export async function onRequestPost({request, env}){
   const authFail = await requireAdmin(request, env);
   if(authFail) return authFail;
   if(!env.GEMINI_API_KEY) return json({error:'Chưa gắn khoá Gemini API cho web (GEMINI_API_KEY).'}, {status:503});
+  const lim = await rateLimit(env, 'imgedit:' + clientIP(request), 20, 600); // mỗi lần sửa ảnh tốn tiền
+  if(!lim.ok) return tooMany(lim.retry);
   let body; try{ body = await request.json(); }catch(e){ return json({error:'bad_json'}, {status:400}); }
   const m = String(body.image||'').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   const prompt = String(body.prompt||'').trim().slice(0, 2000);

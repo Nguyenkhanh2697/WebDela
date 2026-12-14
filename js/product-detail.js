@@ -136,8 +136,8 @@ function renderProductDetail(){
   // Đẩy nút chat/email nổi lên cao hơn khi thanh mua hàng cố định đang hiện — tránh che chữ "MUA NGAY"
   document.body.classList.add('has-sticky-buybar');
   document.getElementById('pdAccordion').innerHTML = `
-    ${accordionItem(t('pd_acc_desc_title'), `<div class="pd-text">${(currentLang==='en' && p.descEn) ? p.descEn : (p.desc || t('pd_acc_desc_body'))}</div>`)}
-    ${accordionItem(t('pd_acc_material_title'), `<div class="pd-text">${(currentLang==='en' && p.materialEn) ? p.materialEn : (p.material || t('pd_acc_material_body'))}</div>`)}
+    ${accordionItem(t('pd_acc_desc_title'), `<div class="pd-text">${dlSanitizeHTML((currentLang==='en' && p.descEn) ? p.descEn : (p.desc || t('pd_acc_desc_body')))}</div>`)}
+    ${accordionItem(t('pd_acc_material_title'), `<div class="pd-text">${dlSanitizeHTML((currentLang==='en' && p.materialEn) ? p.materialEn : (p.material || t('pd_acc_material_body')))}</div>`)}
     ${accordionItem(t('pd_acc_sizechart_title'), sizeChartMiniHTML())}
     ${accordionItem(t('pd_acc_order_title'), t('pd_acc_order_body'))}
     ${accordionItem(t('pd_acc_return_title'), t('pd_acc_return_body'))}
@@ -221,11 +221,11 @@ function relativeTimeAgo(iso){
    vào bên dưới với avatar logo shop, y hệt cách 1 Trang Facebook trả lời bình luận khách. */
 function reviewHTML(r){
   const avatarHTML = r.avatar
-    ? `<img src="${r.avatar}" class="review-avatar review-fb-avatar" alt="${r.name}">`
-    : `<div class="review-avatar review-avatar-fallback review-fb-avatar">${(r.name||'?').charAt(0).toUpperCase()}</div>`;
+    ? `<img src="${dlEsc(dlSafeURL(r.avatar))}" class="review-avatar review-fb-avatar" alt="${dlEsc(r.name)}">`
+    : `<div class="review-avatar review-avatar-fallback review-fb-avatar">${dlEsc((r.name||'?').charAt(0).toUpperCase())}</div>`;
   const photosHTML = (r.images && r.images.length) ? `
-    <div class="review-fb-photos" id="reviewPhotos-${r.id}">
-      ${r.images.map(img=>`<div class="review-photo" onclick="openReviewLightbox('${r.id}', '${img}')"><img src="${img}" loading="lazy"></div>`).join('')}
+    <div class="review-fb-photos" id="reviewPhotos-${dlEsc(r.id)}">
+      ${r.images.filter(dlSafeURL).map(img=>`<div class="review-photo" onclick="openReviewLightbox('${dlJs(r.id)}', '${dlJs(img)}')"><img src="${dlEsc(img)}" loading="lazy"></div>`).join('')}
     </div>` : '';
   const timeStr = relativeTimeAgo(r.createdAt);
   // Lượt thích: dùng đúng số admin đã nhập nếu có; nếu chưa nhập (0/để trống) thì tự tính 1
@@ -241,7 +241,7 @@ function reviewHTML(r){
       <img src="images/fanpage-avatar.jpg" class="review-avatar review-fb-avatar" alt="Déla">
       <div class="review-fb-body">
         <div class="review-fb-name review-fb-name-brand">Déla</div>
-        <p class="review-fb-text">${r.sellerReply}</p>
+        <p class="review-fb-text">${dlEsc(r.sellerReply)}</p>
       </div>
     </div>` : '';
   return `
@@ -249,9 +249,9 @@ function reviewHTML(r){
     <div class="review-fb-row">
       ${avatarHTML}
       <div class="review-fb-body">
-        <div class="review-fb-name">${r.name} <span class="verified">✓ ${currentLang==='en'?'Verified purchase':'Đã mua hàng'}</span></div>
-        ${r.variant ? `<div class="review-fb-variant">${currentLang==='en'?'Variant':'Phân loại'}: ${r.variant}</div>` : ''}
-        ${r.text ? `<p class="review-fb-text">${r.text}</p>` : ''}
+        <div class="review-fb-name">${dlEsc(r.name)} <span class="verified">✓ ${currentLang==='en'?'Verified purchase':'Đã mua hàng'}</span></div>
+        ${r.variant ? `<div class="review-fb-variant">${currentLang==='en'?'Variant':'Phân loại'}: ${dlEsc(r.variant)}</div>` : ''}
+        ${r.text ? `<p class="review-fb-text">${dlEsc(r.text)}</p>` : ''}
         <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
         ${photosHTML}
         <div class="review-fb-meta">

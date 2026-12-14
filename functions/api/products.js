@@ -13,6 +13,16 @@
    Cột "sortOrder": số càng nhỏ càng hiện trước — admin tự sắp xếp bằng nút ▲▼.
 ============================================================ */
 import { requireAdmin, json } from '../_lib/auth.js';
+import { cleanText } from '../_lib/guard.js';
+
+/* Chữ ngắn hiển thị khắp nơi trên web (tên, mã, nhãn, size, màu...): bỏ < > để không chèn được thẻ HTML */
+const plain = (v, max = 200) => cleanText(v, max).replace(/[<>]/g, '');
+const plainList = (arr, max = 60, limit = 50) => (Array.isArray(arr) ? arr : []).slice(0, limit).map(x => plain(x, max)).filter(Boolean);
+/* Link ảnh/video: chỉ nhận /media/..., đường dẫn tương đối trên web, hoặc http(s)://... (YouTube...) — không nhận javascript:/data: */
+const safeUrl = u => { const s = cleanText(u, 600); return s && !/^(javascript|data|vbscript|file|blob):/i.test(s) && (/^https?:\/\//i.test(s) || /^\/(?!\/)/.test(s) || /^[\w.\-][^:]*$/.test(s)) ? s : ''; };
+const urlList = (arr, limit) => (Array.isArray(arr) ? arr : []).slice(0, limit).map(safeUrl).filter(Boolean);
+/* Giá hợp lệ: số hữu hạn, 0 đến 1 tỷ */
+const money = v => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 0 && n <= 1e9 ? n : null; };
 
 function rowToProduct(row){
   const catList = (row.cat || '').split(',').map(s=>s.trim()).filter(Boolean);
@@ -72,9 +82,19 @@ export async function onRequestPost({request, env}){
   let body;
   try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
 
+  if(!body || typeof body !== 'object') return json({error:'invalid_body'}, {status:400});
+  const price = money(body.price);
+  if(price === null) return json({error:'Giá bán không hợp lệ.'}, {status:400});
+  if(body.oldPrice && money(body.oldPrice) === null) return json({error:'Giá gốc không hợp lệ.'}, {status:400});
+  if(!plain(body.name)) return json({error:'Thiếu tên sản phẩm.'}, {status:400});
+
   const now = new Date().toISOString();
-  const id = body.id || crypto.randomUUID();
+  const id = body.id ? cleanText(body.id, 64) : crypto.randomUUID();
   const isUpdate = !!body.id;
+  if(isUpdate){
+    const exists = await env.DB.prepare('SELECT 1 FROM products WHERE id = ?').bind(id).first();
+    if(!exists) return json({error:'Không tìm thấy sản phẩm để cập nhật.'}, {status:404});
+  }
 
   // Chấp nhận cả body.cats (mảng, form nhiều lựa chọn mới) lẫn body.cat (chuỗi đơn, code cũ) để không phá code khác lỡ còn gọi kiểu cũ
   const catArr = Array.isArray(body.cats) && body.cats.length
@@ -85,22 +105,23 @@ export async function onRequestPost({request, env}){
 
   const fields = {
     id,
-    code: body.code ? String(body.code).trim() : null,
-    name: body.name || '',
-    nameEn: body.nameEn || null,
-    description: body.desc || null,
-    descriptionEn: body.descEn || null,
-    material: body.material || null,
-    materialEn: body.materialEn || null,
-    cat: catArr.map(c=>String(c).trim()).filter(Boolean).join(','),
-    collection: collectionArr.map(c=>String(c).trim()).filter(Boolean).join(','),
-    pattern: patternArr.map(c=>String(c).trim()).filter(Boolean).join(','),
-    price: +body.price || 0,
-    oldPrice: body.oldPrice ? +body.oldPrice : null,
-    badge: body.badge || '',
-    colors: JSON.stringify(body.colors || []),
-    sizes: JSON.stringify(body.sizes || []),
-    soldOut: JSON.stringify(body.soldOut || []),
+    code: body.code ? plain(body.code, 40) || null : null,
+    name: plain(body.name),
+    nameEn: body.nameEn ? plain(body.nameEn) : null,
+    // Mô tả/chất liệu được làm sạch HTML ở trình duyệt khi hiển thị; ở đây chỉ giới hạn độ dài
+    description: body.desc ? cleanText(body.desc, 6000) : null,
+    descriptionEn: body.descEn ? cleanText(body.descEn, 6000) : null,
+    material: body.material ? cleanText(body.material, 2000) : null,
+    materialEn: body.materialEn ? cleanText(body.materialEn, 2000) : null,
+    cat: plainList(catArr, 40, 20).join(','),
+    collection: plainList(collectionArr, 40, 20).join(','),
+    pattern: plainList(patternArr, 40, 20).join(','),
+    price,
+    oldPrice: body.oldPrice ? money(body.oldPrice) : null,
+    badge: plain(body.badge, 40),
+    colors: JSON.stringify(plainList(body.colors, 30, 30)),
+    sizes: JSON.stringify(plainList(body.sizes, 20, 30)),
+    soldOut: JSON.stringify(plainList(body.soldOut, 80, 100)),
     stock: +body.stock || 0,
     rating: body.rating != null ? +body.rating : 5.0,
     reviews: body.reviews != null ? +body.reviews : 0,
@@ -114,8 +135,8 @@ export async function onRequestPost({request, env}){
     bestSeller: body.bestSeller ? 1 : 0,
     bestSellerOrder: +body.bestSellerOrder || 0,
     sortOrder: body.sortOrder != null ? +body.sortOrder : 0,
-    images: JSON.stringify(body.images || []),
-    videos: JSON.stringify(body.videos || []),
+    images: JSON.stringify(urlList(body.images, 20)),
+    videos: JSON.stringify(urlList(body.videos, 10)),
     updatedAt: now
   };
 

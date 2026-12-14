@@ -24,8 +24,8 @@ function showThankYou(order){
       if(itemsEl) itemsEl.innerHTML = order.items.map(it=>`
         <div class="ty-receipt-item">
           <div>
-            <div class="ty-receipt-item-name">${it.name}</div>
-            <div class="ty-receipt-item-meta">${it.color} / ${it.size} × ${it.qty}</div>
+            <div class="ty-receipt-item-name">${dlEsc(it.name)}</div>
+            <div class="ty-receipt-item-meta">${dlEsc(it.color)} / ${dlEsc(it.size)} × ${Number(it.qty)||0}</div>
           </div>
           <div class="ty-receipt-item-price mono">${fmtVND(it.price*it.qty)}</div>
         </div>

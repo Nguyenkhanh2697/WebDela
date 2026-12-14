@@ -7,6 +7,7 @@
 ============================================================ */
 import { requireAdmin, json } from '../_lib/auth.js';
 import { askClaude, hasClaude, claudeErrorText } from '../_lib/claude.js';
+import { rateLimit, tooMany, clientIP } from '../_lib/guard.js';
 
 const SHOP = `Déla Studio (delastudio.com.vn) — shop thời trang nữ tối giản ở Việt Nam: đầm, set đồ, váy, áo. Bán online, giao COD toàn quốc, khách được kiểm tra hàng trước khi trả tiền, miễn phí đổi size. Khách chủ yếu nhắn Facebook/Zalo hoặc đặt qua form trên web.`;
 
@@ -66,6 +67,8 @@ export async function onRequestPost({request, env}){
   const authFail = await requireAdmin(request, env);
   if(authFail) return authFail;
   if(!hasClaude(env)) return json({error:'Chưa gắn khoá Claude API cho web (ANTHROPIC_API_KEY).'}, {status:503});
+  const lim = await rateLimit(env, 'ai:' + clientIP(request), 40, 600); // chặn đốt tiền API
+  if(!lim.ok) return tooMany(lim.retry);
   let body; try{ body = await request.json(); }catch(e){ return json({error:'bad_json'}, {status:400}); }
   try{
     if(body.task === 'chat'){

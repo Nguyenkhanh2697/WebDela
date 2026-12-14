@@ -7,16 +7,16 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/loader.css?v=202612132144">
-<link rel="stylesheet" href="css/admin.css?v=202612132144">
-<link rel="stylesheet" href="css/photo-editor.css?v=202612132144">
-<link rel="stylesheet" href="css/admin-theme.css?v=202612132144">
-<link rel="stylesheet" href="css/toast.css?v=202612132144">
-<link rel="stylesheet" href="css/admin-orders.css?v=202612132144">
+<link rel="stylesheet" href="css/loader.css?v=202612141149">
+<link rel="stylesheet" href="css/admin.css?v=202612141149">
+<link rel="stylesheet" href="css/photo-editor.css?v=202612141149">
+<link rel="stylesheet" href="css/admin-theme.css?v=202612141149">
+<link rel="stylesheet" href="css/toast.css?v=202612141149">
+<link rel="stylesheet" href="css/admin-orders.css?v=202612141149">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/toast.js?v=202612132144"></script>
-<script src="js/api.js?v=202612132144"></script>
+<script src="js/toast.js?v=202612141149"></script>
+<script src="js/api.js?v=202612141149"></script>
 </head>
 <body>
 <!-- ============ MÀN HÌNH CHỜ — css/loader.css + js/loader.js (tông tím của admin: .dl-admin) ============ -->
@@ -56,7 +56,7 @@
   </div>
 </div>
 <noscript><style>.dl{display:none}</style></noscript>
-<script src="js/loader.js?v=202612132144"></script>
+<script src="js/loader.js?v=202612141149"></script>
 
 <div id="lockScreen">
   <div class="a-login-card">
@@ -654,7 +654,7 @@
         <div class="hc-toolbar">
           <div class="hc-toolbar-text">
             <h3>Chỉnh ảnh</h3>
-            <p>Chọn ảnh từ máy → xoá vật thể, cắt, xoay, chỉnh màu → tải ảnh đã chỉnh về máy. Miễn phí, ảnh không gửi đi đâu cả.</p>
+            <p>Như Hypic / CapCut / Photoshop ngay trên web: bộ lọc, chỉnh màu, <b>nét HD</b>, cắt xoay, xoá vật thể, thêm chữ &amp; sticker, <b>ghép ảnh</b>. Miễn phí, ảnh không gửi đi đâu cả.</p>
           </div>
         </div>
         <div class="a-card"><div class="a-card-body" style="padding:22px;">
@@ -665,6 +665,12 @@
               <small>JPG, PNG, WEBP — chọn nhiều ảnh thì chỉnh lần lượt từng ảnh</small>
               <input type="file" id="phFile" accept="image/*" multiple style="display:none;" onchange="phHandle(event)">
             </div>
+          </div>
+          <div class="ph-quick">
+            <button class="a-btn a-btn-primary" onclick="phCollage()">🧩 Tạo ảnh ghép</button>
+            <button class="a-btn" onclick="document.getElementById('phCollFile').click()">🧩 Ghép từ nhiều ảnh trên máy…</button>
+            <input type="file" id="phCollFile" accept="image/*" multiple style="display:none;" onchange="phCollageFiles(event)">
+            <span class="ph-quick-tip">Mẹo: ảnh nhỏ/mờ → mở ảnh rồi vào <b>💎 Nét HD</b>, bấm “Tăng nét HD tự động”.</span>
           </div>
         </div></div>
         <h4 class="tx-sub" id="phListTitle" hidden>Ảnh trong phiên này</h4>
@@ -747,6 +753,10 @@
             <input type="file" id="imgFile" accept="image/*" multiple style="display:none;" onchange="handleImgUpload(event)">
           </div>
           <div class="media-grid" id="imgGrid"></div>
+          <div class="pe-prod-tools">
+            <button type="button" class="a-btn" onclick="peCollageFromProduct()">🧩 Ghép các ảnh này thành 1 ảnh</button>
+            <span>Mỗi ảnh có nút <b>🖌 Chỉnh ảnh</b> riêng: bộ lọc, nét HD, cắt, xoá vật thể, chữ…</span>
+          </div>
         </div>
         <div class="a-field">
           <label>Video sản phẩm — tối đa 5 video <span class="pf-opt">không bắt buộc, nhưng video 10–30 giây giúp chốt đơn tốt hơn</span> <span id="videoCountLabel" style="font-weight:400; color:var(--a-ink-soft);"></span></label>
@@ -2314,6 +2324,19 @@ function clearUnseenOrders(){
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && document.querySelector('#view-orders.active, #view-dashboard.active')) setTimeout(clearUnseenOrders, 4000); });
 document.addEventListener('DOMContentLoaded', updateNotifyBtn);
 
+/* Chống "tiêm công thức" khi mở file Excel: ô chữ bắt đầu bằng = + - @ (khách có thể cố tình gõ vào tên,
+   địa chỉ, ghi chú) sẽ bị Excel chạy như công thức. Thêm dấu ' phía trước để Excel coi là chữ thường.
+   Số điện thoại dạng +84xxxxxxxxx giữ nguyên. */
+function xlSafeCell(v){
+  if(typeof v !== 'string') return v;
+  if(/^\+84\d{9}$/.test(v)) return v;
+  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+function xlSafeRow(row){
+  const out = {};
+  Object.keys(row).forEach(k => { out[k] = xlSafeCell(row[k]); });
+  return out;
+}
 function exportOrdersExcel(){
   if(liveOrders.length===0){ showToast('Chưa có đơn hàng nào để xuất'); return; }
   const rows = liveOrders.map(o=>({
@@ -2327,7 +2350,7 @@ function exportOrdersExcel(){
     'Chiến dịch (utm_campaign)': o.utmCampaign||'', 'Kênh (utm_medium)': o.utmMedium||'',
     'Trang đích': o.landingPage||''
   }));
-  const ws = XLSX.utils.json_to_sheet(rows);
+  const ws = XLSX.utils.json_to_sheet(rows.map(xlSafeRow));
   ws['!cols'] = [{wch:12},{wch:18},{wch:40},{wch:18},{wch:14},{wch:30},{wch:12},{wch:12},{wch:14},{wch:10},{wch:30},{wch:16},{wch:16},{wch:16},{wch:12},{wch:30}];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Đơn hàng');
@@ -3130,23 +3153,23 @@ function renderReviewList(){
       <div class="a-review-row">
         <div class="a-review-row-top">
           <div>
-            <b>${r.name}</b> <span style="color:var(--a-ink-soft); font-size:12.5px;">— ${productName}</span>
+            <b>${escHTML(r.name)}</b> <span style="color:var(--a-ink-soft); font-size:12.5px;">— ${escHTML(productName)}</span>
             <div style="color:var(--a-gold, #C9A227); font-size:13px;">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
           </div>
           <div style="display:flex; gap:8px; flex-shrink:0;">
-            <button class="a-btn" onclick="copyReviewToProduct('${r.id}')" title="Sao chép đánh giá này sang 1 sản phẩm khác">⧉ Sao chép</button>
-            <button class="a-btn" onclick="editReview('${r.id}')">Sửa</button>
-            <button class="a-btn a-btn-danger" onclick="deleteReviewConfirm('${r.id}')">Xoá</button>
+            <button class="a-btn" onclick="copyReviewToProduct('${dlJs(r.id)}')" title="Sao chép đánh giá này sang 1 sản phẩm khác">⧉ Sao chép</button>
+            <button class="a-btn" onclick="editReview('${dlJs(r.id)}')">Sửa</button>
+            <button class="a-btn a-btn-danger" onclick="deleteReviewConfirm('${dlJs(r.id)}')">Xoá</button>
           </div>
         </div>
-        ${r.variant ? `<div style="font-size:12.5px; color:var(--a-ink-soft); margin:4px 0;">Phân loại: ${r.variant}</div>` : ''}
-        ${r.text ? `<p style="font-size:13px; margin:6px 0;">${r.text}</p>` : ''}
-        ${r.images.length ? `<div style="display:flex; gap:6px; margin-top:8px;">${r.images.map(img=>`<img src="${img}" style="width:56px; height:56px; object-fit:cover; border-radius:6px;">`).join('')}</div>` : ''}
-        ${r.sellerReply ? `<div style="background:var(--a-line-soft); border-radius:6px; padding:8px 10px; margin-top:8px; font-size:12.5px;"><b>Phản hồi người bán:</b> ${r.sellerReply}</div>` : ''}
+        ${r.variant ? `<div style="font-size:12.5px; color:var(--a-ink-soft); margin:4px 0;">Phân loại: ${escHTML(r.variant)}</div>` : ''}
+        ${r.text ? `<p style="font-size:13px; margin:6px 0;">${escHTML(r.text)}</p>` : ''}
+        ${r.images.length ? `<div style="display:flex; gap:6px; margin-top:8px;">${r.images.filter(dlSafeURL).map(img=>`<img src="${escHTML(img)}" style="width:56px; height:56px; object-fit:cover; border-radius:6px;">`).join('')}</div>` : ''}
+        ${r.sellerReply ? `<div style="background:var(--a-line-soft); border-radius:6px; padding:8px 10px; margin-top:8px; font-size:12.5px;"><b>Phản hồi người bán:</b> ${escHTML(r.sellerReply)}</div>` : ''}
       </div>`;
     }).join('');
   }).catch(err=>{
-    wrap.innerHTML = `<div class="a-empty">Lỗi tải đánh giá: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="a-empty">Lỗi tải đánh giá: ${escHTML(err.message)}</div>`;
   });
 }
 
@@ -3863,7 +3886,7 @@ async function ieUse(){
   ieClose(); showToast('Đã thay ảnh — bấm Lưu sản phẩm để cập nhật lên web');
 }
 </script>
-<script src="js/photo-editor.js?v=202612132144"></script>
+<script src="js/photo-editor.js?v=202612141149"></script>
 <script>
 /* ===== Mục "Chỉnh ảnh" riêng: ảnh từ máy -> chỉnh -> tải về. Danh sách chỉ giữ trong tab đang mở. ===== */
 const PH = [];   // {name, url, edited}
@@ -3885,6 +3908,18 @@ function phEdit(i){
   const it = PH[i]; if(!it) return;
   PhotoEditor.open(it.url, (file, url)=>{ it.url = url; it.edited = true; phRender(); showToast('Đã lưu — bấm "Tải về" để lấy ảnh về máy'); });
 }
+/* Ghép ảnh: mở thẳng tab "Ghép ảnh" của trình chỉnh; kết quả vào danh sách để tải về */
+function phCollage(srcs){
+  PhotoEditor.collage(srcs || [], (file, url)=>{ PH.unshift({name:'anh-ghep-' + Date.now(), url, edited:true}); phRender(); showToast('Đã lưu ảnh ghép — bấm "Tải về" để lấy về máy'); });
+}
+function phCollageFiles(e){
+  const files = Array.from(e.target.files || []).filter(f=> f.type.indexOf('image/') === 0);
+  e.target.value = '';
+  if(!files.length) return;
+  const urls = files.map(f=> URL.createObjectURL(f));
+  phCollage(urls);
+  setTimeout(()=> urls.forEach(u=> URL.revokeObjectURL(u)), 60000);
+}
 function phDownload(i){
   const it = PH[i]; if(!it) return;
   const a = document.createElement('a'); a.href = it.url; a.download = it.name + (it.edited ? '-da-chinh' : '') + '.jpg';
@@ -3905,6 +3940,16 @@ function phRender(){
     </div>`).join('');
 }
 initFileDropZone('phDrop', 'image/', phHandle);
+/* Ghép các ảnh sản phẩm đang có thành 1 ảnh mới, thêm vào cuối danh sách ảnh */
+function peCollageFromProduct(){
+  const srcs = imageItems.map(it=> it.previewSrc || it.url).filter(Boolean).slice(0, 9);
+  if(imageItems.length >= MAX_IMAGES){ showToast(`Đã đủ ${MAX_IMAGES} ảnh — xoá bớt 1 ảnh trước khi thêm ảnh ghép`); return; }
+  PhotoEditor.collage(srcs, (file, url)=>{
+    imageItems.push({source:'file', file, previewSrc: url});
+    renderImgGrid(); if(typeof pfUpdate === 'function') pfUpdate();
+    showToast('Đã thêm ảnh ghép vào cuối — kéo lên đầu nếu muốn làm ảnh bìa, rồi bấm Lưu sản phẩm');
+  });
+}
 /* Mở trình chỉnh ảnh cho ảnh sản phẩm thứ i; chỉ thay ảnh khi bấm "Lưu ảnh" */
 function peOpenItem(i){
   const it = imageItems[i]; if(!it) return;

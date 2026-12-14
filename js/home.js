@@ -339,7 +339,7 @@ async function loadSiteContent(){
   setImg('heroDesktopImg', 'hero_desktop_image');
   if(c.hero_mobile_image){ const s = document.getElementById('heroMobileSrc'); if(s) s.srcset = c.hero_mobile_image; }
   setText('heroEyebrow', 'hero_eyebrow');
-  if(c.hero_title){ const el=document.getElementById('heroTitle'); if(el) el.innerHTML = c.hero_title.replace(/\n/g,'<br>'); }
+  if(c.hero_title){ const el=document.getElementById('heroTitle'); if(el) el.innerHTML = dlSanitizeHTML(c.hero_title).replace(/\n/g,'<br>'); }
   if(c.hero_video && window.DelaFilm) DelaFilm.useVideo(c.hero_video); // video thật cho banner "fashion film"
   setText('heroLink1', 'hero_link1_text'); setText('heroLink2', 'hero_link2_text'); setText('heroLink3', 'hero_link3_text');
 
@@ -373,7 +373,7 @@ function applyAdminOverrides(c){
     if(!v) return;
     const m = k.match(/^t\.(vi|en)\.(.+)$/);
     if(m && I18N[m[1]]){ I18N[m[1]][m[2]] = v; textChanged = true; return; }
-    if(k.startsWith('page.')){ const el = document.getElementById(k.slice(5)); if(el) el.innerHTML = v; }
+    if(k.startsWith('page.')){ const el = document.getElementById(k.slice(5)); if(el) el.innerHTML = dlSanitizeHTML(v); }
   });
   const num = k => { const v = c['set.'+k]; return v !== undefined && v !== '' && !isNaN(+v) ? +v : null; };
   if(num('ship_fee') !== null) CONFIG.shippingFee = num('ship_fee');
@@ -733,11 +733,11 @@ function renderHomeReviews(){
     const r = sampleReviews(p)[0];
     return `<div class="home-review-card">
       <div class="home-review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
-      <p class="home-review-text">"${r.text}"</p>
+      <p class="home-review-text">"${dlEsc(r.text)}"</p>
       <div class="home-review-foot">
-        <div class="home-review-avatar">${r.name.charAt(0)}</div>
+        <div class="home-review-avatar">${dlEsc(r.name.charAt(0))}</div>
         <div>
-          <div class="home-review-name">${r.name}</div>
+          <div class="home-review-name">${dlEsc(r.name)}</div>
           <div class="home-review-product">${productName(p)}</div>
         </div>
       </div>

@@ -4,8 +4,11 @@
    PATCH /api/orders   -> Đổi trạng thái / thêm ghi chú cho 1 hay nhiều đơn (Admin)
 ============================================================ */
 import { requireAdmin, json } from '../_lib/auth.js';
+import { cleanText, rateLimit, tooMany, clientIP, isSameOrigin } from '../_lib/guard.js';
 
-const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz6v1R-_mJJgf-05QlREdFsDKCsF9f678EP10N25awgXghw-zIMtCmFzJQRCtCGc3-u/exec';
+/* Webhook Google Sheet: đặt secret GOOGLE_SHEET_WEBHOOK_URL trong Cloudflare Pages (nên làm) rồi XOÁ
+   dòng URL cũ bên dưới — URL nằm trong code công khai nên ai biết cũng ghi được dòng giả vào Sheet. */
+const LEGACY_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz6v1R-_mJJgf-05QlREdFsDKCsF9f678EP10N25awgXghw-zIMtCmFzJQRCtCGc3-u/exec';
 
 
 /* ============ THÔNG BÁO ĐƠN MỚI QUA TELEGRAM ============
@@ -70,7 +73,7 @@ export async function onRequestPatch({request, env}){
   if(authFail) return authFail;
   let body;
   try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
-  const ids = (Array.isArray(body.ids) ? body.ids : []).map(String).filter(Boolean).slice(0, 300);
+  const ids = (Array.isArray(body.ids) ? body.ids : []).map(String).filter(Boolean).slice(0, 90); // D1 giới hạn ~100 tham số mỗi câu lệnh
   const status = body.status ? String(body.status) : '';
   const note = String(body.note || '').trim().slice(0, 1000);
   if(!ids.length || (!status && !note)) return json({error:'Thiếu thông tin'}, {status:400});
@@ -105,20 +108,107 @@ export async function onRequestPatch({request, env}){
   }
 }
 
-export async function onRequestPost({request, env, waitUntil}){
-  let body;
-  try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
+/* Cài đặt phí ship / ưu đãi do admin chỉnh (site_content, khoá set.*) — mặc định giống js/config.js */
+async function loadPricingSettings(env){
+  const s = {shipFee:30000, freeShipQty:3, discountPct:5, discountQty:3};
+  try{
+    const {results} = await env.DB.prepare("SELECT key, value FROM site_content WHERE key LIKE 'set.%'").all();
+    const m = {}; for(const r of results) m[r.key] = r.value;
+    const num = k => { const v = m['set.'+k]; return v !== undefined && v !== '' && !isNaN(+v) ? +v : null; };
+    if(num('ship_fee') !== null) s.shipFee = num('ship_fee');
+    if(num('free_ship_qty') !== null) s.freeShipQty = num('free_ship_qty');
+    if(num('discount_pct') !== null) s.discountPct = num('discount_pct');
+    if(num('discount_qty') !== null) s.discountQty = num('discount_qty');
+  }catch(e){}
+  return s;
+}
 
-  const orderNo = body.orderNo || null;
+/* Kiểm tra + làm sạch đơn khách gửi lên. Trả {error} hoặc {order}.
+   Giá tiền KHÔNG lấy từ trình duyệt: tính lại từ bảng products + cài đặt ưu đãi hiện hành. */
+async function buildCleanOrder(env, b){
+  if(!b || typeof b !== 'object' || Array.isArray(b)) return {error:'invalid_body'};
+
+  const name = cleanText(b.name, 100);
+  const phone = cleanText(b.phone, 20).replace(/[\s.-]/g, '');
+  const address = cleanText(b.address, 300);
+  const note = cleanText(b.note, 500);
+  if(name.length < 2) return {error:'Vui lòng nhập họ tên.'};
+  if(!/^(0\d{9}|\+84\d{9})$/.test(phone)) return {error:'Số điện thoại không hợp lệ.'};
+  if(address.length < 5) return {error:'Vui lòng nhập địa chỉ đầy đủ hơn.'};
+
+  const rawItems = Array.isArray(b.items) ? b.items : [];
+  if(!rawItems.length || rawItems.length > 30) return {error:'Giỏ hàng không hợp lệ.'};
+
+  const looked = await env.DB.batch(rawItems.map(it => env.DB.prepare(
+    'SELECT id, code, name, price FROM products WHERE (UPPER(code) = UPPER(?1) OR id = ?1) LIMIT 1'
+  ).bind(cleanText(it && it.pid, 64))));
+
+  const items = [];
+  let qtyTotal = 0, subtotal = 0;
+  for(let i = 0; i < rawItems.length; i++){
+    const it = rawItems[i] || {};
+    const row = looked[i] && looked[i].results && looked[i].results[0];
+    if(!row) return {error:'Có sản phẩm trong giỏ không còn bán, vui lòng tải lại trang.'};
+    const qty = Math.floor(Number(it.qty));
+    if(!(qty >= 1 && qty <= 99)) return {error:'Số lượng không hợp lệ.'};
+    qtyTotal += qty;
+    subtotal += (Number(row.price) || 0) * qty;
+    items.push({
+      pid: row.code || row.id,
+      name: cleanText(row.name, 200),
+      color: cleanText(it.color, 40),
+      size: cleanText(it.size, 20),
+      qty,
+      price: Number(row.price) || 0
+    });
+  }
+
+  const cfg = await loadPricingSettings(env);
+  const discount = cfg.discountPct && qtyTotal >= cfg.discountQty ? Math.round(subtotal * cfg.discountPct / 100) : 0;
+  const shippingFee = cfg.freeShipQty && qtyTotal >= cfg.freeShipQty ? 0 : cfg.shipFee;
+
+  const orderNo = /^[A-Za-z0-9-]{4,24}$/.test(String(b.orderNo || '')) ? String(b.orderNo) : 'DL' + Math.floor(100000 + Math.random() * 900000);
+
+  return {order:{
+    orderNo, name, phone, address, note, items,
+    subtotal, discount, shippingFee, total: subtotal - discount + shippingFee,
+    lang: b.lang === 'en' ? 'en' : 'vi',
+    utmSource: cleanText(b.utmSource, 120), utmMedium: cleanText(b.utmMedium, 120), utmCampaign: cleanText(b.utmCampaign, 200),
+    utmContent: cleanText(b.utmContent, 200), utmTerm: cleanText(b.utmTerm, 200),
+    fbclid: cleanText(b.fbclid, 300), gclid: cleanText(b.gclid, 300), landingPage: cleanText(b.landingPage, 500)
+  }};
+}
+
+export async function onRequestPost({request, env, waitUntil}){
+  // Chỉ nhận đơn gửi từ chính trang web (chặn script gửi đơn rác từ nơi khác)
+  if(!isSameOrigin(request)) return json({error:'forbidden'}, {status:403});
+
+  let raw;
+  try{ raw = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
+
+  // Giới hạn tần suất: 8 đơn / 10 phút mỗi IP (đủ cho khách thật, chặn spam)
+  const lim = await rateLimit(env, 'order:ip:' + clientIP(request), 8, 600);
+  if(!lim.ok) return tooMany(lim.retry);
+
+  const built = await buildCleanOrder(env, raw);
+  if(built.error) return json({error: built.error}, {status:400});
+  let body = built.order;
+
+  // Cùng 1 số điện thoại: tối đa 4 đơn / giờ
+  const limPhone = await rateLimit(env, 'order:phone:' + body.phone, 4, 3600);
+  if(!limPhone.ok) return tooMany(limPhone.retry);
+
+  const orderNo = body.orderNo;
 
   // ============ CHỐNG TRÙNG ĐƠN (idempotent theo Mã đơn) ============
   // Nếu mạng chập chờn khiến trình duyệt/hệ thống gửi lại đúng request này lần 2
   // (cùng orderNo), KHÔNG ghi thêm vào D1 và KHÔNG bắn lại sang Google Sheet —
   // tránh tình trạng 1 đơn hiện 2 dòng y hệt nhau trên Sheet.
-  if(orderNo){
+  // (Không trả lại id nội bộ của đơn cũ — người ngoài không cần biết.)
+  {
     const existing = await env.DB.prepare('SELECT id FROM orders WHERE orderNo = ? LIMIT 1').bind(orderNo).first();
     if(existing){
-      return json({ok:true, id: existing.id, duplicate:true});
+      return json({ok:true, duplicate:true});
     }
   }
 
@@ -172,11 +262,15 @@ export async function onRequestPost({request, env, waitUntil}){
       landingPage: body.landingPage || ''
     };
 
-    await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+    payload.secret = env.GOOGLE_SHEET_WEBHOOK_SECRET || undefined; // nếu Apps Script có kiểm tra mã bí mật
+    const sheetTask = fetch(env.GOOGLE_SHEET_WEBHOOK_URL || LEGACY_SHEET_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000)
+    }).catch(e=>console.error('Lỗi Google Sheet:', e));
+    // Gửi nền: khách không phải chờ Google Sheet phản hồi
+    if(typeof waitUntil === 'function') waitUntil(sheetTask); else await sheetTask;
   } catch (err) {
     console.error('Lỗi khi bắn đơn sang Google Sheet từ Server:', err);
   }

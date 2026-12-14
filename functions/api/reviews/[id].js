@@ -1,4 +1,5 @@
 import { requireAdmin, json } from '../../_lib/auth.js';
+import { cleanReview } from '../../_lib/clean.js';
 
 export async function onRequestDelete({request, env, params}){
   const authFail = await requireAdmin(request, env);
@@ -16,14 +17,14 @@ export async function onRequestPut({request, env, params}){
 
   let body;
   try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
+  const r = cleanReview(body || {});
+  if(!r.name) return json({error:'missing_fields', message:'Thiếu tên người đánh giá'}, {status:400});
 
   await env.DB.prepare(`
     UPDATE reviews SET reviewerName=?, avatarUrl=?, rating=?, variant=?, content=?, images=?, sellerReply=?, likes=?
     WHERE id=?
   `).bind(
-    body.name, body.avatar || null, +body.stars || 5, body.variant || null,
-    body.text || null, JSON.stringify(body.images || []), body.sellerReply || null,
-    +body.likes || 0, params.id
+    r.name, r.avatar, r.stars, r.variant, r.text, JSON.stringify(r.images), r.sellerReply, r.likes, params.id
   ).run();
 
   return json({ok:true});

@@ -4,6 +4,8 @@
                                           đánh giá thật/uy tín kèm ảnh cho sản phẩm)
 ============================================================ */
 import { requireAdmin, json } from '../_lib/auth.js';
+import { cleanText } from '../_lib/guard.js';
+import { cleanReview } from '../_lib/clean.js';
 
 function rowToReview(row){
   return {
@@ -45,9 +47,9 @@ export async function onRequestPost({request, env}){
 
   let body;
   try{ body = await request.json(); }catch(e){ return json({error:'invalid_body'}, {status:400}); }
-  if(!body.productId || !body.name){
-    return json({error:'missing_fields', message:'Thiếu productId hoặc tên người đánh giá'}, {status:400});
-  }
+  if(!body || !body.productId) return json({error:'missing_fields', message:'Thiếu productId hoặc tên người đánh giá'}, {status:400});
+  const r = cleanReview(body);
+  if(!r.name) return json({error:'missing_fields', message:'Thiếu productId hoặc tên người đánh giá'}, {status:400});
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
@@ -56,10 +58,8 @@ export async function onRequestPost({request, env}){
     INSERT INTO reviews (id, productId, reviewerName, avatarUrl, rating, variant, content, images, sellerReply, likes, createdAt)
     VALUES (?,?,?,?,?,?,?,?,?,?,?)
   `).bind(
-    id, body.productId, body.name, body.avatar || null,
-    +body.stars || 5, body.variant || null, body.text || null,
-    JSON.stringify(body.images || []), body.sellerReply || null,
-    +body.likes || 0, now
+    id, cleanText(body.productId, 64), r.name, r.avatar, r.stars, r.variant, r.text,
+    JSON.stringify(r.images), r.sellerReply, r.likes, now
   ).run();
 
   return json({ok:true, id});

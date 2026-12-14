@@ -9,6 +9,7 @@
    mật khẩu đổi trong Cloudflare (biến ADMIN_PASSWORD).
 ============================================================ */
 import { verifySession, getAccount, hashPassword, randomSalt, createSessionCookie, roleOf, json } from '../_lib/auth.js';
+import { safeEqual, rateLimit, tooMany } from '../_lib/guard.js';
 
 const MIN = 8;
 const err = (msg, status = 400) => json({error: msg}, {status});
@@ -38,8 +39,10 @@ export async function onRequestPost({request, env}){
     if(me.owner) return err('Tài khoản chính đổi mật khẩu trong Cloudflare (biến ADMIN_PASSWORD).');
     const pw = String(b.password || '');
     if(pw.length < MIN) return err(`Mật khẩu mới cần ít nhất ${MIN} ký tự.`);
+    const lim = await rateLimit(env, 'pw:' + me.email, 6, 600); // chống đoán mật khẩu cũ khi chiếm được phiên
+    if(!lim.ok) return tooMany(lim.retry);
     const acc = await getAccount(env, me.email);
-    if(!acc || !acc.row || (await hashPassword(String(b.current || ''), acc.row.salt)) !== acc.row.pass_hash)
+    if(!acc || !acc.row || !safeEqual(await hashPassword(String(b.current || ''), acc.row.salt), acc.row.pass_hash))
       return err('Mật khẩu hiện tại chưa đúng.');
     const salt = randomSalt(), hash = await hashPassword(pw, salt);
     await env.DB.prepare('UPDATE admins SET pass_hash = ?, salt = ? WHERE id = ?').bind(hash, salt, acc.row.id).run();
@@ -53,7 +56,8 @@ export async function onRequestPost({request, env}){
   if(action === 'create'){
     const email = String(b.email || '').trim().toLowerCase();
     const pw = String(b.password || '');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Email đăng nhập không hợp lệ.');
+    if(email.length > 254 || !/^[^\s@|]+@[^\s@|]+\.[^\s@|]+$/.test(email)) return err('Email đăng nhập không hợp lệ.');
+    if(pw.length > 256) return err('Mật khẩu quá dài.');
     if(pw.length < MIN) return err(`Mật khẩu cần ít nhất ${MIN} ký tự.`);
     if(env.ADMIN_EMAIL && email === env.ADMIN_EMAIL.toLowerCase()) return err('Email này đã có.');
     const dup = await env.DB.prepare('SELECT 1 FROM admins WHERE lower(email) = ?').bind(email).first();

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/media/*",
+    "/p/*",
+    "/sitemap.xml",
+    "/backups/*",
+    "/*.sql",
+    "/*.md",
+    "/wrangler.toml",
+    "/package.json",
+    "/package-lock.json",
+    "/deploy.sh",
+    "/.wrangler/*",
+    "/.git/*",
+    "/.DS_Store",
+    "/.gitignore",
+    "/_routes.json"
+  ],
+  "exclude": []
+}
